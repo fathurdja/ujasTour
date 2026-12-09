@@ -11,7 +11,6 @@ import {
   Users,
   X,
   ExternalLink,
-  Settings,
   MessageCircle,
   Plane,
 } from 'lucide-react';
@@ -26,7 +25,7 @@ const TABS = [
   { id: 'groups', label: 'Dokumentasi Grup (Foto & Video)', icon: Camera },
 ];
 
-export function NewsPortalView({ onBackToSite, onOpenAdmin }) {
+export function NewsPortalView({ onBackToSite }) {
   const { news, articles, groupDocs, metrics } = useUjasContent();
   const [activeTab, setActiveTab] = useState('all');
   const [query, setQuery] = useState('');
@@ -78,14 +77,15 @@ export function NewsPortalView({ onBackToSite, onOpenAdmin }) {
           </div>
 
           <div className="flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={onOpenAdmin}
+            <a
+              href={buildWhatsAppUrl()}
+              target="_blank"
+              rel="noreferrer"
               className="inline-flex items-center gap-1.5 rounded-full bg-[#DAB96A] px-4 py-2 text-xs font-extrabold text-[#080808] transition hover:bg-[#986534] hover:text-white"
             >
-              <Settings className="h-3.5 w-3.5" />
-              <span>Dashboard Admin</span>
-            </button>
+              <MessageCircle className="h-3.5 w-3.5" />
+              <span>Konsultasi WA</span>
+            </a>
           </div>
         </div>
       </header>
@@ -186,13 +186,6 @@ export function NewsPortalView({ onBackToSite, onOpenAdmin }) {
                   Dokumentasi Per Grup Keberangkatan ({filteredGroups.length})
                 </h2>
               </div>
-              <button
-                type="button"
-                onClick={onOpenAdmin}
-                className="text-xs font-bold text-[#986534] hover:underline"
-              >
-                + Upload Dokumentasi Grup Baru di Dashboard →
-              </button>
             </div>
 
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -271,13 +264,6 @@ export function NewsPortalView({ onBackToSite, onOpenAdmin }) {
                   Berita Terkini UJAS TOUR ({filteredNews.length})
                 </h2>
               </div>
-              <button
-                type="button"
-                onClick={onOpenAdmin}
-                className="text-xs font-bold text-[#986534] hover:underline"
-              >
-                + Post Berita Baru →
-              </button>
             </div>
 
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -349,13 +335,6 @@ export function NewsPortalView({ onBackToSite, onOpenAdmin }) {
                   Artikel &amp; Wawasan Jamaah ({filteredArticles.length})
                 </h2>
               </div>
-              <button
-                type="button"
-                onClick={onOpenAdmin}
-                className="text-xs font-bold text-[#986534] hover:underline"
-              >
-                + Post Artikel Baru →
-              </button>
             </div>
 
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -520,18 +499,7 @@ export function NewsPortalView({ onBackToSite, onOpenAdmin }) {
                 </div>
               ) : (
                 <div className="mt-3 rounded-2xl border border-dashed border-white/20 bg-white/5 p-5 text-center text-xs text-white/60">
-                  Belum ada foto yang diunggah untuk grup ini. Anda dapat mengunggah foto melalui{' '}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setActiveGroupModal(null);
-                      onOpenAdmin();
-                    }}
-                    className="font-bold text-[#DAB96A] underline"
-                  >
-                    Dashboard Admin
-                  </button>
-                  .
+                  Dokumentasi foto untuk grup keberangkatan ini akan segera ditambahkan oleh tim redaksi UJAS TOUR.
                 </div>
               )}
             </div>

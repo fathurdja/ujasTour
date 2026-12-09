@@ -1,4 +1,4 @@
-import { Layers, Sparkles, Sun, LayoutGrid, Newspaper, Settings } from 'lucide-react';
+import { Layers, Sparkles, Sun, LayoutGrid, Newspaper } from 'lucide-react';
 
 export const VIEW_OPTIONS = [
   {
@@ -33,14 +33,6 @@ export const VIEW_OPTIONS = [
     desc: 'Berita, Artikel & Dokumentasi',
     icon: Newspaper,
   },
-  {
-    id: 'admin',
-    label: 'Dashboard Admin',
-    shortLabel: 'Admin CMS',
-    name: 'Dashboard CMS',
-    desc: 'Upload & Update Dinamis',
-    icon: Settings,
-  },
 ];
 
 export function ViewSwitcher({ activeView, onChange }) {
@@ -60,7 +52,7 @@ export function ViewSwitcher({ activeView, onChange }) {
           {VIEW_OPTIONS.map((view) => {
             const Icon = view.icon;
             const active = activeView === view.id;
-            const isUtility = view.id === 'portal' || view.id === 'admin';
+            const isUtility = view.id === 'portal';
             return (
               <button
                 key={view.id}

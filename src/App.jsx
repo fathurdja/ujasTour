@@ -12,9 +12,13 @@ import { AdminDashboardView } from './components/portal/AdminDashboardView';
 
 function getInitialView() {
   if (typeof window === 'undefined') return 'obsidian';
+  const pathname = window.location.pathname.replace(/\/+$/, '');
+  if (pathname === '/admin') {
+    return 'admin';
+  }
   const params = new URLSearchParams(window.location.search);
   const v = params.get('view');
-  if (VIEW_OPTIONS.some((opt) => opt.id === v)) {
+  if (v === 'admin' || VIEW_OPTIONS.some((opt) => opt.id === v)) {
     return v;
   }
   return 'obsidian';
@@ -32,7 +36,13 @@ function AppShell() {
 
   useEffect(() => {
     const url = new URL(window.location.href);
-    url.searchParams.set('view', activeView);
+    if (activeView === 'admin') {
+      url.pathname = '/admin';
+      url.searchParams.delete('view');
+    } else {
+      url.pathname = '/';
+      url.searchParams.set('view', activeView);
+    }
     window.history.replaceState({}, '', url);
   }, [activeView]);
 
@@ -62,9 +72,13 @@ function AppShell() {
     }, 80);
   };
 
+  const isAdmin = activeView === 'admin';
+
   return (
     <div className="min-h-screen font-sans">
-      <ViewSwitcher activeView={activeView} onChange={handleChangeView} />
+      {!isAdmin && (
+        <ViewSwitcher activeView={activeView} onChange={handleChangeView} />
+      )}
 
       {activeView === 'obsidian' && (
         <ObsidianSignatureView
@@ -97,13 +111,10 @@ function AppShell() {
       )}
 
       {activeView === 'portal' && (
-        <NewsPortalView
-          onBackToSite={() => handleChangeView(lastSiteView)}
-          onOpenAdmin={() => handleChangeView('admin')}
-        />
+        <NewsPortalView onBackToSite={() => handleChangeView(lastSiteView)} />
       )}
 
-      {activeView === 'admin' && (
+      {isAdmin && (
         <AdminDashboardView
           onBackToSite={() => handleChangeView(lastSiteView)}
           onOpenPortal={() => handleChangeView('portal')}
@@ -122,7 +133,7 @@ function AppShell() {
         onClose={() => setVideoModalState({ open: false, videoId: null })}
       />
 
-      <FloatingWhatsApp />
+      {!isAdmin && <FloatingWhatsApp />}
     </div>
   );
 }

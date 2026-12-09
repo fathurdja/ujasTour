@@ -15,12 +15,22 @@ import {
   Video,
   Image as ImageIcon,
   Globe,
+  FolderUp,
+  Lock,
+  Eye,
+  EyeOff,
+  LogOut,
+  X,
 } from 'lucide-react';
 import {
   useUjasContent,
   compressImageFile,
 } from '../../context/UjasContentContext';
 import { BrandLogo } from '../shared/BrandMark';
+
+const AUTH_SESSION_KEY = 'ujastour_admin_auth';
+const ADMIN_USER = import.meta.env.VITE_ADMIN_USER || 'admin@ujastour.id';
+const ADMIN_PASS = import.meta.env.VITE_ADMIN_PASS || 'UJAS2026NYATA';
 
 const ADMIN_TABS = [
   { id: 'groups', label: 'Dokumentasi Grup (Foto & Video)', icon: Camera },
@@ -29,7 +39,19 @@ const ADMIN_TABS = [
   { id: 'dynamic', label: 'Paket Umroh & Statistik Jamaah', icon: Package },
 ];
 
+const IMAGE_EXT_RE = /\.(jpe?g|png|webp|gif|bmp|avif)$/i;
+const VIDEO_EXT_RE = /\.(mp4|webm|mov|m4v|mkv|avi)$/i;
+
 export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
+  const [authenticated, setAuthenticated] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return window.sessionStorage.getItem(AUTH_SESSION_KEY) === 'true';
+  });
+  const [loginUser, setLoginUser] = useState('');
+  const [loginPass, setLoginPass] = useState('');
+  const [showPass, setShowPass] = useState(false);
+  const [loginError, setLoginError] = useState('');
+
   const {
     packages,
     metrics,
@@ -66,6 +88,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
   });
   const [groupPhotos, setGroupPhotos] = useState([]);
   const [groupLocalVideos, setGroupLocalVideos] = useState([]);
+  const [folderSummary, setFolderSummary] = useState('');
 
   // News Form State
   const [newsForm, setNewsForm] = useState({
@@ -107,10 +130,121 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
     makkahHotel: '★★★★ Setaraf',
   });
 
+  const handleLogin = (e) => {
+    e.preventDefault();
+    if (loginUser.trim() === ADMIN_USER && loginPass === ADMIN_PASS) {
+      window.sessionStorage.setItem(AUTH_SESSION_KEY, 'true');
+      setAuthenticated(true);
+      setLoginError('');
+    } else {
+      setLoginError('Username atau kata sandi admin tidak valid.');
+    }
+  };
+
+  const handleLogout = () => {
+    window.sessionStorage.removeItem(AUTH_SESSION_KEY);
+    setAuthenticated(false);
+    setLoginPass('');
+  };
+
   const notify = (msg) => {
     setToast(msg);
     setTimeout(() => setToast(''), 3200);
   };
+
+  // Authentication Gate Screen
+  if (!authenticated) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-[#080808] px-4 py-12 text-white">
+        <div className="w-full max-w-md rounded-3xl border border-[#DAB96A]/35 bg-[#141414] p-7 shadow-2xl sm:p-9">
+          <div className="flex items-center justify-between">
+            <BrandLogo />
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#DAB96A]/15 text-[#DAB96A]">
+              <Lock className="h-5 w-5" />
+            </span>
+          </div>
+
+          <h1 className="mt-6 text-2xl font-extrabold">Login Panel Admin</h1>
+          <p className="mt-1.5 text-xs leading-relaxed text-white/65">
+            Akses terbatas untuk pengelola konten UJAS TOUR (upload dokumentasi grup, berita,
+            artikel, dan pembaruan paket).
+          </p>
+
+          {loginError && (
+            <div className="mt-4 rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-2.5 text-xs font-semibold text-red-300">
+              {loginError}
+            </div>
+          )}
+
+          <form onSubmit={handleLogin} className="mt-5 space-y-4">
+            <div>
+              <label
+                htmlFor="admin-user"
+                className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#DAB96A]"
+              >
+                Username / Email Admin
+              </label>
+              <input
+                id="admin-user"
+                type="text"
+                required
+                autoComplete="username"
+                value={loginUser}
+                onChange={(e) => setLoginUser(e.target.value)}
+                placeholder="admin@ujastour.id"
+                className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-[#DAB96A] focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="admin-pass"
+                className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#DAB96A]"
+              >
+                Kata Sandi
+              </label>
+              <div className="relative">
+                <input
+                  id="admin-pass"
+                  type={showPass ? 'text' : 'password'}
+                  required
+                  autoComplete="current-password"
+                  value={loginPass}
+                  onChange={(e) => setLoginPass(e.target.value)}
+                  placeholder="••••••••••••"
+                  className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 pr-11 text-sm text-white placeholder:text-white/35 focus:border-[#DAB96A] focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPass((v) => !v)}
+                  aria-label="Tampilkan atau sembunyikan kata sandi"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-white/60 hover:text-[#DAB96A]"
+                >
+                  {showPass ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              className="w-full rounded-xl bg-[#DAB96A] py-3.5 text-sm font-extrabold text-[#080808] transition hover:bg-[#986534] hover:text-white"
+            >
+              Masuk ke Dashboard Admin
+            </button>
+          </form>
+
+          <button
+            type="button"
+            onClick={onBackToSite}
+            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 py-2.5 text-xs font-semibold text-white/75 transition hover:border-[#DAB96A] hover:text-white"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            Kembali ke Halaman Utama Website
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   const handleGroupPhotosUpload = async (e) => {
     const files = Array.from(e.target.files || []);
@@ -133,6 +267,46 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
       isLocalFile: true,
     }));
     setGroupLocalVideos((prev) => [...prev, ...mapped]);
+  };
+
+  const handleGroupFolderUpload = async (e) => {
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+
+    const firstRel = files[0].webkitRelativePath || '';
+    const folderName = firstRel.includes('/') ? firstRel.split('/')[0] : 'Folder Terpilih';
+
+    const imageFiles = files.filter(
+      (f) => f.type.startsWith('image/') || IMAGE_EXT_RE.test(f.name)
+    );
+    const videoFiles = files.filter(
+      (f) => f.type.startsWith('video/') || VIDEO_EXT_RE.test(f.name)
+    );
+
+    const compressedImages = await Promise.all(
+      imageFiles.map(async (file, idx) => ({
+        id: `ph-dir-${Date.now()}-${idx}`,
+        url: await compressImageFile(file),
+        caption: file.webkitRelativePath || file.name,
+      }))
+    );
+
+    const mappedVideos = videoFiles.map((file, idx) => ({
+      id: `vid-dir-${Date.now()}-${idx}`,
+      title: file.webkitRelativePath || file.name,
+      url: URL.createObjectURL(file),
+      isLocalFile: true,
+    }));
+
+    setGroupPhotos((prev) => [...prev, ...compressedImages]);
+    setGroupLocalVideos((prev) => [...prev, ...mappedVideos]);
+    if (!groupForm.groupCode.trim() && folderName) {
+      setGroupForm((prev) => ({ ...prev, groupCode: folderName }));
+    }
+    setFolderSummary(
+      `Folder "${folderName}" dimuat: ${compressedImages.length} Foto & ${mappedVideos.length} Video siap diunggah.`
+    );
+    notify(`Folder "${folderName}" berhasil dibaca (${compressedImages.length} foto, ${mappedVideos.length} video)!`);
   };
 
   const handleSubmitGroup = (e) => {
@@ -174,6 +348,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
     });
     setGroupPhotos([]);
     setGroupLocalVideos([]);
+    setFolderSummary('');
     notify('Dokumentasi grup keberangkatan berhasil dipublikasikan ke Portal!');
   };
 
@@ -290,7 +465,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
   return (
     <div className="min-h-screen overflow-x-clip bg-[#F4F2ED] text-[#141414]">
       {/* Admin Header */}
-      <header className="sticky top-[44px] z-30 border-b border-white/10 bg-[#080808] text-white">
+      <header className="sticky top-0 z-30 border-b border-white/10 bg-[#080808] text-white">
         <div className="mx-auto flex h-[72px] max-w-[1320px] items-center justify-between gap-3 px-4 sm:px-6">
           <div className="flex items-center gap-3">
             <BrandLogo compact />
@@ -311,8 +486,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
               className="inline-flex items-center gap-1.5 rounded-full bg-[#DAB96A] px-3.5 py-2 text-xs font-extrabold text-[#080808] transition hover:bg-white"
             >
               <Globe className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Lihat Portal Berita</span>
-              <span className="sm:hidden">Portal</span>
+              <span className="hidden sm:inline">Portal Berita</span>
             </button>
             <button
               type="button"
@@ -320,7 +494,15 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
               className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-bold text-white transition hover:border-[#DAB96A]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Lihat Website</span>
+              <span className="hidden sm:inline">Website</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="inline-flex items-center gap-1.5 rounded-full border border-red-500/40 bg-red-500/15 px-3.5 py-2 text-xs font-bold text-red-200 transition hover:bg-red-500 hover:text-white"
+            >
+              <LogOut className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Keluar</span>
             </button>
           </div>
         </div>
@@ -328,7 +510,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
 
       {/* Toast Notification */}
       {toast && (
-        <div className="fixed bottom-20 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full bg-[#080808] px-5 py-3 text-xs font-bold text-[#DAB96A] shadow-2xl ring-1 ring-[#DAB96A]">
+        <div className="fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full bg-[#080808] px-5 py-3 text-xs font-bold text-[#DAB96A] shadow-2xl ring-1 ring-[#DAB96A]">
           <CheckCircle2 className="h-4 w-4" />
           <span>{toast}</span>
         </div>
@@ -412,9 +594,45 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                 Upload Dokumentasi Per Grup Keberangkatan
               </h2>
               <p className="text-xs text-[#54595F]">
-                Unggah foto-foto dan video dokumentasi tiap kloter/grup keberangkatan untuk tampil di
-                Portal Berita &amp; Galeri.
+                Bisa upload langsung <strong>1 folder dokumentasi</strong> (foto &amp; video otomatis
+                terpisah dan masuk ke album grup) atau pilih file satu per satu.
               </p>
+
+              {/* Upload Per Folder (Foto & Video sekaligus) */}
+              <div className="rounded-2xl border-2 border-dashed border-[#DAB96A] bg-[#080808] p-4 text-white">
+                <label className="flex cursor-pointer flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#DAB96A] text-[#080808]">
+                      <FolderUp className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <div className="text-xs font-extrabold text-[#DAB96A]">
+                        Upload 1 Folder Sekaligus (Foto &amp; Video Keberangkatan)
+                      </div>
+                      <div className="text-[11px] text-white/75">
+                        Pilih folder grup dari komputer — semua foto &amp; video di dalamnya terbaca
+                        otomatis
+                      </div>
+                    </div>
+                  </div>
+                  <span className="rounded-full bg-[#DAB96A] px-4 py-2 text-xs font-extrabold text-[#080808]">
+                    Pilih Folder
+                  </span>
+                  <input
+                    type="file"
+                    webkitdirectory=""
+                    directory=""
+                    multiple
+                    onChange={handleGroupFolderUpload}
+                    className="hidden"
+                  />
+                </label>
+                {folderSummary && (
+                  <div className="mt-3 rounded-xl bg-white/10 px-3 py-2 text-xs font-semibold text-[#DAB96A]">
+                    {folderSummary}
+                  </div>
+                )}
+              </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
@@ -505,10 +723,10 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                     </div>
                     <div>
                       <div className="text-xs font-extrabold text-[#141414]">
-                        Upload Foto Dokumentasi Grup (Bisa Banyak Foto)
+                        Tambah Foto Terpilih ({groupPhotos.length} Foto)
                       </div>
                       <div className="text-[11px] text-[#54595F]">
-                        JPG, PNG, WEBP — otomatis dikompresi agar cepat dimuat
+                        JPG, PNG, WEBP — pilih banyak foto atau dari folder di atas
                       </div>
                     </div>
                   </div>
@@ -526,12 +744,23 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                 {groupPhotos.length > 0 && (
                   <div className="mt-3 grid grid-cols-4 gap-2">
                     {groupPhotos.map((ph) => (
-                      <img
-                        key={ph.id}
-                        src={ph.url}
-                        alt={ph.caption}
-                        className="h-16 w-full rounded-lg object-cover"
-                      />
+                      <div key={ph.id} className="group relative">
+                        <img
+                          src={ph.url}
+                          alt={ph.caption}
+                          className="h-16 w-full rounded-lg object-cover"
+                        />
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setGroupPhotos((prev) => prev.filter((item) => item.id !== ph.id))
+                          }
+                          aria-label="Hapus foto"
+                          className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-black/75 text-white hover:bg-red-600"
+                        >
+                          <X className="h-3 w-3" />
+                        </button>
+                      </div>
                     ))}
                   </div>
                 )}
@@ -542,7 +771,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2 text-xs font-extrabold text-[#141414]">
                     <Video className="h-4 w-4 text-[#986534]" />
-                    Upload Video / Tautan YouTube Grup
+                    Video Keberangkatan ({groupLocalVideos.length} File)
                   </div>
                   <label className="cursor-pointer rounded-full border border-[#080808]/20 bg-white px-3 py-1 text-[11px] font-bold hover:bg-[#DAB96A]">
                     + File Video (MP4/WebM)
@@ -556,8 +785,26 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                   </label>
                 </div>
                 {groupLocalVideos.length > 0 && (
-                  <div className="text-xs font-semibold text-[#986534]">
-                    {groupLocalVideos.length} file video siap diputar di galeri.
+                  <div className="space-y-1.5">
+                    {groupLocalVideos.map((vid) => (
+                      <div
+                        key={vid.id}
+                        className="flex items-center justify-between rounded-lg bg-white px-3 py-1.5 text-xs"
+                      >
+                        <span className="truncate font-semibold text-[#141414]">{vid.title}</span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setGroupLocalVideos((prev) =>
+                              prev.filter((item) => item.id !== vid.id)
+                            )
+                          }
+                          className="ml-2 text-red-600 hover:underline"
+                        >
+                          Hapus
+                        </button>
+                      </div>
+                    ))}
                   </div>
                 )}
                 <div className="grid gap-2 sm:grid-cols-2">
@@ -566,7 +813,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                     onChange={(e) =>
                       setGroupForm({ ...groupForm, videoTitle: e.target.value })
                     }
-                    placeholder="Judul Video (opsional)"
+                    placeholder="Judul Video YouTube (opsional)"
                     className="rounded-xl border border-black/15 bg-white px-3 py-2 text-xs"
                   />
                   <input
