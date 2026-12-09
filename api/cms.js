@@ -1,7 +1,17 @@
-import { list, put } from '@vercel/blob';
+import { del, list, put } from '@vercel/blob';
 import { isAuthorized, readJsonBody } from './_auth.js';
 
-const CMS_STATE_PATH = 'cms/ujastour-state.json';
+const CMS_PREFIX = 'cms/';
+
+function pickLatestBlob(blobs = []) {
+  if (!blobs.length) return null;
+  return [...blobs].sort((a, b) => {
+    const tA = new Date(a.uploadedAt || 0).getTime();
+    const tB = new Date(b.uploadedAt || 0).getTime();
+    if (tB !== tA) return tB - tA;
+    return String(b.pathname).localeCompare(String(a.pathname));
+  })[0];
+}
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store, max-age=0');
@@ -15,8 +25,8 @@ export default async function handler(req, res) {
 
   try {
     if (req.method === 'GET') {
-      const { blobs } = await list({ prefix: CMS_STATE_PATH, limit: 5 });
-      const match = blobs.find((b) => b.pathname === CMS_STATE_PATH) || blobs[0];
+      const { blobs } = await list({ prefix: CMS_PREFIX, limit: 25 });
+      const match = pickLatestBlob(blobs);
 
       if (!match) {
         return res.status(200).json({
@@ -26,9 +36,7 @@ export default async function handler(req, res) {
         });
       }
 
-      const stateResp = await fetch(`${match.url}?t=${Date.now()}`, {
-        cache: 'no-store',
-      });
+      const stateResp = await fetch(match.url, { cache: 'no-store' });
       if (!stateResp.ok) {
         return res.status(200).json({
           connected: true,
@@ -58,18 +66,24 @@ export default async function handler(req, res) {
         return res.status(400).json({ error: 'Payload state CMS tidak valid.' });
       }
 
+      const now = Date.now();
       const payloadToStore = {
         ...nextState,
-        updatedAt: new Date().toISOString(),
+        updatedAt: new Date(now).toISOString(),
       };
 
-      const blob = await put(CMS_STATE_PATH, JSON.stringify(payloadToStore), {
+      const { blobs: existingBlobs } = await list({ prefix: CMS_PREFIX, limit: 50 });
+      const blob = await put(`${CMS_PREFIX}state-${now}.json`, JSON.stringify(payloadToStore), {
         access: 'public',
-        addRandomSuffix: false,
-        allowOverwrite: true,
+        addRandomSuffix: true,
         contentType: 'application/json',
         cacheControlMaxAge: 0,
       });
+
+      const oldUrls = existingBlobs.map((b) => b.url).filter((u) => u && u !== blob.url);
+      if (oldUrls.length > 0) {
+        del(oldUrls).catch(() => {});
+      }
 
       return res.status(200).json({
         ok: true,
