@@ -15,6 +15,8 @@ import {
   Sparkles,
   ChevronDown,
   Calendar,
+  Menu,
+  X,
 } from 'lucide-react';
 import {
   BRAND,
@@ -67,6 +69,7 @@ export function IvorySanctuaryView({
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedRoom, setSelectedRoom] = useState('Quad');
   const [openFaqIdx, setOpenFaqIdx] = useState(0);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const filteredPackages = PACKAGES.filter((pkg) => {
     const matchCat = activeCategory === 'Semua' || pkg.category === activeCategory;
@@ -83,20 +86,21 @@ export function IvorySanctuaryView({
   const flatFaq = [...FAQ_COLUMNS[0], ...FAQ_COLUMNS[1]];
 
   const scrollTo = (id) => {
+    setMobileMenuOpen(false);
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   return (
-    <div className="min-h-screen bg-[#FBF9F4] text-[#1A1917]">
+    <div className="min-h-screen overflow-x-clip bg-[#FBF9F4] text-[#1A1917]">
       {/* Light Editorial Header */}
       <header className="sticky top-[44px] z-30 border-b border-[#E8E0D0] bg-[#FBF9F4]/95 backdrop-blur-md">
-        <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-4 sm:px-6">
+        <div className="mx-auto flex h-[72px] max-w-6xl items-center justify-between px-4 sm:h-20 sm:px-6">
           <a href="#ivory-top" onClick={(e) => { e.preventDefault(); scrollTo('ivory-top'); }}>
             <BrandLogo darkText />
           </a>
 
-          <nav className="hidden items-center gap-8 md:flex" aria-label="Navigasi Warm Sanctuary">
+          <nav className="hidden items-center gap-7 lg:flex" aria-label="Navigasi Warm Sanctuary">
             {[
               ['Katalog Paket', 'ivory-katalog'],
               ['Tabel Perbandingan', 'ivory-compare'],
@@ -115,16 +119,59 @@ export function IvorySanctuaryView({
             ))}
           </nav>
 
-          <a
-            href={buildWhatsAppUrl()}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-[#1A1917] px-5 py-2.5 text-sm font-bold text-[#FBF9F4] transition hover:bg-[#8C5828]"
-          >
-            <MessageCircle className="h-4 w-4 text-[#DAB96A]" />
-            <span>Konsultasi Gratis</span>
-          </a>
+          <div className="flex items-center gap-2.5">
+            <a
+              href={buildWhatsAppUrl()}
+              target="_blank"
+              rel="noreferrer"
+              className="hidden items-center gap-2 rounded-full bg-[#1A1917] px-5 py-2.5 text-sm font-bold text-[#FBF9F4] transition hover:bg-[#8C5828] sm:inline-flex"
+            >
+              <MessageCircle className="h-4 w-4 text-[#DAB96A]" />
+              <span>Konsultasi Gratis</span>
+            </a>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              aria-label="Toggle navigasi Warm Sanctuary"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#DFD5C3] bg-white text-[#1A1917] lg:hidden"
+            >
+              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
         </div>
+
+        {/* Mobile & Tablet Dropdown Menu */}
+        {mobileMenuOpen && (
+          <div className="border-t border-[#E8E0D0] bg-white px-4 py-4 shadow-lg lg:hidden">
+            <div className="mx-auto grid max-w-6xl gap-1.5 sm:grid-cols-2">
+              {[
+                ['Katalog Paket', 'ivory-katalog'],
+                ['Tabel Perbandingan', 'ivory-compare'],
+                ['Alur Ibadah', 'ivory-alur'],
+                ['Profil & Tim', 'ivory-tim'],
+                ['Pendaftaran', 'ivory-daftar'],
+              ].map(([label, target]) => (
+                <button
+                  key={target}
+                  type="button"
+                  onClick={() => scrollTo(target)}
+                  className="rounded-xl px-4 py-2.5 text-left text-sm font-bold text-[#1A1917] hover:bg-[#F7F1E1] hover:text-[#8C5828]"
+                >
+                  {label}
+                </button>
+              ))}
+              <a
+                href={buildWhatsAppUrl()}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1A1917] px-4 py-2.5 text-sm font-bold text-[#FBF9F4] sm:col-span-2"
+              >
+                <MessageCircle className="h-4 w-4 text-[#DAB96A]" />
+                Konsultasi Gratis via WhatsApp
+              </a>
+            </div>
+          </div>
+        )}
       </header>
 
       {/* Editorial Light Hero */}
@@ -137,7 +184,7 @@ export function IvorySanctuaryView({
                 Izin Resmi Kemenag RI · {BRAND.ppiuShort} &amp; {BRAND.pihkShort}
               </div>
 
-              <h1 className="mt-5 text-4xl font-extrabold leading-[1.15] tracking-tight text-[#1A1917] sm:text-5xl">
+              <h1 className="mt-5 text-[28px] font-extrabold leading-[1.15] tracking-tight text-[#1A1917] sm:text-4xl lg:text-5xl">
                 Ibadah Tenang untuk Keluarga &amp; Orang Tua Tercinta.
               </h1>
 
@@ -348,7 +395,60 @@ export function IvorySanctuaryView({
             </div>
           </div>
 
-          <div className="mt-8 overflow-x-auto rounded-3xl border border-[#E6DCC8]">
+          {/* Mobile Card Comparison (< md) — zero horizontal scroll on phones */}
+          <div className="mt-6 space-y-3 md:hidden">
+            {PACKAGES.map((pkg) => {
+              const roomObj =
+                pkg.rooms.find((r) => r.type === selectedRoom) || pkg.rooms[0];
+              return (
+                <div
+                  key={pkg.id}
+                  className="rounded-2xl border border-[#E6DCC8] bg-[#FBF9F4] p-4"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <div className="text-base font-extrabold text-[#1A1917]">{pkg.title}</div>
+                      <div className="text-xs font-semibold text-[#8C5828]">
+                        {pkg.badge} · {pkg.duration}
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-[11px] font-bold uppercase text-[#5A544B]">
+                        {selectedRoom}
+                      </div>
+                      <div className="text-lg font-extrabold text-[#8C5828]">
+                        {roomObj.priceLabel}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="mt-3 border-t border-[#E6DCC8] pt-3 text-xs text-[#4A453E]">
+                    <div>
+                      <strong>Maskapai:</strong> {pkg.airline}
+                    </div>
+                    <div className="mt-0.5">
+                      <strong>Hotel:</strong> {pkg.hotels.makkah}
+                    </div>
+                    <div className="mt-2 flex items-center justify-between gap-2">
+                      <span className="font-semibold text-[#1A1917]">{pkg.dpLabel}</span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onSelectFormPackage(pkg.title);
+                          scrollTo('ivory-daftar');
+                        }}
+                        className="rounded-full bg-[#1A1917] px-4 py-1.5 text-xs font-bold text-white"
+                      >
+                        Pilih Paket
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Tablet & Desktop Table (md+) */}
+          <div className="mt-8 hidden overflow-x-auto rounded-3xl border border-[#E6DCC8] md:block">
             <table className="w-full min-w-[700px] border-collapse text-left">
               <thead>
                 <tr className="border-b border-[#E6DCC8] bg-[#FBF9F4] text-xs font-extrabold uppercase tracking-wider text-[#8C5828]">
@@ -414,7 +514,7 @@ export function IvorySanctuaryView({
             </h2>
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {JOURNEY_STEPS.map((item) => (
               <div
                 key={item.step}

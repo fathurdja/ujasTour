@@ -21,12 +21,12 @@ export function FloatingWhatsApp() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
+    <div className="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2.5 sm:bottom-5 sm:right-5 sm:gap-3">
       {open && (
-        <div className="w-80 overflow-hidden rounded-3xl border border-[#DAB96A]/40 bg-[#080808] text-white shadow-2xl">
-          <div className="flex items-center justify-between bg-gradient-to-r from-[#080808] to-[#2B1F11] px-5 py-4 border-b border-[#DAB96A]/25">
+        <div className="w-[calc(100vw-2rem)] max-w-80 overflow-hidden rounded-3xl border border-[#DAB96A]/40 bg-[#080808] text-white shadow-2xl">
+          <div className="flex items-center justify-between border-b border-[#DAB96A]/25 bg-gradient-to-r from-[#080808] to-[#2B1F11] px-4 py-3.5 sm:px-5 sm:py-4">
             <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-[#DAB96A]">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-[#DAB96A]">
                 CS Resmi {BRAND.name}
               </div>
               <div className="text-sm font-bold text-white">
@@ -42,7 +42,7 @@ export function FloatingWhatsApp() {
               <X className="h-4 w-4" />
             </button>
           </div>
-          <div className="space-y-2 p-4">
+          <div className="space-y-2 p-3.5 sm:p-4">
             <p className="text-xs text-white/75">
               Pilih topik konsultasi agar langsung terhubung ke tim layanan Makassar:
             </p>
@@ -66,11 +66,12 @@ export function FloatingWhatsApp() {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-label="Buka konsultasi WhatsApp UJAS TOUR"
-        className="group flex items-center gap-2.5 rounded-full border-2 border-[#DAB96A] bg-[#080808] px-4 py-3 text-white shadow-xl transition duration-300 hover:-translate-y-1 hover:bg-[#DAB96A] hover:text-[#080808] sm:h-[60px] sm:px-5"
+        className="group flex h-12 items-center gap-2 rounded-full border-2 border-[#DAB96A] bg-[#080808] px-3.5 text-white shadow-xl transition duration-300 hover:-translate-y-1 hover:bg-[#DAB96A] hover:text-[#080808] sm:h-[60px] sm:gap-2.5 sm:px-5"
       >
-        <MessageCircle className="h-6 w-6 text-[#DAB96A] transition group-hover:text-[#080808]" />
+        <MessageCircle className="h-5 w-5 text-[#DAB96A] transition group-hover:text-[#080808] sm:h-6 sm:w-6" />
         <span className="text-xs font-bold sm:text-sm">
-          Chat WA {BRAND.whatsappDisplay}
+          <span className="sm:hidden">WA CS</span>
+          <span className="hidden sm:inline">Chat WA {BRAND.whatsappDisplay}</span>
         </span>
       </button>
     </div>

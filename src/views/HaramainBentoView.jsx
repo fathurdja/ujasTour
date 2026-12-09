@@ -102,12 +102,12 @@ export function HaramainBentoView({
   };
 
   return (
-    <div className="min-h-screen bg-[#F3F1EC] text-[#141414]">
+    <div className="min-h-screen overflow-x-clip bg-[#F3F1EC] text-[#141414]">
       {/* Compact Command Navbar */}
-      <header className="sticky top-[44px] z-30 border-b border-black/10 bg-[#F3F1EC]/90 backdrop-blur-md">
-        <div className="mx-auto flex h-[72px] max-w-[1320px] items-center justify-between px-4 sm:px-6">
+      <header className="sticky top-[44px] z-30 border-b border-black/10 bg-[#F3F1EC]/95 backdrop-blur-md">
+        <div className="mx-auto flex h-[64px] max-w-[1320px] items-center justify-between px-4 sm:h-[72px] sm:px-6">
           <BrandLogo darkText />
-          <div className="hidden items-center gap-2 rounded-full border border-black/10 bg-white p-1 md:flex">
+          <div className="hidden items-center gap-1.5 rounded-full border border-black/10 bg-white p-1 lg:flex">
             {[
               ['Estimator', 'bento-hero'],
               ['Semua Paket', 'bento-packages'],
@@ -129,11 +129,31 @@ export function HaramainBentoView({
             href={buildWhatsAppUrl()}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-[#0D0D10] px-5 py-2.5 text-xs font-bold text-[#DAB96A] transition hover:bg-[#986534] hover:text-white"
+            className="inline-flex items-center gap-2 rounded-full bg-[#0D0D10] px-4 py-2 text-xs font-bold text-[#DAB96A] transition hover:bg-[#986534] hover:text-white sm:px-5 sm:py-2.5"
           >
             <MessageCircle className="h-4 w-4" />
             <span>{BRAND.whatsappDisplay}</span>
           </a>
+        </div>
+
+        {/* Mobile & Tablet Horizontal Quick-Jump Bar */}
+        <div className="flex items-center gap-2 overflow-x-auto border-t border-black/5 bg-white/75 px-4 py-2 lg:hidden">
+          {[
+            ['Estimator', 'bento-hero'],
+            ['5 Paket', 'bento-packages'],
+            ['Cek Fasilitas', 'bento-inspector'],
+            ['Rekening', 'bento-banks'],
+            ['Daftar', 'bento-register'],
+          ].map(([label, target]) => (
+            <button
+              key={target}
+              type="button"
+              onClick={() => scrollTo(target)}
+              className="shrink-0 rounded-full border border-black/10 bg-white px-3.5 py-1 text-xs font-bold text-[#141414] transition hover:bg-[#0D0D10] hover:text-[#DAB96A]"
+            >
+              {label}
+            </button>
+          ))}
         </div>
       </header>
 
@@ -141,7 +161,7 @@ export function HaramainBentoView({
         {/* BENTO ROW 1: Hero + Live Cost Estimator */}
         <section id="bento-hero" className="grid gap-6 lg:grid-cols-12">
           {/* Left Hero Bento Tile (7 cols) */}
-          <div className="relative flex flex-col justify-between overflow-hidden rounded-[28px] bg-[#0D0D10] p-7 text-white shadow-xl sm:p-10 lg:col-span-7">
+          <div className="relative flex flex-col justify-between overflow-hidden rounded-[24px] bg-[#0D0D10] p-5 text-white shadow-xl sm:rounded-[28px] sm:p-8 lg:col-span-7 lg:p-10">
             <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[#DAB96A]/15 blur-3xl" />
 
             <div>
@@ -155,7 +175,7 @@ export function HaramainBentoView({
                 </span>
               </div>
 
-              <h1 className="mt-6 text-3xl font-extrabold leading-[1.12] tracking-tight sm:text-[44px]">
+              <h1 className="mt-5 text-[26px] font-extrabold leading-[1.15] tracking-tight sm:mt-6 sm:text-[36px] lg:text-[44px]">
                 Rencanakan Ibadah <span className="text-[#DAB96A]">Umrah &amp; Haji Khusus</span>{' '}
                 Secara Transparan.
               </h1>
@@ -226,20 +246,20 @@ export function HaramainBentoView({
                   <label className="mb-1.5 block text-xs font-bold text-[#45433E]">
                     2. Pilih Tipe Kamar
                   </label>
-                  <div className="grid grid-cols-3 gap-2">
+                  <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
                     {estPkg.rooms.map((room) => (
                       <button
                         key={room.type}
                         type="button"
                         onClick={() => setEstRoomType(room.type)}
-                        className={`rounded-xl border px-3 py-2.5 text-center transition ${
+                        className={`rounded-xl border px-1.5 py-2.5 text-center transition sm:px-3 ${
                           estRoomType === room.type
                             ? 'border-[#0D0D10] bg-[#0D0D10] text-[#DAB96A]'
                             : 'border-black/10 bg-[#F8F7F4] text-[#141414] hover:border-[#986534]'
                         }`}
                       >
                         <div className="text-xs font-extrabold">{room.type}</div>
-                        <div className="text-[11px] opacity-85">{room.priceLabel}</div>
+                        <div className="text-[10px] opacity-85 sm:text-[11px]">{room.priceLabel}</div>
                       </button>
                     ))}
                   </div>
@@ -321,11 +341,13 @@ export function HaramainBentoView({
         </section>
 
         {/* Accreditation Strip Bento */}
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-          {ACCREDITATIONS.map((a) => (
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          {ACCREDITATIONS.map((a, idx) => (
             <div
               key={a.code}
-              className="rounded-2xl border border-black/10 bg-white px-4 py-3 text-center shadow-xs"
+              className={`rounded-2xl border border-black/10 bg-white px-4 py-3 text-center shadow-xs ${
+                idx === 4 ? 'col-span-2 sm:col-span-1' : ''
+              }`}
             >
               <div className="text-xs font-extrabold text-[#986534]">{a.code}</div>
               <div className="mt-0.5 text-[11px] text-[#54595F]">{a.title}</div>
@@ -592,11 +614,11 @@ export function HaramainBentoView({
                   return (
                     <div
                       key={b.bank}
-                      className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/5 p-4"
+                      className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/5 p-3.5 sm:flex-nowrap sm:p-4"
                     >
                       <div className="min-w-0">
                         <div className="text-xs font-bold text-[#DAB96A]">{b.bank}</div>
-                        <div className="mt-0.5 text-lg font-extrabold tracking-wide text-white">
+                        <div className="mt-0.5 break-all text-base font-extrabold tracking-wide text-white sm:break-normal sm:text-lg">
                           {b.accountNumber}
                         </div>
                         <div className="text-[11px] text-white/60">{b.altNote}</div>

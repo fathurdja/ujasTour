@@ -69,10 +69,10 @@ export function ObsidianSignatureView({
   };
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#141414]">
+    <div className="min-h-screen overflow-x-clip bg-[#FAFAFA] text-[#141414]">
       {/* 1. Header Navigation */}
       <header className="sticky top-[44px] z-30 border-b border-white/10 bg-[#080808]/95 text-white backdrop-blur-md">
-        <div className="mx-auto flex h-[84px] max-w-[1300px] items-center justify-between px-4 sm:px-6">
+        <div className="mx-auto flex h-[72px] max-w-[1300px] items-center justify-between px-4 sm:h-[84px] sm:px-6">
           <a href="#beranda" onClick={(e) => { e.preventDefault(); scrollToSection('beranda'); }}>
             <BrandLogo />
           </a>
@@ -254,8 +254,8 @@ export function ObsidianSignatureView({
       )}
 
       {/* 2. Hero Banner Card (max-w 1300px, radius 50px) */}
-      <section id="beranda" className="px-4 pt-6 sm:px-6 lg:pt-8">
-        <div className="relative mx-auto max-w-[1300px] overflow-hidden rounded-[28px] bg-[#080808] px-6 py-12 text-white shadow-2xl sm:px-10 lg:rounded-[50px] lg:px-14 lg:py-16">
+      <section id="beranda" className="px-3 pt-4 sm:px-6 sm:pt-6 lg:pt-8">
+        <div className="relative mx-auto max-w-[1300px] overflow-hidden rounded-[28px] bg-[#080808] px-5 py-9 text-white shadow-2xl sm:px-10 sm:py-12 lg:rounded-[50px] lg:px-14 lg:py-16">
           {/* Decorative Gold Gradient Circles */}
           <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-[#DAB96A]/12 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-24 left-1/3 h-80 w-80 rounded-full bg-[#986534]/15 blur-3xl" />
@@ -271,7 +271,7 @@ export function ObsidianSignatureView({
               </Reveal>
 
               <Reveal direction="left" delay={100}>
-                <h1 className="mt-5 text-[32px] font-extrabold leading-[1.15] tracking-tight text-white sm:text-[41px]">
+                <h1 className="mt-5 text-[28px] font-extrabold leading-[1.16] tracking-tight text-white sm:text-[36px] lg:text-[41px]">
                   Melayani Umroh dan Haji Khusus —{' '}
                   <span className="text-[#DAB96A]">Semua Bisa Bahagia</span>
                 </h1>
@@ -360,7 +360,7 @@ export function ObsidianSignatureView({
             {[...ACCREDITATIONS, ...ACCREDITATIONS].map((item, idx) => (
               <div
                 key={`${item.code}-${idx}`}
-                className="flex min-w-[240px] items-center gap-3.5 rounded-[30px] border border-[#E8E2D5] bg-white px-6 py-4 shadow-sm"
+                className="flex min-w-[205px] items-center gap-3 rounded-[30px] border border-[#E8E2D5] bg-white px-4 py-3 shadow-sm sm:min-w-[240px] sm:gap-3.5 sm:px-6 sm:py-4"
               >
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F7F5EF] text-xs font-extrabold text-[#986534]">
                   <Award className="h-5 w-5" />
@@ -382,34 +382,34 @@ export function ObsidianSignatureView({
           <Reveal direction="right">
             <div className="relative mx-auto max-w-md lg:mx-0">
               {/* Gold Decorative Circle */}
-              <div className="relative overflow-hidden rounded-[36px] border border-[#DAB96A]/40 bg-gradient-to-br from-[#F7F5EF] to-[#EFE7D4] p-6 pt-8 shadow-lg">
-                <div className="mx-auto flex h-64 w-64 items-center justify-center rounded-full bg-gradient-to-br from-[#DAB96A] to-[#986534] p-1 shadow-xl">
-                  <div className="flex h-full w-full flex-col items-center justify-center rounded-full bg-[#080808] px-6 text-center text-white">
-                    <Sparkles className="mb-2 h-8 w-8 text-[#DAB96A]" />
-                    <div className="text-xs font-bold uppercase tracking-widest text-[#DAB96A]">
+              <div className="relative overflow-hidden rounded-[30px] border border-[#DAB96A]/40 bg-gradient-to-br from-[#F7F5EF] to-[#EFE7D4] p-5 pt-7 shadow-lg sm:rounded-[36px] sm:p-6 sm:pt-8">
+                <div className="mx-auto flex h-52 w-52 items-center justify-center rounded-full bg-gradient-to-br from-[#DAB96A] to-[#986534] p-1 shadow-xl sm:h-64 sm:w-64">
+                  <div className="flex h-full w-full flex-col items-center justify-center rounded-full bg-[#080808] px-5 text-center text-white sm:px-6">
+                    <Sparkles className="mb-1.5 h-7 w-7 text-[#DAB96A] sm:mb-2 sm:h-8 sm:w-8" />
+                    <div className="text-[11px] font-bold uppercase tracking-widest text-[#DAB96A] sm:text-xs">
                       Umrah & Haji Plus
                     </div>
-                    <div className="mt-1 text-lg font-extrabold leading-snug">
+                    <div className="mt-1 text-base font-extrabold leading-snug sm:text-lg">
                       {LEADERSHIP.director}
                     </div>
-                    <div className="mt-2 rounded-full bg-[#986534]/30 px-3 py-1 text-[11px] font-semibold text-[#DAB96A]">
+                    <div className="mt-2 rounded-full bg-[#986534]/30 px-3 py-1 text-[10px] font-semibold text-[#DAB96A] sm:text-[11px]">
                       {BRAND.motto}
                     </div>
                   </div>
                 </div>
-                <p className="mt-5 text-center text-xs font-semibold text-[#54595F]">
+                <p className="mt-4 text-center text-xs font-semibold text-[#54595F] sm:mt-5">
                   Program Umrah & Haji Khusus — &ldquo;{BRAND.tagline}&rdquo;
                 </p>
               </div>
 
-              {/* 4 Floating Icon-Box Badges (Grid on small mobile, floating on md+) */}
-              <div className="mt-4 grid grid-cols-2 gap-3 md:mt-0">
+              {/* 4 Floating Icon-Box Badges (2x2 grid on mobile & tablet, floating on lg+) */}
+              <div className="mt-4 grid grid-cols-2 gap-3 lg:mt-0">
                 {PILLARS.map((pillar, i) => {
                   const posClasses = [
-                    'md:absolute md:-left-6 md:top-6',
-                    'md:absolute md:-right-6 md:top-16',
-                    'md:absolute md:-left-6 md:bottom-12',
-                    'md:absolute md:-right-4 md:bottom-4',
+                    'lg:absolute lg:-left-5 lg:top-6',
+                    'lg:absolute lg:-right-5 lg:top-16',
+                    'lg:absolute lg:-left-5 lg:bottom-12',
+                    'lg:absolute lg:-right-4 lg:bottom-4',
                   ][i];
                   return (
                     <div
@@ -604,12 +604,13 @@ export function ObsidianSignatureView({
             </p>
           </div>
 
-          <div className="mt-11 grid gap-6 md:grid-cols-3">
+          <div className="mt-11 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {bestPackages.map((pkg, idx) => {
               const dirs = ['left', 'down', 'right'];
               const art = idx === 0 ? 'thaif' : idx === 1 ? 'kaaba' : 'nabawi';
+              const tabletSpan = idx === 2 ? 'md:col-span-2 lg:col-span-1' : '';
               return (
-                <Reveal key={pkg.id} direction={dirs[idx]} delay={idx * 90}>
+                <Reveal key={pkg.id} direction={dirs[idx]} delay={idx * 90} className={tabletSpan}>
                   <article className="flex h-full flex-col rounded-[24px] border border-[#E8E2D5] bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl">
                     <div className="relative overflow-hidden rounded-[20px]">
                       <HaramainArtwork variant={art} className="h-48 w-full" />
@@ -706,13 +707,17 @@ export function ObsidianSignatureView({
             </p>
           </div>
 
-          <div className="mt-16 grid items-stretch gap-8 lg:grid-cols-3">
+          <div className="mt-12 grid items-stretch gap-8 md:grid-cols-2 lg:mt-16 lg:grid-cols-3">
             {pricingPackages.map((pkg) => {
               const isFeatured = pkg.featured;
               return (
-                <Reveal key={pkg.id} direction="up">
+                <Reveal
+                  key={pkg.id}
+                  direction="up"
+                  className={isFeatured ? 'mt-6 md:col-span-2 lg:col-span-1 lg:mt-0' : ''}
+                >
                   <div
-                    className={`relative flex h-full flex-col rounded-[40px] p-8 transition duration-300 hover:-translate-y-2 lg:rounded-[56px] ${
+                    className={`relative flex h-full flex-col rounded-[36px] p-6 transition duration-300 hover:-translate-y-2 sm:p-8 lg:rounded-[56px] ${
                       isFeatured
                         ? 'bg-[#080808] text-white shadow-2xl ring-2 ring-[#DAB96A]'
                         : 'border border-[#E8E2D5] bg-white text-[#141414] shadow-md'
@@ -844,7 +849,7 @@ export function ObsidianSignatureView({
           <div className="text-[14px] font-bold uppercase tracking-[0.08em] text-[#DAB96A]">
             Promo Terbatas 45 Seat / Grup
           </div>
-          <h2 className="mt-2 text-[36px] font-semibold leading-tight text-white md:text-[60px]">
+          <h2 className="mt-2 text-[30px] font-semibold leading-tight text-white sm:text-[42px] md:text-[50px] lg:text-[60px]">
             Cek Promo Keberangkatan Terbaru
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-base text-white/80">
@@ -980,13 +985,13 @@ export function ObsidianSignatureView({
           {/* 3-Column Contact & Official Bank Strip */}
           <div
             id="kontak"
-            className="mt-10 grid gap-6 rounded-[28px] bg-[#080808] p-8 text-white md:grid-cols-3"
+            className="mt-10 grid gap-6 rounded-[28px] bg-[#080808] p-6 text-white sm:p-8 md:grid-cols-2 lg:grid-cols-3"
           >
             <div className="group flex items-start gap-4">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#DAB96A] text-[#080808] transition duration-300 group-hover:bg-white group-hover:text-[#986534]">
                 <MapPin className="h-5 w-5" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <div className="text-xs font-bold uppercase tracking-wider text-[#DAB96A]">
                   Kantor Pusat Makassar
                 </div>
@@ -998,13 +1003,13 @@ export function ObsidianSignatureView({
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#DAB96A] text-[#080808] transition duration-300 group-hover:bg-white group-hover:text-[#986534]">
                 <Landmark className="h-5 w-5" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <div className="text-xs font-bold uppercase tracking-wider text-[#DAB96A]">
                   Rekening Resmi PT
                 </div>
                 <div className="mt-1 space-y-1 text-xs text-white/85">
                   {BANK_ACCOUNTS.map((b) => (
-                    <div key={b.bank}>
+                    <div key={b.bank} className="break-all sm:break-normal">
                       <strong>{b.badge}:</strong> {b.accountNumber}
                     </div>
                   ))}
@@ -1012,7 +1017,7 @@ export function ObsidianSignatureView({
               </div>
             </div>
 
-            <div className="group flex items-start gap-4">
+            <div className="group flex items-start gap-4 md:col-span-2 lg:col-span-1">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#DAB96A] text-[#080808] transition duration-300 group-hover:bg-white group-hover:text-[#986534]">
                 <Phone className="h-5 w-5" />
               </div>
@@ -1122,11 +1127,13 @@ export function ObsidianSignatureView({
             </h2>
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
+          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {NEWS_ARTICLES.slice(0, 3).map((article, idx) => (
               <article
                 key={article.id}
-                className="group flex flex-col overflow-hidden rounded-[10px] bg-white shadow-[0_10px_30px_rgba(0,0,0,0.08)]"
+                className={`group flex flex-col overflow-hidden rounded-[10px] bg-white shadow-[0_10px_30px_rgba(0,0,0,0.08)] ${
+                  idx === 2 ? 'md:col-span-2 lg:col-span-1' : ''
+                }`}
               >
                 <div className="overflow-hidden">
                   <HaramainArtwork

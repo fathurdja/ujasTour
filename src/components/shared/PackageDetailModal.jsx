@@ -8,18 +8,18 @@ export function PackageDetailModal({ pkg, onClose, onSelectForForm }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/80 p-0 backdrop-blur-sm sm:items-center sm:p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label={`Detail ${pkg.title}`}
     >
       <div
-        className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-[#DAB96A]/30 bg-white text-[#141414] shadow-2xl"
+        className="relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-t-3xl border border-[#DAB96A]/30 bg-white text-[#141414] shadow-2xl sm:max-h-[90vh] sm:rounded-3xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header Banner */}
-        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-[#E8E2D5] bg-[#080808] px-6 py-5 text-white">
+        <div className="sticky top-0 z-10 flex items-start justify-between gap-3 border-b border-[#E8E2D5] bg-[#080808] px-4 py-4 text-white sm:gap-4 sm:px-6 sm:py-5">
           <div>
             <div className="mb-1.5 flex flex-wrap items-center gap-2">
               <span className="rounded-full bg-[#DAB96A] px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-[#080808]">
