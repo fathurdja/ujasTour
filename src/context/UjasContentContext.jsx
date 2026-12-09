@@ -26,12 +26,46 @@ function getDefaultState() {
 }
 
 function normalizeState(parsed) {
+  const newsDefaultImg = Object.fromEntries(NEWS_ARTICLES.map((n) => [n.id, n.coverImage]));
+  const artDefaultImg = Object.fromEntries(INITIAL_ARTICLES.map((a) => [a.id, a.coverImage]));
+  const grpDefaultPhotos = Object.fromEntries(INITIAL_GROUP_DOCS.map((g) => [g.id, g.photos]));
+
+  const resolvedNews = (Array.isArray(parsed?.news) ? parsed.news : NEWS_ARTICLES).map((n) => ({
+    ...n,
+    coverImage:
+      n.coverImage && (n.coverImage.startsWith('http') || n.coverImage.startsWith('data:'))
+        ? n.coverImage
+        : newsDefaultImg[n.id] || n.coverImage,
+  }));
+
+  const resolvedArticles = (Array.isArray(parsed?.articles) ? parsed.articles : INITIAL_ARTICLES).map(
+    (a) => ({
+      ...a,
+      coverImage:
+        a.coverImage && (a.coverImage.startsWith('http') || a.coverImage.startsWith('data:'))
+          ? a.coverImage
+          : artDefaultImg[a.id] || a.coverImage,
+    }),
+  );
+
+  const resolvedGroups = (Array.isArray(parsed?.groupDocs) ? parsed.groupDocs : INITIAL_GROUP_DOCS).map(
+    (g) => ({
+      ...g,
+      photos:
+        Array.isArray(g.photos) &&
+        g.photos.length > 0 &&
+        g.photos.every((p) => p.url && (p.url.startsWith('http') || p.url.startsWith('data:')))
+          ? g.photos
+          : grpDefaultPhotos[g.id] || g.photos || [],
+    }),
+  );
+
   return {
     packages: Array.isArray(parsed?.packages) && parsed.packages.length ? parsed.packages : PACKAGES,
     metrics: parsed?.metrics || INITIAL_METRICS,
-    news: Array.isArray(parsed?.news) ? parsed.news : NEWS_ARTICLES,
-    articles: Array.isArray(parsed?.articles) ? parsed.articles : INITIAL_ARTICLES,
-    groupDocs: Array.isArray(parsed?.groupDocs) ? parsed.groupDocs : INITIAL_GROUP_DOCS,
+    news: resolvedNews,
+    articles: resolvedArticles,
+    groupDocs: resolvedGroups,
     videoTestimonials:
       Array.isArray(parsed?.videoTestimonials) && parsed.videoTestimonials.length
         ? parsed.videoTestimonials
