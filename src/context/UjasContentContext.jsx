@@ -8,7 +8,7 @@ import {
   VIDEO_TESTIMONIALS,
 } from '../data/ujastourData';
 
-const STORAGE_KEY = 'ujastour_cms_v1';
+const STORAGE_KEY = 'ujastour_cms_v2';
 
 const UjasContentContext = createContext(null);
 

@@ -5,6 +5,76 @@ import akreditasiKanLogo from '../../assets/LOGO PPIU PT AL BAYAN PERMATA UJAS (
 import kemenhajLogo from '../../assets/Logo_Kementerian_Haji_dan_Umrah.png';
 import siskopatuhLogo from '../../assets/siskopatuh.webp';
 
+import photoKaabaNight from '../assets/photos/kaaba-night.jpg';
+import photoNabawiUmbrellas from '../assets/photos/nabawi-umbrellas.jpg';
+import photoQubaGrup184 from '../assets/photos/quba-grup184.jpg';
+import photoManasikPodium from '../assets/photos/manasik-podium.jpg';
+import photoManasikSeminar from '../assets/photos/manasik-seminar.jpg';
+import photoBandaraNov2026 from '../assets/photos/bandara-nov2026.jpg';
+import photoBandaraGrup198 from '../assets/photos/bandara-grup198.jpg';
+
+export const SITE_PHOTOS = {
+  kaabaNight: photoKaabaNight,
+  nabawiUmbrellas: photoNabawiUmbrellas,
+  qubaGrup184: photoQubaGrup184,
+  manasikPodium: photoManasikPodium,
+  manasikSeminar: photoManasikSeminar,
+  bandaraNov2026: photoBandaraNov2026,
+  bandaraGrup198: photoBandaraGrup198,
+};
+
+export const GALLERY_MOMENTS = [
+  {
+    id: 'gal-kaaba',
+    src: photoKaabaNight,
+    category: 'Tanah Suci',
+    title: 'Jamaah Umroh Akbar di Pelataran Masjidil Haram',
+    subtitle: 'Momen khusyuk di depan Ka’bah & Zamzam Tower malam hari',
+  },
+  {
+    id: 'gal-nabawi',
+    src: photoNabawiUmbrellas,
+    category: 'Tanah Suci',
+    title: 'Kebersamaan Jamaah di Payung Masjid Nabawi',
+    subtitle: 'Ziarah & ibadah nyaman di Madinah Al-Munawwarah',
+  },
+  {
+    id: 'gal-quba',
+    src: photoQubaGrup184,
+    category: 'Tanah Suci',
+    title: 'Rombongan Grup 184 di Masjid Quba',
+    subtitle: 'City tour ziarah sejarah Islam bersama pembimbing UJAS TOUR',
+  },
+  {
+    id: 'gal-bandara-nov',
+    src: photoBandaraNov2026,
+    category: 'Keberangkatan Bandara',
+    title: 'Pelepasan Rombongan Jamaah Umrah — 08 Nov 2026',
+    subtitle: 'Suasana penuh haru & kebahagiaan di terminal keberangkatan',
+  },
+  {
+    id: 'gal-bandara-198',
+    src: photoBandaraGrup198,
+    category: 'Keberangkatan Bandara',
+    title: 'Rombongan Grup 198 — 22–23 Juli 2026',
+    subtitle: 'Jamaah Makassar & Gowa siap bertolak dengan koper resmi UJAS',
+  },
+  {
+    id: 'gal-manasik-podium',
+    src: photoManasikPodium,
+    category: 'Manasik',
+    title: 'Manasik Umrah Akbar UJAS TOUR',
+    subtitle: 'Sambutan & pembekalan oleh M. Abyan Usman sebelum keberangkatan',
+  },
+  {
+    id: 'gal-manasik-seminar',
+    src: photoManasikSeminar,
+    category: 'Manasik',
+    title: 'Sesi Bimbingan Teknis & Ibadah',
+    subtitle: 'Pembimbing berseragam batik UJAS mendampingi tanya-jawab jamaah',
+  },
+];
+
 export const BRAND = {
   name: 'UJAS TOUR',
   legalName: 'PT Al-Bayan Permata Ujas',
@@ -529,7 +599,7 @@ export const INITIAL_ARTICLES = [
     author: 'Dr. H. Usman Jasad, S.Ag., M.Pd',
     readTime: '4 Menit Baca',
     date: '05 Desember 2026',
-    coverImage: null,
+    coverImage: photoManasikSeminar,
     summary:
       'Persiapan ibadah Umrah bukan hanya soal koper dan paspor, melainkan menata niat, latihan berjalan untuk thawaf & sai, serta menjaga stamina sejak di tanah air.',
     content:
@@ -542,7 +612,7 @@ export const INITIAL_ARTICLES = [
     author: 'Tim Layanan Haji UJAS TOUR',
     readTime: '5 Menit Baca',
     date: '28 November 2026',
-    coverImage: null,
+    coverImage: photoManasikPodium,
     summary:
       'Memahami skema nomor porsi PIHK dengan masa tunggu 5–7 tahun dibandingkan program Non-Quota langsung berangkat di musim haji berjalan.',
     content:
@@ -555,7 +625,7 @@ export const INITIAL_ARTICLES = [
     author: 'Harisal Habil, S.Pd.I',
     readTime: '3 Menit Baca',
     date: '14 November 2026',
-    coverImage: null,
+    coverImage: photoNabawiUmbrellas,
     summary:
       'Mengenal sejarah perjuangan dakwah Rasulullah SAW di Kota Thaif serta kesejukan udara pegunungan yang menjadi destinasi spesial jamaah UJAS TOUR.',
     content:
@@ -565,53 +635,62 @@ export const INITIAL_ARTICLES = [
 
 export const INITIAL_GROUP_DOCS = [
   {
-    id: 'grp-201',
-    groupCode: 'Umroh Akbar · 201 Jamaah',
-    departureDate: '19 November 2025',
+    id: 'grp-202',
+    groupCode: 'Umroh Akbar · 08 Nov 2026',
+    departureDate: '08 November 2026',
     jamaahCount: 201,
     programName: 'Paket Umrah Bahagia',
     route: 'UPG – JED (Makassar Langsung)',
     description:
-      'Pelepasan khidmat 201 jamaah Umroh Akbar UJAS TOUR dari Bandara Sultan Hasanuddin Makassar bersama tim pembimbing dan keluarga jamaah.',
-    photos: [],
+      'Pelepasan khidmat jamaah Umroh Akbar UJAS TOUR dari terminal keberangkatan menuju Tanah Suci dengan momen doa bersama di depan Ka’bah.',
+    photos: [
+      { id: 'p-202-1', url: photoBandaraNov2026, caption: 'Rombongan di Terminal Keberangkatan' },
+      { id: 'p-202-2', url: photoKaabaNight, caption: 'Doa Bersama di Masjidil Haram' },
+    ],
     videos: [
       {
         id: 'v-201',
-        title: 'Suasana Doa Bersama & Pelepasan 201 Jamaah di Bandara',
+        title: 'Suasana Doa Bersama & Pelepasan Jamaah Umroh Akbar',
         url: 'https://www.youtube.com/results?search_query=Ujas+Tour+201+Jamaah+Umroh+Akbar',
         isLocalFile: false,
       },
     ],
   },
   {
-    id: 'grp-183',
-    groupCode: 'Grup 183 · 47 Jamaah',
-    departureDate: '14 Juli 2025',
+    id: 'grp-198',
+    groupCode: 'Grup 198 · 22–23 Juli 2026',
+    departureDate: '22–23 Juli 2026',
     jamaahCount: 47,
     programName: 'Umrah Bahagia Plus Thaif',
     route: 'UPG – JED | MED – UPG',
     description:
-      'Dokumentasi manasik di Hotel Dalton Makassar hingga rangkaian ibadah thawaf, sai, dan ziarah Kota Thaif rombongan Grup 183.',
-    photos: [],
+      'Dokumentasi rombongan Grup 198 bersama koper resmi UJAS TOUR di bandara hingga ibadah nyaman di pelataran payung Masjid Nabawi.',
+    photos: [
+      { id: 'p-198-1', url: photoBandaraGrup198, caption: 'Rombongan Grup 198 di Bandara' },
+      { id: 'p-198-2', url: photoNabawiUmbrellas, caption: 'Pelataran Payung Masjid Nabawi' },
+    ],
     videos: [
       {
         id: 'v-183',
-        title: 'Dokumentasi Manasik & Keberangkatan Grup 183',
+        title: 'Dokumentasi Manasik & Keberangkatan Grup UJAS TOUR',
         url: 'https://www.youtube.com/results?search_query=Manasik+Umrah+Ujas+Tour+Grup+183',
         isLocalFile: false,
       },
     ],
   },
   {
-    id: 'grp-170',
-    groupCode: 'Grup 170 · Program 13 Hari',
-    departureDate: '17 September 2024',
+    id: 'grp-184',
+    groupCode: 'Grup 184 · Ziarah Quba',
+    departureDate: '14 Agustus 2025',
     jamaahCount: 45,
     programName: 'Paket Umrah Bahagia (13 Hari)',
     route: 'UPG – JED Direct',
     description:
-      'Perjalanan 13 hari jamaah UJAS TOUR Makassar langsung Jeddah dengan penginapan hotel strategis dekat pelataran Masjid Nabawi & Masjidil Haram.',
-    photos: [],
+      'Rombongan Grup 184 mengikuti pembekalan manasik hingga ziarah penuh kebahagiaan di Masjid Quba dan Tanah Suci.',
+    photos: [
+      { id: 'p-184-1', url: photoQubaGrup184, caption: 'Foto Bersama di Masjid Quba' },
+      { id: 'p-184-2', url: photoManasikPodium, caption: 'Manasik Umrah Akbar UJAS TOUR' },
+    ],
     videos: [],
   },
 ];
@@ -619,9 +698,10 @@ export const INITIAL_GROUP_DOCS = [
 export const NEWS_ARTICLES = [
   {
     id: 'news-1',
-    date: '19 November 2025',
+    date: '08 November 2026',
     location: 'Makassar',
     category: 'Keberangkatan Akbar',
+    coverImage: photoBandaraNov2026,
     title: '201 Jamaah Umroh Akbar Ujas Tour Berangkat ke Tanah Suci, Suasana Bandara Penuh Doa dan Berkah',
     excerpt:
       'Sebanyak 201 jamaah dilepas secara khidmat dari Bandara Sultan Hasanuddin Makassar menuju Tanah Suci dengan bimbingan lengkap tim UJAS TOUR.',
@@ -631,45 +711,50 @@ export const NEWS_ARTICLES = [
     date: 'November 2025',
     location: 'Dalton Hotel Makassar',
     category: 'Manasik Ibadah',
+    coverImage: photoManasikPodium,
     title: 'Manasik Umrah Akbar Ujas Tour: Semangat Baru dan Berkah Melimpah di Dalton Hotel Makassar',
     excerpt:
       'Pembekalan tata cara ibadah, simulasi thawaf & sai, serta pengenalan teknis perjalanan agar seluruh jamaah siap secara lahir dan batin.',
   },
   {
     id: 'news-3',
-    date: '14 Juli 2025',
-    location: 'Makassar',
-    category: 'Keberangkatan Grup',
-    title: 'Ujas Tour Memberangkatkan 47 Jemaah Umroh ke Tanah Suci dengan Layanan NYATA',
+    date: '22–23 Juli 2026',
+    location: 'Makassar · Gowa',
+    category: 'Grup 198',
+    coverImage: photoBandaraGrup198,
+    title: 'Ujas Tour Memberangkatkan Jamaah Umroh Grup 198 ke Tanah Suci dengan Layanan NYATA',
     excerpt:
-      'Rombongan 47 jamaah bertolak menuju Madinah dan Makkah bersama pembimbing berpengalaman dan fasilitas hotel strategis.',
+      'Rombongan Grup 198 bertolak menuju Madinah dan Makkah bersama pembimbing berpengalaman dan fasilitas hotel strategis.',
   },
   {
     id: 'news-4',
     date: '2025',
     location: 'Dalton Hotel Makassar',
-    category: 'Grup 183',
-    title: 'Manasik Umrah Ujas Tour Grup 183: Umrah Perdana Sepeninggalan Sang Pendiri',
+    category: 'Manasik & Pembekalan',
+    coverImage: photoManasikSeminar,
+    title: 'Manasik Umrah Ujas Tour Grup 183: Semangat Pelayanan Amanah Sepeninggalan Sang Pendiri',
     excerpt:
-      'Sebanyak 47 jamaah Grup 183 mengikuti manasik penuh haru dan tekad melanjutkan warisan pelayanan amanah bagi tamu-tamu Allah.',
+      'Sebanyak 47 jamaah mengikuti manasik penuh haru dan tekad melanjutkan warisan pelayanan amanah bagi tamu-tamu Allah.',
   },
   {
     id: 'news-5',
-    date: '17 September 2024',
-    location: 'Makassar Langsung Jeddah',
-    category: 'Grup 170',
-    title: 'Jamaah Ujas Tour Program 13 Hari Bertolak dari Makassar Langsung Jeddah',
+    date: '14 Agustus 2025',
+    location: 'Masjid Quba · Madinah',
+    category: 'Grup 184',
+    coverImage: photoQubaGrup184,
+    title: 'Jamaah Ujas Tour Grup 184 Menjalani Ziarah Masjid Quba & Ibadah di Madinah',
     excerpt:
       'Penerbangan langsung tanpa transit melelahkan memudahkan jamaah keluarga dan lansia menjaga stamina sejak tiba di Tanah Suci.',
   },
   {
     id: 'news-6',
     date: '18 Agustus 2024',
-    location: 'Tanah Suci',
-    category: 'Grup 169',
-    title: 'Grup Pemberangkatan 169 Ujas Tour: Senang Bersyukur, Susah Bersabar',
+    location: 'Masjidil Haram · Makkah',
+    category: 'Dokumentasi Makkah',
+    coverImage: photoKaabaNight,
+    title: 'Doa Bersama Jamaah Ujas Tour di Pelataran Ka’bah: Senang Bersyukur, Susah Bersabar',
     excerpt:
-      'Catatan kebersamaan jamaah Grup 169 menghayati nilai kesabaran dan rasa syukur sepanjang rangkaian ibadah di Madinah dan Makkah.',
+      'Catatan kebersamaan jamaah menghayati nilai kesabaran dan rasa syukur sepanjang rangkaian ibadah di Madinah dan Makkah.',
   },
 ];
 

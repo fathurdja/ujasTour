@@ -32,12 +32,16 @@ export function RegistrationForm({
   const waPayload = `Assalamualaikum UJAS TOUR, saya ingin mendaftar / berkonsultasi:%0A• Nama: ${form.nama || '-'}%0A• Alamat: ${form.alamat || '-'}%0A• No. WA: ${form.wa || '-'}%0A• Email: ${form.email || '-'}%0A• Paket: ${form.paket}%0A• Pertanyaan: ${form.pertanyaan || '-'}`;
 
   const isOchre = variant === 'ochre';
-  const inputClass = isOchre
+  const isLight = variant === 'light';
+  const inputClass = isLight
+    ? 'w-full rounded-xl border border-[#DFD4BE] bg-[#FAF7F0] px-4 py-3 text-sm text-[#1C1409] placeholder:text-[#5C4E3C]/65 focus:border-[#9C6F00] focus:bg-white focus:outline-none'
+    : isOchre
     ? 'w-full rounded-xl border border-[#F9B405]/30 bg-[#1C1409]/85 px-4 py-3 text-sm text-[#FFF8E8] placeholder:text-[#DFCFAF]/50 focus:border-[#F9B405] focus:outline-none'
     : 'w-full rounded-xl border border-[#C58F07]/30 bg-[#171005]/90 px-4 py-3 text-sm text-[#FFF8E8] placeholder:text-[#DFCFAF]/50 focus:border-[#F9B405] focus:outline-none';
 
-  const labelClass =
-    'mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#F9B405]';
+  const labelClass = isLight
+    ? 'mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#9C6F00]'
+    : 'mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#F9B405]';
 
   if (submitted) {
     return (
@@ -150,7 +154,7 @@ export function RegistrationForm({
             <option
               key={p.id}
               value={p.title}
-              className="bg-[#1C1409] text-[#FFF8E8]"
+              className={isLight ? 'bg-white text-[#1C1409]' : 'bg-[#1C1409] text-[#FFF8E8]'}
             >
               {p.title} — {p.startingPriceLabel}
             </option>
