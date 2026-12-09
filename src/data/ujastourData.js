@@ -2,6 +2,8 @@ import asitaLogo from '../../assets/asita.webp';
 import bnspLogo from '../../assets/bnsp.webp';
 import kesthuriLogo from '../../assets/Kesthuri.png';
 import akreditasiKanLogo from '../../assets/LOGO PPIU PT AL BAYAN PERMATA UJAS (UJAS TOUR & TRAVEL) .png';
+import kemenhajLogo from '../../assets/Logo_Kementerian_Haji_dan_Umrah.png';
+import siskopatuhLogo from '../../assets/siskopatuh.webp';
 
 export const BRAND = {
   name: 'UJAS TOUR',
@@ -61,16 +63,16 @@ export const ACCREDITATIONS = [
     logo: akreditasiKanLogo,
   },
   {
-    code: 'KEMENAG RI',
-    title: 'Kementerian Agama RI',
-    subtitle: 'Ikhlas Beramal · Resmi PPIU & PIHK',
-    logo: null,
+    code: 'KEMENHAJ RI',
+    title: 'Kementerian Haji dan Umrah RI',
+    subtitle: 'Resmi PPIU & PIHK Republik Indonesia',
+    logo: kemenhajLogo,
   },
   {
     code: 'SISKOPATUH',
-    title: 'SISKOPATUH Kemenag',
+    title: 'SISKOPATUH Kemenhaj',
     subtitle: 'Sistem Pengawasan Terpadu Umrah',
-    logo: null,
+    logo: siskopatuhLogo,
   },
   {
     code: 'BNSP',

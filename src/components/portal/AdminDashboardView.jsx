@@ -185,10 +185,10 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
   if (!authenticated) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#080808] px-4 py-12 text-white">
-        <div className="w-full max-w-md rounded-3xl border border-[#DAB96A]/35 bg-[#141414] p-7 shadow-2xl sm:p-9">
+        <div className="w-full max-w-md rounded-3xl border border-[#F9B405]/35 bg-[#141414] p-7 shadow-2xl sm:p-9">
           <div className="flex items-center justify-between">
             <BrandLogo />
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#DAB96A]/15 text-[#DAB96A]">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#F9B405]/15 text-[#F9B405]">
               <Lock className="h-5 w-5" />
             </span>
           </div>
@@ -209,7 +209,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
             <div>
               <label
                 htmlFor="admin-user"
-                className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#DAB96A]"
+                className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#F9B405]"
               >
                 Username / Email Admin
               </label>
@@ -221,14 +221,14 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                 value={loginUser}
                 onChange={(e) => setLoginUser(e.target.value)}
                 placeholder="admin@ujastour.id"
-                className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-[#DAB96A] focus:outline-none"
+                className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-[#F9B405] focus:outline-none"
               />
             </div>
 
             <div>
               <label
                 htmlFor="admin-pass"
-                className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#DAB96A]"
+                className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#F9B405]"
               >
                 Kata Sandi
               </label>
@@ -241,13 +241,13 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                   value={loginPass}
                   onChange={(e) => setLoginPass(e.target.value)}
                   placeholder="••••••••••••"
-                  className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 pr-11 text-sm text-white placeholder:text-white/35 focus:border-[#DAB96A] focus:outline-none"
+                  className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 pr-11 text-sm text-white placeholder:text-white/35 focus:border-[#F9B405] focus:outline-none"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPass((v) => !v)}
                   aria-label="Tampilkan atau sembunyikan kata sandi"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-white/60 hover:text-[#DAB96A]"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-white/60 hover:text-[#F9B405]"
                 >
                   {showPass ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
@@ -256,7 +256,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
 
             <button
               type="submit"
-              className="w-full rounded-xl bg-[#DAB96A] py-3.5 text-sm font-extrabold text-[#080808] transition hover:bg-[#986534] hover:text-white"
+              className="w-full rounded-xl bg-[#F9B405] py-3.5 text-sm font-extrabold text-[#080808] transition hover:bg-[#9C6F00] hover:text-white"
             >
               Masuk ke Dashboard Admin
             </button>
@@ -265,7 +265,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
           <button
             type="button"
             onClick={onBackToSite}
-            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 py-2.5 text-xs font-semibold text-white/75 transition hover:border-[#DAB96A] hover:text-white"
+            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 py-2.5 text-xs font-semibold text-white/75 transition hover:border-[#F9B405] hover:text-white"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Kembali ke Halaman Utama Website
@@ -516,7 +516,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
           <div className="flex items-center gap-3">
             <BrandLogo compact />
             <div className="hidden sm:block">
-              <div className="text-xs font-extrabold uppercase tracking-wider text-[#DAB96A]">
+              <div className="text-xs font-extrabold uppercase tracking-wider text-[#F9B405]">
                 Dashboard Admin CMS
               </div>
               <div className="text-xs text-white/70">
@@ -529,7 +529,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
             <button
               type="button"
               onClick={onOpenPortal}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#DAB96A] px-3.5 py-2 text-xs font-extrabold text-[#080808] transition hover:bg-white"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#F9B405] px-3.5 py-2 text-xs font-extrabold text-[#080808] transition hover:bg-white"
             >
               <Globe className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Portal Berita</span>
@@ -537,7 +537,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
             <button
               type="button"
               onClick={onBackToSite}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-bold text-white transition hover:border-[#DAB96A]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-bold text-white transition hover:border-[#F9B405]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Website</span>
@@ -556,7 +556,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
 
       {/* Toast Notification */}
       {toast && (
-        <div className="fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full bg-[#080808] px-5 py-3 text-xs font-bold text-[#DAB96A] shadow-2xl ring-1 ring-[#DAB96A]">
+        <div className="fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full bg-[#080808] px-5 py-3 text-xs font-bold text-[#F9B405] shadow-2xl ring-1 ring-[#F9B405]">
           <CheckCircle2 className="h-4 w-4" />
           <span>{toast}</span>
         </div>
@@ -565,30 +565,30 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
       <main className="mx-auto max-w-[1320px] space-y-6 px-4 py-6 sm:px-6">
         {/* Top KPI Bar */}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-          <div className="rounded-2xl border border-[#DAB96A]/40 bg-[#080808] p-4 text-white">
-            <div className="text-[11px] font-bold uppercase text-[#DAB96A]">Jamaah Berangkat</div>
+          <div className="rounded-2xl border border-[#F9B405]/40 bg-[#080808] p-4 text-white">
+            <div className="text-[11px] font-bold uppercase text-[#F9B405]">Jamaah Berangkat</div>
             <div className="mt-1 text-2xl font-extrabold">
               {metrics.totalJamaah.toLocaleString('id-ID')}+
             </div>
           </div>
           <div className="rounded-2xl border border-black/10 bg-white p-4">
-            <div className="text-[11px] font-bold uppercase text-[#986534]">Total Grup</div>
+            <div className="text-[11px] font-bold uppercase text-[#9C6F00]">Total Grup</div>
             <div className="mt-1 text-2xl font-extrabold">{metrics.totalGroups}+</div>
           </div>
           <div className="rounded-2xl border border-black/10 bg-white p-4">
-            <div className="text-[11px] font-bold uppercase text-[#986534]">Album Grup</div>
+            <div className="text-[11px] font-bold uppercase text-[#9C6F00]">Album Grup</div>
             <div className="mt-1 text-2xl font-extrabold">{groupDocs.length}</div>
           </div>
           <div className="rounded-2xl border border-black/10 bg-white p-4">
-            <div className="text-[11px] font-bold uppercase text-[#986534]">Post Berita</div>
+            <div className="text-[11px] font-bold uppercase text-[#9C6F00]">Post Berita</div>
             <div className="mt-1 text-2xl font-extrabold">{news.length}</div>
           </div>
           <div className="rounded-2xl border border-black/10 bg-white p-4">
-            <div className="text-[11px] font-bold uppercase text-[#986534]">Post Artikel</div>
+            <div className="text-[11px] font-bold uppercase text-[#9C6F00]">Post Artikel</div>
             <div className="mt-1 text-2xl font-extrabold">{articles.length}</div>
           </div>
           <div className="flex flex-col justify-between rounded-2xl border border-black/10 bg-white p-4">
-            <div className="text-[11px] font-bold uppercase text-[#986534]">Paket Aktif</div>
+            <div className="text-[11px] font-bold uppercase text-[#9C6F00]">Paket Aktif</div>
             <div className="mt-1 flex items-center justify-between">
               <span className="text-2xl font-extrabold">{packages.length}</span>
               <button
@@ -598,7 +598,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                   notify('Data demo berhasil dikembalikan ke pengaturan awal.');
                 }}
                 title="Reset data demo"
-                className="inline-flex items-center gap-1 rounded-lg bg-[#F4F2ED] px-2 py-1 text-[10px] font-bold text-[#54595F] hover:bg-[#DAB96A] hover:text-[#080808]"
+                className="inline-flex items-center gap-1 rounded-lg bg-[#F4F2ED] px-2 py-1 text-[10px] font-bold text-[#54595F] hover:bg-[#F9B405] hover:text-[#080808]"
               >
                 <RotateCcw className="h-3 w-3" /> Reset
               </button>
@@ -618,7 +618,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                 onClick={() => setActiveTab(tab.id)}
                 className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-extrabold transition ${
                   active
-                    ? 'bg-[#080808] text-[#DAB96A]'
+                    ? 'bg-[#080808] text-[#F9B405]'
                     : 'text-[#54595F] hover:bg-[#F4F2ED] hover:text-[#141414]'
                 }`}
               >
@@ -645,14 +645,14 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
               </p>
 
               {/* Upload Per Folder (Foto & Video sekaligus) */}
-              <div className="rounded-2xl border-2 border-dashed border-[#DAB96A] bg-[#080808] p-4 text-white">
+              <div className="rounded-2xl border-2 border-dashed border-[#F9B405] bg-[#080808] p-4 text-white">
                 <label className="flex cursor-pointer flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#DAB96A] text-[#080808]">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F9B405] text-[#080808]">
                       <FolderUp className="h-5 w-5" />
                     </div>
                     <div>
-                      <div className="text-xs font-extrabold text-[#DAB96A]">
+                      <div className="text-xs font-extrabold text-[#F9B405]">
                         Upload 1 Folder Sekaligus (Foto &amp; Video Keberangkatan)
                       </div>
                       <div className="text-[11px] text-white/75">
@@ -661,7 +661,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                       </div>
                     </div>
                   </div>
-                  <span className="rounded-full bg-[#DAB96A] px-4 py-2 text-xs font-extrabold text-[#080808]">
+                  <span className="rounded-full bg-[#F9B405] px-4 py-2 text-xs font-extrabold text-[#080808]">
                     Pilih Folder
                   </span>
                   <input
@@ -674,7 +674,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                   />
                 </label>
                 {folderSummary && (
-                  <div className="mt-3 rounded-xl bg-white/10 px-3 py-2 text-xs font-semibold text-[#DAB96A]">
+                  <div className="mt-3 rounded-xl bg-white/10 px-3 py-2 text-xs font-semibold text-[#F9B405]">
                     {folderSummary}
                   </div>
                 )}
@@ -682,7 +682,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-[#986534]">
+                  <label className="mb-1 block text-xs font-bold text-[#9C6F00]">
                     Nama / Nomor Grup *
                   </label>
                   <input
@@ -694,7 +694,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-[#986534]">
+                  <label className="mb-1 block text-xs font-bold text-[#9C6F00]">
                     Tanggal Keberangkatan *
                   </label>
                   <input
@@ -711,7 +711,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
 
               <div className="grid gap-4 sm:grid-cols-3">
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-[#986534]">
+                  <label className="mb-1 block text-xs font-bold text-[#9C6F00]">
                     Jumlah Jamaah
                   </label>
                   <input
@@ -725,7 +725,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="mb-1 block text-xs font-bold text-[#986534]">
+                  <label className="mb-1 block text-xs font-bold text-[#9C6F00]">
                     Program Paket
                   </label>
                   <select
@@ -745,7 +745,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-bold text-[#986534]">
+                <label className="mb-1 block text-xs font-bold text-[#9C6F00]">
                   Deskripsi Momen Keberangkatan *
                 </label>
                 <textarea
@@ -761,10 +761,10 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
               </div>
 
               {/* Multi Photo Upload */}
-              <div className="rounded-2xl border border-dashed border-[#986534]/50 bg-[#FBF9F4] p-4">
+              <div className="rounded-2xl border border-dashed border-[#9C6F00]/50 bg-[#FBF9F4] p-4">
                 <label className="flex cursor-pointer items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#DAB96A] text-[#080808]">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F9B405] text-[#080808]">
                       <ImageIcon className="h-5 w-5" />
                     </div>
                     <div>
@@ -816,10 +816,10 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
               <div className="space-y-3 rounded-2xl border border-black/10 bg-[#FAFAFA] p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2 text-xs font-extrabold text-[#141414]">
-                    <Video className="h-4 w-4 text-[#986534]" />
+                    <Video className="h-4 w-4 text-[#9C6F00]" />
                     Video Keberangkatan ({groupLocalVideos.length} File)
                   </div>
-                  <label className="cursor-pointer rounded-full border border-[#080808]/20 bg-white px-3 py-1 text-[11px] font-bold hover:bg-[#DAB96A]">
+                  <label className="cursor-pointer rounded-full border border-[#080808]/20 bg-white px-3 py-1 text-[11px] font-bold hover:bg-[#F9B405]">
                     + File Video (MP4/WebM)
                     <input
                       type="file"
@@ -880,14 +880,14 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                   onChange={(e) =>
                     setGroupForm({ ...groupForm, incrementMetrics: e.target.checked })
                   }
-                  className="h-4 w-4 accent-[#986534]"
+                  className="h-4 w-4 accent-[#9C6F00]"
                 />
                 Otomatis tambahkan jumlah jamaah grup ini ke statistik website
               </label>
 
               <button
                 type="submit"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#080808] py-3 text-sm font-extrabold text-[#DAB96A] transition hover:bg-[#986534] hover:text-white"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#080808] py-3 text-sm font-extrabold text-[#F9B405] transition hover:bg-[#9C6F00] hover:text-white"
               >
                 <Upload className="h-4 w-4" />
                 Publikasikan Dokumentasi Grup
@@ -906,7 +906,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                 >
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-full bg-[#F7F5EF] px-2.5 py-0.5 text-xs font-extrabold text-[#986534]">
+                      <span className="rounded-full bg-[#FBF7EC] px-2.5 py-0.5 text-xs font-extrabold text-[#9C6F00]">
                         {grp.groupCode}
                       </span>
                       <span className="text-xs font-semibold text-[#54595F]">
@@ -915,7 +915,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                     </div>
                     <div className="mt-1.5 text-sm font-extrabold">{grp.programName}</div>
                     <p className="mt-1 text-xs text-[#54595F]">{grp.description}</p>
-                    <div className="mt-2 text-[11px] font-bold text-[#986534]">
+                    <div className="mt-2 text-[11px] font-bold text-[#9C6F00]">
                       {grp.photos?.length || 0} Foto · {grp.videos?.length || 0} Video
                     </div>
                   </div>
@@ -942,7 +942,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
             >
               <h2 className="text-xl font-extrabold">Buat &amp; Terbitkan Berita Baru</h2>
               <div>
-                <label className="mb-1 block text-xs font-bold text-[#986534]">
+                <label className="mb-1 block text-xs font-bold text-[#9C6F00]">
                   Judul Berita *
                 </label>
                 <input
@@ -956,7 +956,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
 
               <div className="grid gap-4 sm:grid-cols-3">
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-[#986534]">Kategori</label>
+                  <label className="mb-1 block text-xs font-bold text-[#9C6F00]">Kategori</label>
                   <select
                     value={newsForm.category}
                     onChange={(e) => setNewsForm({ ...newsForm, category: e.target.value })}
@@ -969,7 +969,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                   </select>
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-[#986534]">Tanggal</label>
+                  <label className="mb-1 block text-xs font-bold text-[#9C6F00]">Tanggal</label>
                   <input
                     value={newsForm.date}
                     onChange={(e) => setNewsForm({ ...newsForm, date: e.target.value })}
@@ -977,7 +977,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-[#986534]">Lokasi</label>
+                  <label className="mb-1 block text-xs font-bold text-[#9C6F00]">Lokasi</label>
                   <input
                     value={newsForm.location}
                     onChange={(e) => setNewsForm({ ...newsForm, location: e.target.value })}
@@ -987,7 +987,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-bold text-[#986534]">
+                <label className="mb-1 block text-xs font-bold text-[#9C6F00]">
                   Ringkasan Singkat *
                 </label>
                 <textarea
@@ -1001,7 +1001,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-bold text-[#986534]">
+                <label className="mb-1 block text-xs font-bold text-[#9C6F00]">
                   Isi Berita Lengkap
                 </label>
                 <textarea
@@ -1014,7 +1014,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
               </div>
 
               <div>
-                <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-[#986534] bg-[#FBF9F4] px-4 py-2.5 text-xs font-bold text-[#986534]">
+                <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-[#9C6F00] bg-[#FBF9F4] px-4 py-2.5 text-xs font-bold text-[#9C6F00]">
                   <Upload className="h-4 w-4" />
                   {newsForm.coverImage ? 'Ganti Foto Cover Berita ✓' : 'Upload Foto Cover Berita'}
                   <input
@@ -1028,7 +1028,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
 
               <button
                 type="submit"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#986534] py-3 text-sm font-extrabold text-white transition hover:bg-[#080808]"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#9C6F00] py-3 text-sm font-extrabold text-white transition hover:bg-[#080808]"
               >
                 <Plus className="h-4 w-4" />
                 Terbitkan Berita ke Website
@@ -1043,7 +1043,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                   className="flex items-start justify-between gap-3 rounded-2xl border border-black/10 bg-white p-4"
                 >
                   <div>
-                    <div className="text-[11px] font-bold text-[#986534]">
+                    <div className="text-[11px] font-bold text-[#9C6F00]">
                       {item.category} · {item.date} · {item.location}
                     </div>
                     <div className="mt-1 text-sm font-extrabold">{item.title}</div>
@@ -1071,7 +1071,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
             >
               <h2 className="text-xl font-extrabold">Tulis &amp; Terbitkan Artikel Edukasi</h2>
               <div>
-                <label className="mb-1 block text-xs font-bold text-[#986534]">
+                <label className="mb-1 block text-xs font-bold text-[#9C6F00]">
                   Judul Artikel *
                 </label>
                 <input
@@ -1085,7 +1085,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
 
               <div className="grid gap-4 sm:grid-cols-3">
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-[#986534]">Topik</label>
+                  <label className="mb-1 block text-xs font-bold text-[#9C6F00]">Topik</label>
                   <select
                     value={articleForm.category}
                     onChange={(e) =>
@@ -1100,7 +1100,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                   </select>
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-[#986534]">Penulis</label>
+                  <label className="mb-1 block text-xs font-bold text-[#9C6F00]">Penulis</label>
                   <input
                     value={articleForm.author}
                     onChange={(e) => setArticleForm({ ...articleForm, author: e.target.value })}
@@ -1108,7 +1108,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-[#986534]">
+                  <label className="mb-1 block text-xs font-bold text-[#9C6F00]">
                     Estimasi Baca
                   </label>
                   <input
@@ -1122,7 +1122,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-bold text-[#986534]">
+                <label className="mb-1 block text-xs font-bold text-[#9C6F00]">
                   Ringkasan Artikel *
                 </label>
                 <textarea
@@ -1135,7 +1135,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-bold text-[#986534]">
+                <label className="mb-1 block text-xs font-bold text-[#9C6F00]">
                   Konten Artikel Lengkap *
                 </label>
                 <textarea
@@ -1148,7 +1148,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
               </div>
 
               <div>
-                <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-[#986534] bg-[#FBF9F4] px-4 py-2.5 text-xs font-bold text-[#986534]">
+                <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-[#9C6F00] bg-[#FBF9F4] px-4 py-2.5 text-xs font-bold text-[#9C6F00]">
                   <Upload className="h-4 w-4" />
                   {articleForm.coverImage
                     ? 'Ganti Gambar Cover Artikel ✓'
@@ -1164,7 +1164,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
 
               <button
                 type="submit"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#080808] py-3 text-sm font-extrabold text-[#DAB96A] transition hover:bg-[#986534] hover:text-white"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#080808] py-3 text-sm font-extrabold text-[#F9B405] transition hover:bg-[#9C6F00] hover:text-white"
               >
                 <Plus className="h-4 w-4" />
                 Terbitkan Artikel
@@ -1179,7 +1179,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                   className="flex items-start justify-between gap-3 rounded-2xl border border-black/10 bg-white p-4"
                 >
                   <div>
-                    <div className="text-[11px] font-bold text-[#986534]">
+                    <div className="text-[11px] font-bold text-[#9C6F00]">
                       {art.category} · {art.author} · {art.readTime}
                     </div>
                     <div className="mt-1 text-sm font-extrabold">{art.title}</div>
@@ -1204,12 +1204,12 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
             {/* Dynamic Jamaah Stats Editor */}
             <form
               onSubmit={handleSaveMetrics}
-              className="rounded-3xl border border-[#DAB96A]/50 bg-white p-6"
+              className="rounded-3xl border border-[#F9B405]/50 bg-white p-6"
             >
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h2 className="flex items-center gap-2 text-xl font-extrabold">
-                    <Users className="h-5 w-5 text-[#986534]" />
+                    <Users className="h-5 w-5 text-[#9C6F00]" />
                     Statistik Dinamis Jamaah &amp; Grup Keberangkatan
                   </h2>
                   <p className="text-xs text-[#54595F]">
@@ -1226,7 +1226,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                       totalGroups: Number(prev.totalGroups) + 1,
                     }))
                   }
-                  className="rounded-full bg-[#F7F5EF] px-4 py-2 text-xs font-extrabold text-[#986534] hover:bg-[#DAB96A] hover:text-[#080808]"
+                  className="rounded-full bg-[#FBF7EC] px-4 py-2 text-xs font-extrabold text-[#9C6F00] hover:bg-[#F9B405] hover:text-[#080808]"
                 >
                   + Simulasi 1 Grup (+45 Jamaah)
                 </button>
@@ -1234,7 +1234,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
 
               <div className="mt-5 grid gap-4 sm:grid-cols-3">
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-[#986534]">
+                  <label className="mb-1 block text-xs font-bold text-[#9C6F00]">
                     Total Jamaah Diberangkatkan
                   </label>
                   <input
@@ -1247,7 +1247,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-[#986534]">
+                  <label className="mb-1 block text-xs font-bold text-[#9C6F00]">
                     Total Grup Keberangkatan
                   </label>
                   <input
@@ -1260,7 +1260,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-[#986534]">
+                  <label className="mb-1 block text-xs font-bold text-[#9C6F00]">
                     Tahun Izin Resmi Kemenag
                   </label>
                   <input
@@ -1276,7 +1276,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
 
               <button
                 type="submit"
-                className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#080808] px-6 py-3 text-xs font-extrabold text-[#DAB96A] transition hover:bg-[#986534] hover:text-white"
+                className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#080808] px-6 py-3 text-xs font-extrabold text-[#F9B405] transition hover:bg-[#9C6F00] hover:text-white"
               >
                 <Save className="h-4 w-4" />
                 Simpan Statistik Dinamis
@@ -1297,7 +1297,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                          <span className="text-xs font-bold text-[#986534]">{pkg.category}</span>
+                          <span className="text-xs font-bold text-[#9C6F00]">{pkg.category}</span>
                           <div className="text-base font-extrabold">{pkg.title}</div>
                         </div>
                         {packages.length > 1 && (
@@ -1352,7 +1352,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                       <div className="mt-3 grid gap-2 sm:grid-cols-3">
                         {pkg.rooms.map((room, rIdx) => (
                           <div key={room.type}>
-                            <label className="mb-1 block text-[10px] font-bold uppercase text-[#986534]">
+                            <label className="mb-1 block text-[10px] font-bold uppercase text-[#9C6F00]">
                               Harga {room.type}
                             </label>
                             <input
@@ -1374,7 +1374,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                       </div>
 
                       {/* Brochure / Pamphlet Upload & Preview */}
-                      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-dashed border-[#986534]/45 bg-[#FBF9F4] p-3">
+                      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-dashed border-[#9C6F00]/45 bg-[#FBF9F4] p-3">
                         <div className="flex items-center gap-3">
                           {pkg.brochureImage ? (
                             <img
@@ -1383,7 +1383,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                               className="h-14 w-14 rounded-lg border border-black/10 object-cover"
                             />
                           ) : (
-                            <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-[#EFE7D4] text-[#986534]">
+                            <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-[#EFE7D4] text-[#9C6F00]">
                               <ImageIcon className="h-5 w-5" />
                             </div>
                           )}
@@ -1400,7 +1400,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                         </div>
 
                         <div className="flex items-center gap-2">
-                          <label className="cursor-pointer rounded-full bg-[#080808] px-3.5 py-1.5 text-[11px] font-bold text-[#DAB96A] transition hover:bg-[#986534] hover:text-white">
+                          <label className="cursor-pointer rounded-full bg-[#080808] px-3.5 py-1.5 text-[11px] font-bold text-[#F9B405] transition hover:bg-[#9C6F00] hover:text-white">
                             {pkg.brochureImage ? 'Ganti Pamflet' : '+ Upload Brosur/Pamflet'}
                             <input
                               type="file"
@@ -1431,7 +1431,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
               >
                 <h3 className="text-lg font-extrabold">Tambah Paket Baru</h3>
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-[#986534]">
+                  <label className="mb-1 block text-xs font-bold text-[#9C6F00]">
                     Nama Paket *
                   </label>
                   <input
@@ -1444,7 +1444,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="mb-1 block text-xs font-bold text-[#986534]">Kategori</label>
+                    <label className="mb-1 block text-xs font-bold text-[#9C6F00]">Kategori</label>
                     <select
                       value={newPkgForm.category}
                       onChange={(e) =>
@@ -1458,7 +1458,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                     </select>
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-bold text-[#986534]">Badge</label>
+                    <label className="mb-1 block text-xs font-bold text-[#9C6F00]">Badge</label>
                     <input
                       value={newPkgForm.badge}
                       onChange={(e) => setNewPkgForm({ ...newPkgForm, badge: e.target.value })}
@@ -1468,7 +1468,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="mb-1 block text-xs font-bold text-[#986534]">
+                    <label className="mb-1 block text-xs font-bold text-[#9C6F00]">
                       Label Harga
                     </label>
                     <input
@@ -1480,7 +1480,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-bold text-[#986534]">
+                    <label className="mb-1 block text-xs font-bold text-[#9C6F00]">
                       Nominal Angka
                     </label>
                     <input
@@ -1495,7 +1495,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="mb-1 block text-xs font-bold text-[#986534]">Maskapai</label>
+                    <label className="mb-1 block text-xs font-bold text-[#9C6F00]">Maskapai</label>
                     <input
                       value={newPkgForm.airline}
                       onChange={(e) => setNewPkgForm({ ...newPkgForm, airline: e.target.value })}
@@ -1503,7 +1503,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-bold text-[#986534]">Durasi</label>
+                    <label className="mb-1 block text-xs font-bold text-[#9C6F00]">Durasi</label>
                     <input
                       value={newPkgForm.duration}
                       onChange={(e) =>
@@ -1513,8 +1513,8 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                     />
                   </div>
                 </div>
-                <div className="rounded-xl border border-dashed border-[#986534]/50 bg-[#FBF9F4] p-3">
-                  <label className="flex cursor-pointer items-center justify-between gap-2 text-xs font-bold text-[#986534]">
+                <div className="rounded-xl border border-dashed border-[#9C6F00]/50 bg-[#FBF9F4] p-3">
+                  <label className="flex cursor-pointer items-center justify-between gap-2 text-xs font-bold text-[#9C6F00]">
                     <span className="inline-flex items-center gap-1.5">
                       <Upload className="h-4 w-4" />
                       {newPkgForm.brochureImage
@@ -1541,7 +1541,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                 </div>
                 <button
                   type="submit"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#986534] py-3 text-xs font-extrabold text-white transition hover:bg-[#080808]"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#9C6F00] py-3 text-xs font-extrabold text-white transition hover:bg-[#080808]"
                 >
                   <Plus className="h-4 w-4" />
                   Tambah Paket ke Katalog Website
@@ -1568,7 +1568,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
               </p>
 
               <div>
-                <label className="mb-1 block text-xs font-bold text-[#986534]">
+                <label className="mb-1 block text-xs font-bold text-[#9C6F00]">
                   Link Video YouTube atau Instagram *
                 </label>
                 <input
@@ -1599,7 +1599,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-bold text-[#986534]">
+                <label className="mb-1 block text-xs font-bold text-[#9C6F00]">
                   Judul Testimoni *
                 </label>
                 <input
@@ -1613,7 +1613,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-[#986534]">
+                  <label className="mb-1 block text-xs font-bold text-[#9C6F00]">
                     Asal Daerah Jamaah
                   </label>
                   <input
@@ -1624,7 +1624,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-[#986534]">Durasi</label>
+                  <label className="mb-1 block text-xs font-bold text-[#9C6F00]">Durasi</label>
                   <input
                     value={videoForm.duration}
                     onChange={(e) => setVideoForm({ ...videoForm, duration: e.target.value })}
@@ -1636,7 +1636,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
 
               <button
                 type="submit"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#080808] py-3 text-sm font-extrabold text-[#DAB96A] transition hover:bg-[#986534] hover:text-white"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#080808] py-3 text-sm font-extrabold text-[#F9B405] transition hover:bg-[#9C6F00] hover:text-white"
               >
                 <Play className="h-4 w-4" />
                 Simpan ke Playlist Video Website
@@ -1655,8 +1655,8 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                     className="flex items-start justify-between gap-3 rounded-2xl border border-black/10 bg-white p-4"
                   >
                     <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold text-[#986534]">
-                        <span className="rounded-full bg-[#F7F5EF] px-2.5 py-0.5 uppercase">
+                      <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold text-[#9C6F00]">
+                        <span className="rounded-full bg-[#FBF7EC] px-2.5 py-0.5 uppercase">
                           {info.platform === 'instagram'
                             ? 'Instagram'
                             : info.platform === 'youtube'

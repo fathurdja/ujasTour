@@ -37,9 +37,9 @@ export const VIEW_OPTIONS = [
 
 export function ViewSwitcher({ activeView, onChange }) {
   return (
-    <div className="sticky top-0 z-50 h-[44px] border-b border-[#DAB96A]/25 bg-[#0B0B0D]/95 px-2.5 text-white backdrop-blur-md sm:px-4">
+    <div className="sticky top-0 z-50 h-[44px] border-b border-[#F9B405]/25 bg-[#0B0B0D]/95 px-2.5 text-white backdrop-blur-md sm:px-4">
       <div className="mx-auto flex h-full max-w-[1320px] items-center justify-between gap-2">
-        <div className="hidden shrink-0 items-center gap-2 text-xs font-semibold text-[#DAB96A] sm:flex">
+        <div className="hidden shrink-0 items-center gap-2 text-xs font-semibold text-[#F9B405] sm:flex">
           <Layers className="h-4 w-4" />
           <span className="hidden xl:inline">Mode Preview UJAS TOUR:</span>
         </div>
@@ -62,9 +62,9 @@ export function ViewSwitcher({ activeView, onChange }) {
                 onClick={() => onChange(view.id)}
                 className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold transition sm:px-3.5 sm:py-1.5 sm:text-xs ${
                   active
-                    ? 'bg-[#DAB96A] text-[#080808] shadow-sm'
+                    ? 'bg-[#F9B405] text-[#080808] shadow-sm'
                     : isUtility
-                    ? 'border border-[#DAB96A]/40 bg-[#DAB96A]/10 text-[#DAB96A] hover:bg-[#DAB96A] hover:text-[#080808]'
+                    ? 'border border-[#F9B405]/40 bg-[#F9B405]/10 text-[#F9B405] hover:bg-[#F9B405] hover:text-[#080808]'
                     : 'bg-white/10 text-white/85 hover:bg-white/20 hover:text-white'
                 }`}
               >

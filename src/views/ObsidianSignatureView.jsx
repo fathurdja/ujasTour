@@ -89,14 +89,14 @@ export function ObsidianSignatureView({
             <button
               type="button"
               onClick={() => scrollToSection('beranda')}
-              className="text-sm font-semibold text-[#DAB96A] transition hover:text-white"
+              className="text-sm font-semibold text-[#F9B405] transition hover:text-white"
             >
               Beranda
             </button>
             <button
               type="button"
               onClick={() => scrollToSection('tentang')}
-              className="text-sm font-semibold text-white/85 transition hover:text-[#DAB96A]"
+              className="text-sm font-semibold text-white/85 transition hover:text-[#F9B405]"
             >
               Tentang
             </button>
@@ -110,14 +110,14 @@ export function ObsidianSignatureView({
               <button
                 type="button"
                 onClick={() => setPaketDropdownOpen((v) => !v)}
-                className="inline-flex items-center gap-1 text-sm font-semibold text-white/85 transition hover:text-[#DAB96A]"
+                className="inline-flex items-center gap-1 text-sm font-semibold text-white/85 transition hover:text-[#F9B405]"
                 aria-expanded={paketDropdownOpen}
               >
                 Paket <ChevronDown className="h-4 w-4" />
               </button>
               {paketDropdownOpen && (
                 <div className="absolute left-0 top-full pt-3">
-                  <div className="w-[240px] rounded-2xl border border-[#DAB96A]/30 bg-[#141414] p-2 shadow-2xl">
+                  <div className="w-[240px] rounded-2xl border border-[#F9B405]/30 bg-[#141414] p-2 shadow-2xl">
                     {packages.map((pkg) => (
                       <button
                         key={pkg.id}
@@ -126,10 +126,10 @@ export function ObsidianSignatureView({
                           setPaketDropdownOpen(false);
                           onOpenPackage(pkg);
                         }}
-                        className="flex w-full flex-col rounded-xl px-3.5 py-2.5 text-left transition hover:bg-[#DAB96A] hover:text-[#080808] group"
+                        className="flex w-full flex-col rounded-xl px-3.5 py-2.5 text-left transition hover:bg-[#F9B405] hover:text-[#080808] group"
                       >
                         <span className="text-xs font-bold">{pkg.title}</span>
-                        <span className="text-[11px] text-[#DAB96A] group-hover:text-[#080808]/80">
+                        <span className="text-[11px] text-[#F9B405] group-hover:text-[#080808]/80">
                           {pkg.startingPriceLabel} · {pkg.duration}
                         </span>
                       </button>
@@ -142,21 +142,21 @@ export function ObsidianSignatureView({
             <button
               type="button"
               onClick={() => scrollToSection('promo')}
-              className="text-sm font-semibold text-white/85 transition hover:text-[#DAB96A]"
+              className="text-sm font-semibold text-white/85 transition hover:text-[#F9B405]"
             >
               Promo
             </button>
             <button
               type="button"
               onClick={() => scrollToSection('berita')}
-              className="text-sm font-semibold text-white/85 transition hover:text-[#DAB96A]"
+              className="text-sm font-semibold text-white/85 transition hover:text-[#F9B405]"
             >
               Berita
             </button>
             <button
               type="button"
               onClick={() => scrollToSection('daftar')}
-              className="text-sm font-semibold text-white/85 transition hover:text-[#DAB96A]"
+              className="text-sm font-semibold text-white/85 transition hover:text-[#F9B405]"
             >
               Daftar
             </button>
@@ -168,7 +168,7 @@ export function ObsidianSignatureView({
               href={buildWhatsAppUrl()}
               target="_blank"
               rel="noreferrer"
-              className="hidden rounded-[25px] bg-[#DAB96A] px-6 py-2.5 text-sm font-bold text-[#080808] transition duration-300 hover:bg-[#986534] hover:text-white sm:inline-flex"
+              className="hidden rounded-[25px] bg-[#F9B405] px-6 py-2.5 text-sm font-bold text-[#080808] transition duration-300 hover:bg-[#9C6F00] hover:text-white sm:inline-flex"
             >
               Hubungi Kami
             </a>
@@ -176,7 +176,7 @@ export function ObsidianSignatureView({
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Buka menu mobile"
-              className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#DAB96A] text-[#DAB96A] lg:hidden"
+              className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#F9B405] text-[#F9B405] lg:hidden"
             >
               <Menu className="h-5 w-5" />
             </button>
@@ -201,7 +201,7 @@ export function ObsidianSignatureView({
                   type="button"
                   onClick={() => setMobileMenuOpen(false)}
                   aria-label="Tutup menu"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#DAB96A]/40 text-[#DAB96A]"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#F9B405]/40 text-[#F9B405]"
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -219,14 +219,14 @@ export function ObsidianSignatureView({
                     key={target}
                     type="button"
                     onClick={() => scrollToSection(target)}
-                    className="block w-full rounded-xl px-4 py-3 text-left text-base font-semibold text-white hover:bg-white/10 hover:text-[#DAB96A]"
+                    className="block w-full rounded-xl px-4 py-3 text-left text-base font-semibold text-white hover:bg-white/10 hover:text-[#F9B405]"
                   >
                     {label}
                   </button>
                 ))}
               </div>
               <div className="mt-6 border-t border-white/10 pt-4">
-                <div className="mb-2 text-xs font-bold uppercase tracking-wider text-[#DAB96A]">
+                <div className="mb-2 text-xs font-bold uppercase tracking-wider text-[#F9B405]">
                   Pilihan Paket
                 </div>
                 <div className="space-y-1">
@@ -241,7 +241,7 @@ export function ObsidianSignatureView({
                       className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-xs font-medium text-white/80 hover:bg-white/10"
                     >
                       <span>{p.title}</span>
-                      <span className="text-[#DAB96A]">{p.startingPriceLabel}</span>
+                      <span className="text-[#F9B405]">{p.startingPriceLabel}</span>
                     </button>
                   ))}
                 </div>
@@ -251,7 +251,7 @@ export function ObsidianSignatureView({
               href={buildWhatsAppUrl()}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#DAB96A] py-3 text-sm font-bold text-[#080808]"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#F9B405] py-3 text-sm font-bold text-[#080808]"
             >
               <MessageCircle className="h-4 w-4" />
               Chat WA {BRAND.whatsappDisplay}
@@ -264,14 +264,14 @@ export function ObsidianSignatureView({
       <section id="beranda" className="px-3 pt-4 sm:px-6 sm:pt-6 lg:pt-8">
         <div className="relative mx-auto max-w-[1300px] overflow-hidden rounded-[28px] bg-[#080808] px-5 py-9 text-white shadow-2xl sm:px-10 sm:py-12 lg:rounded-[50px] lg:px-14 lg:py-16">
           {/* Decorative Gold Gradient Circles */}
-          <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-[#DAB96A]/12 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-24 left-1/3 h-80 w-80 rounded-full bg-[#986534]/15 blur-3xl" />
+          <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-[#F9B405]/12 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-24 left-1/3 h-80 w-80 rounded-full bg-[#9C6F00]/15 blur-3xl" />
 
           <div className="relative grid items-center gap-10 lg:grid-cols-12">
             {/* Left 56% */}
             <div className="lg:col-span-7">
               <Reveal direction="down">
-                <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#DAB96A]/50 bg-[#DAB96A]/10 px-4 py-1.5 text-xs font-bold tracking-wider text-[#DAB96A]">
+                <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#F9B405]/50 bg-[#F9B405]/10 px-4 py-1.5 text-xs font-bold tracking-wider text-[#F9B405]">
                   <ShieldCheck className="h-4 w-4" />
                   <span>{BRAND.ppiuShort} · {BRAND.pihkShort}</span>
                 </div>
@@ -280,7 +280,7 @@ export function ObsidianSignatureView({
               <Reveal direction="left" delay={100}>
                 <h1 className="mt-5 text-[28px] font-extrabold leading-[1.16] tracking-tight text-white sm:text-[36px] lg:text-[41px]">
                   Melayani Umroh dan Haji Khusus —{' '}
-                  <span className="text-[#DAB96A]">Semua Bisa Bahagia</span>
+                  <span className="text-[#F9B405]">Semua Bisa Bahagia</span>
                 </h1>
               </Reveal>
 
@@ -297,7 +297,7 @@ export function ObsidianSignatureView({
                   <button
                     type="button"
                     onClick={() => scrollToSection('daftar')}
-                    className="rounded-[25px] bg-[#DAB96A] px-7 py-3.5 text-sm font-bold text-[#080808] shadow-lg transition duration-300 hover:bg-[#986534] hover:text-white sm:text-base"
+                    className="rounded-[25px] bg-[#F9B405] px-7 py-3.5 text-sm font-bold text-[#080808] shadow-lg transition duration-300 hover:bg-[#9C6F00] hover:text-white sm:text-base"
                   >
                     Daftar Sekarang
                   </button>
@@ -307,13 +307,13 @@ export function ObsidianSignatureView({
                       type="button"
                       onClick={() => onOpenVideo(videoTestimonials[0]?.id)}
                       aria-label="Putar video testimoni jamaah UJAS TOUR"
-                      className="glow-ripple-btn flex h-[60px] w-[60px] items-center justify-center rounded-full bg-[#DAB96A] text-[#080808] shadow-lg transition hover:scale-105 hover:bg-white"
+                      className="glow-ripple-btn flex h-[60px] w-[60px] items-center justify-center rounded-full bg-[#F9B405] text-[#080808] shadow-lg transition hover:scale-105 hover:bg-white"
                     >
                       <Play className="ml-0.5 h-6 w-6 fill-current" />
                     </button>
                     <div className="text-xs leading-snug">
                       <div className="font-bold text-white">Tonton Video Testimoni</div>
-                      <div className="text-[#DAB96A]">
+                      <div className="text-[#F9B405]">
                         {videoTestimonials.length} Kisah Jamaah Makassar &amp; Daerah
                       </div>
                     </div>
@@ -326,12 +326,12 @@ export function ObsidianSignatureView({
             <div className="lg:col-span-5">
               <Reveal direction="right" delay={150}>
                 <div className="relative mx-auto max-w-md">
-                  <div className="overflow-hidden rounded-[32px] border border-[#DAB96A]/35 bg-[#141414] shadow-2xl">
+                  <div className="overflow-hidden rounded-[32px] border border-[#F9B405]/35 bg-[#141414] shadow-2xl">
                     <HaramainArtwork variant="kaaba" className="h-64 w-full sm:h-72" />
-                    <div className="border-t border-[#DAB96A]/20 bg-gradient-to-b from-[#141414] to-[#080808] p-6">
+                    <div className="border-t border-[#F9B405]/20 bg-gradient-to-b from-[#141414] to-[#080808] p-6">
                       <div className="flex items-center justify-between">
                         <div>
-                          <div className="text-xs font-bold uppercase tracking-widest text-[#DAB96A]">
+                          <div className="text-xs font-bold uppercase tracking-widest text-[#F9B405]">
                             Kantor Pusat Makassar
                           </div>
                           <div className="mt-1 text-base font-extrabold text-white">
@@ -339,8 +339,8 @@ export function ObsidianSignatureView({
                           </div>
                           <div className="text-xs text-white/65">{LEADERSHIP.directorRole}</div>
                         </div>
-                        <div className="rounded-2xl bg-[#DAB96A]/15 px-3 py-2 text-center ring-1 ring-[#DAB96A]/40">
-                          <div className="text-lg font-extrabold text-[#DAB96A]">
+                        <div className="rounded-2xl bg-[#F9B405]/15 px-3 py-2 text-center ring-1 ring-[#F9B405]/40">
+                          <div className="text-lg font-extrabold text-[#F9B405]">
                             {metrics.totalGroups}+
                           </div>
                           <div className="text-[10px] font-semibold uppercase text-white/75">Grup</div>
@@ -358,7 +358,7 @@ export function ObsidianSignatureView({
       {/* 3. Afiliasi & Akreditasi Resmi (Carousel Strip) */}
       <section className="py-12">
         <div className="mx-auto max-w-[1140px] px-4 text-center">
-          <div className="text-[14px] font-bold uppercase tracking-[0.08em] text-[#986534]">
+          <div className="text-[14px] font-bold uppercase tracking-[0.08em] text-[#9C6F00]">
             Legalitas & Akreditasi
           </div>
           <h2 className="mt-1 text-2xl font-extrabold text-[#141414] sm:text-3xl">
@@ -382,7 +382,7 @@ export function ObsidianSignatureView({
                     />
                   </div>
                 ) : (
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F7F5EF] text-xs font-extrabold text-[#986534]">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FBF7EC] text-xs font-extrabold text-[#9C6F00]">
                     <Award className="h-5 w-5" />
                   </div>
                 )}
@@ -403,17 +403,17 @@ export function ObsidianSignatureView({
           <Reveal direction="right">
             <div className="relative mx-auto max-w-md lg:mx-0">
               {/* Gold Decorative Circle */}
-              <div className="relative overflow-hidden rounded-[30px] border border-[#DAB96A]/40 bg-gradient-to-br from-[#F7F5EF] to-[#EFE7D4] p-5 pt-7 shadow-lg sm:rounded-[36px] sm:p-6 sm:pt-8">
-                <div className="mx-auto flex h-52 w-52 items-center justify-center rounded-full bg-gradient-to-br from-[#DAB96A] to-[#986534] p-1 shadow-xl sm:h-64 sm:w-64">
+              <div className="relative overflow-hidden rounded-[30px] border border-[#F9B405]/40 bg-gradient-to-br from-[#FBF7EC] to-[#EFE7D4] p-5 pt-7 shadow-lg sm:rounded-[36px] sm:p-6 sm:pt-8">
+                <div className="mx-auto flex h-52 w-52 items-center justify-center rounded-full bg-gradient-to-br from-[#F9B405] via-[#DC9723] to-[#9C6F00] p-1 shadow-xl sm:h-64 sm:w-64">
                   <div className="flex h-full w-full flex-col items-center justify-center rounded-full bg-[#080808] px-5 text-center text-white sm:px-6">
-                    <Sparkles className="mb-1.5 h-7 w-7 text-[#DAB96A] sm:mb-2 sm:h-8 sm:w-8" />
-                    <div className="text-[11px] font-bold uppercase tracking-widest text-[#DAB96A] sm:text-xs">
+                    <Sparkles className="mb-1.5 h-7 w-7 text-[#F9B405] sm:mb-2 sm:h-8 sm:w-8" />
+                    <div className="text-[11px] font-bold uppercase tracking-widest text-[#F9B405] sm:text-xs">
                       Umrah & Haji Plus
                     </div>
                     <div className="mt-1 text-base font-extrabold leading-snug sm:text-lg">
                       {LEADERSHIP.director}
                     </div>
-                    <div className="mt-2 rounded-full bg-[#986534]/30 px-3 py-1 text-[10px] font-semibold text-[#DAB96A] sm:text-[11px]">
+                    <div className="mt-2 rounded-full bg-[#9C6F00]/30 px-3 py-1 text-[10px] font-semibold text-[#F9B405] sm:text-[11px]">
                       {BRAND.motto}
                     </div>
                   </div>
@@ -437,7 +437,7 @@ export function ObsidianSignatureView({
                       key={pillar.id}
                       className={`${posClasses} rounded-[13px] px-4 py-3 shadow-xl transition duration-300 hover:-translate-y-2 ${
                         pillar.highlight
-                          ? 'bg-[#080808] text-[#DAB96A] ring-1 ring-[#DAB96A]/50'
+                          ? 'bg-[#080808] text-[#F9B405] ring-1 ring-[#F9B405]/50'
                           : 'bg-white text-[#141414] ring-1 ring-[#E8E2D5]'
                       }`}
                     >
@@ -454,7 +454,7 @@ export function ObsidianSignatureView({
           {/* Right 50%: Content */}
           <Reveal direction="left">
             <div>
-              <div className="text-[14px] font-bold uppercase tracking-[0.08em] text-[#986534]">
+              <div className="text-[14px] font-bold uppercase tracking-[0.08em] text-[#9C6F00]">
                 Keunggulan UJAS TOUR
               </div>
               <h2 className="mt-2 text-[32px] font-bold leading-[1.15] text-[#141414] lg:text-[45px]">
@@ -474,7 +474,7 @@ export function ObsidianSignatureView({
                       key={pillar.id}
                       className="flex items-start gap-4 rounded-2xl border border-[#E8E2D5] bg-white p-4 shadow-sm"
                     >
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F7F5EF] text-[#986534]">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FBF7EC] text-[#9C6F00]">
                         <Icon className="h-5 w-5" />
                       </div>
                       <div>
@@ -497,7 +497,7 @@ export function ObsidianSignatureView({
         <div className="mx-auto grid max-w-[1140px] items-center gap-12 px-4 lg:grid-cols-2">
           <Reveal direction="right">
             <div>
-              <div className="text-[14px] font-bold uppercase tracking-[0.08em] text-[#986534]">
+              <div className="text-[14px] font-bold uppercase tracking-[0.08em] text-[#9C6F00]">
                 Tentang Kami
               </div>
               <h2 className="mt-2 text-[32px] font-bold leading-[1.15] text-[#141414] lg:text-[45px]">
@@ -516,7 +516,7 @@ export function ObsidianSignatureView({
                     key={val.label}
                     className="rounded-2xl border border-[#E8E2D5] bg-[#FAFAFA] p-4"
                   >
-                    <div className="text-sm font-extrabold text-[#986534]">{val.label}</div>
+                    <div className="text-sm font-extrabold text-[#9C6F00]">{val.label}</div>
                     <p className="mt-1 text-xs leading-relaxed text-[#54595F]">{val.desc}</p>
                   </div>
                 ))}
@@ -526,14 +526,14 @@ export function ObsidianSignatureView({
                 <button
                   type="button"
                   onClick={() => scrollToSection('daftar')}
-                  className="rounded-[25px] bg-[#080808] px-7 py-3 text-sm font-semibold text-white transition duration-300 hover:bg-[#DAB96A] hover:text-[#080808]"
+                  className="rounded-[25px] bg-[#080808] px-7 py-3 text-sm font-semibold text-white transition duration-300 hover:bg-[#F9B405] hover:text-[#080808]"
                 >
                   Konsultasi Sekarang
                 </button>
                 <a
                   href="#kontak"
                   onClick={(e) => { e.preventDefault(); scrollToSection('kontak'); }}
-                  className="rounded-[25px] border border-[#986534] px-6 py-3 text-sm font-semibold text-[#986534] transition hover:bg-[#986534] hover:text-white"
+                  className="rounded-[25px] border border-[#9C6F00] px-6 py-3 text-sm font-semibold text-[#9C6F00] transition hover:bg-[#9C6F00] hover:text-white"
                 >
                   Cek Legalitas &amp; Rekening
                 </a>
@@ -542,10 +542,10 @@ export function ObsidianSignatureView({
           </Reveal>
 
           <Reveal direction="left">
-            <div className="relative rounded-[36px] border-2 border-[#DAB96A]/45 bg-[#080808] p-4 text-white shadow-2xl">
+            <div className="relative rounded-[36px] border-2 border-[#F9B405]/45 bg-[#080808] p-4 text-white shadow-2xl">
               <HaramainArtwork variant="nabawi" className="h-64 w-full rounded-[26px] sm:h-72" />
               <div className="mt-4 rounded-2xl bg-[#141414] p-5">
-                <div className="text-xs font-bold uppercase tracking-wider text-[#DAB96A]">
+                <div className="text-xs font-bold uppercase tracking-wider text-[#F9B405]">
                   Jaringan Cabang &amp; Pelepasan Jamaah
                 </div>
                 <p className="mt-1.5 text-sm font-semibold text-white">
@@ -564,16 +564,16 @@ export function ObsidianSignatureView({
       <section className="px-4 py-12">
         <Reveal direction="up">
           <div className="relative mx-auto max-w-[1120px] overflow-hidden rounded-[32px] bg-[#080808] px-6 py-10 text-white shadow-2xl sm:px-12 lg:rounded-[80px] lg:py-12">
-            <div className="pointer-events-none absolute -right-12 -top-12 h-64 w-64 rounded-full border-[18px] border-[#986534]/25" />
+            <div className="pointer-events-none absolute -right-12 -top-12 h-64 w-64 rounded-full border-[18px] border-[#9C6F00]/25" />
             <div className="relative grid items-center gap-8 lg:grid-cols-12">
               {/* Left Smartphone Mockup */}
               <div className="flex justify-center lg:col-span-4">
-                <div className="w-56 rounded-[32px] border-4 border-[#DAB96A]/60 bg-[#141414] p-4 shadow-2xl">
+                <div className="w-56 rounded-[32px] border-4 border-[#F9B405]/60 bg-[#141414] p-4 shadow-2xl">
                   <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-white/20" />
                   <div className="rounded-2xl bg-[#080808] p-4 text-center">
-                    <div className="text-xs font-extrabold text-[#DAB96A]">ujastour.id</div>
+                    <div className="text-xs font-extrabold text-[#F9B405]">ujastour.id</div>
                     <div className="mt-1 text-sm font-bold text-white">Admin Layanan Resmi</div>
-                    <div className="mt-2 rounded-xl bg-[#DAB96A]/15 px-3 py-2 text-[11px] text-[#DAB96A]">
+                    <div className="mt-2 rounded-xl bg-[#F9B405]/15 px-3 py-2 text-[11px] text-[#F9B405]">
                       &ldquo;Assalamualaikum, silakan pilih jadwal keberangkatan Umrah / Haji Anda.&rdquo;
                     </div>
                   </div>
@@ -582,7 +582,7 @@ export function ObsidianSignatureView({
 
               {/* Right Copy */}
               <div className="text-center lg:col-span-8 lg:text-left">
-                <div className="text-[14px] font-bold uppercase tracking-[0.08em] text-[#DAB96A]">
+                <div className="text-[14px] font-bold uppercase tracking-[0.08em] text-[#F9B405]">
                   Konsultasi Cepat
                 </div>
                 <h2 className="mt-2 text-2xl font-extrabold text-white sm:text-4xl">
@@ -597,7 +597,7 @@ export function ObsidianSignatureView({
                     href={buildWhatsAppUrl()}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2.5 rounded-[25px] bg-[#DAB96A] px-7 py-3.5 text-sm font-bold text-[#080808] transition duration-300 hover:bg-white"
+                    className="inline-flex items-center gap-2.5 rounded-[25px] bg-[#F9B405] px-7 py-3.5 text-sm font-bold text-[#080808] transition duration-300 hover:bg-white"
                   >
                     <MessageCircle className="h-5 w-5" />
                     Chat WhatsApp ({BRAND.whatsappDisplay})
@@ -613,7 +613,7 @@ export function ObsidianSignatureView({
       <section id="paket" className="py-12 lg:py-[75px]">
         <div className="mx-auto max-w-[1140px] px-4">
           <div className="text-center">
-            <div className="text-[14px] font-bold uppercase tracking-[0.08em] text-[#986534]">
+            <div className="text-[14px] font-bold uppercase tracking-[0.08em] text-[#9C6F00]">
               Program Pilihan
             </div>
             <h2 className="mt-2 text-[32px] font-bold leading-[1.15] text-[#141414] lg:text-[45px]">
@@ -645,14 +645,14 @@ export function ObsidianSignatureView({
                             alt={`Brosur ${pkg.title}`}
                             className="h-48 w-full object-cover transition duration-300 group-hover:scale-105"
                           />
-                          <span className="absolute bottom-3 right-3 rounded-full bg-black/75 px-3 py-1 text-[11px] font-bold text-[#DAB96A] backdrop-blur-sm">
+                          <span className="absolute bottom-3 right-3 rounded-full bg-black/75 px-3 py-1 text-[11px] font-bold text-[#F9B405] backdrop-blur-sm">
                             Lihat Pamflet
                           </span>
                         </button>
                       ) : (
                         <HaramainArtwork variant={art} className="h-48 w-full" />
                       )}
-                      <span className="absolute left-3 top-3 rounded-full bg-[#DAB96A] px-3 py-1 text-xs font-extrabold text-[#080808]">
+                      <span className="absolute left-3 top-3 rounded-full bg-[#F9B405] px-3 py-1 text-xs font-extrabold text-[#080808]">
                         {pkg.badge}
                       </span>
                     </div>
@@ -666,7 +666,7 @@ export function ObsidianSignatureView({
                       <ul className="mt-4 space-y-2">
                         {pkg.highlights.map((item) => (
                           <li key={item} className="flex items-start gap-2 text-sm text-[#54595F]">
-                            <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#986534]" />
+                            <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#9C6F00]" />
                             <span>{item}</span>
                           </li>
                         ))}
@@ -681,17 +681,17 @@ export function ObsidianSignatureView({
                         <div className="mt-1 text-xs text-[#54595F]">{pkg.hotels.madinah}</div>
                         <div className="mt-3 flex items-center justify-between gap-2">
                           <div>
-                            <div className="text-[11px] font-bold uppercase text-[#986534]">
+                            <div className="text-[11px] font-bold uppercase text-[#9C6F00]">
                               Mulai Dari
                             </div>
-                            <div className="text-xl font-extrabold text-[#986534]">
+                            <div className="text-xl font-extrabold text-[#9C6F00]">
                               {pkg.startingPriceLabel}
                             </div>
                           </div>
                           <button
                             type="button"
                             onClick={() => onOpenPackage(pkg)}
-                            className="rounded-[25px] bg-[#080808] px-5 py-2.5 text-xs font-bold text-white transition hover:bg-[#DAB96A] hover:text-[#080808]"
+                            className="rounded-[25px] bg-[#080808] px-5 py-2.5 text-xs font-bold text-white transition hover:bg-[#F9B405] hover:text-[#080808]"
                           >
                             Detail Paket
                           </button>
@@ -712,13 +712,13 @@ export function ObsidianSignatureView({
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'linear-gradient(135deg, rgba(8,8,8,0.92), rgba(152,101,52,0.55))',
+              'linear-gradient(135deg, rgba(8,8,8,0.92), rgba(156,111,0,0.55))',
           }}
         />
         <div className="relative mx-auto grid max-w-[1140px] grid-cols-2 gap-8 px-4 text-center md:grid-cols-4">
           {dynamicStats.map((stat) => (
             <div key={stat.label}>
-              <div className="text-4xl font-extrabold text-[#DAB96A] sm:text-[45px]">
+              <div className="text-4xl font-extrabold text-[#F9B405] sm:text-[45px]">
                 <CountUpNumber target={stat.value} suffix={stat.suffix} />
               </div>
               <div className="mt-2 text-xs font-bold uppercase tracking-wider text-white/90 sm:text-sm">
@@ -733,7 +733,7 @@ export function ObsidianSignatureView({
       <section id="pricing" className="py-14 lg:py-[85px]">
         <div className="mx-auto max-w-[1140px] px-4">
           <div className="text-center">
-            <div className="text-[14px] font-bold uppercase tracking-[0.08em] text-[#986534]">
+            <div className="text-[14px] font-bold uppercase tracking-[0.08em] text-[#9C6F00]">
               Transparansi Biaya
             </div>
             <h2 className="mt-2 text-[32px] font-bold leading-[1.15] text-[#141414] lg:text-[45px]">
@@ -757,13 +757,13 @@ export function ObsidianSignatureView({
                   <div
                     className={`relative flex h-full flex-col rounded-[36px] p-6 transition duration-300 hover:-translate-y-2 sm:p-8 lg:rounded-[56px] ${
                       isFeatured
-                        ? 'bg-[#080808] text-white shadow-2xl ring-2 ring-[#DAB96A]'
+                        ? 'bg-[#080808] text-white shadow-2xl ring-2 ring-[#F9B405]'
                         : 'border border-[#E8E2D5] bg-white text-[#141414] shadow-md'
                     }`}
                   >
                     {/* Featured Gold Crown Header */}
                     {isFeatured && (
-                      <div className="mx-auto -mt-12 mb-4 inline-flex items-center gap-2 rounded-full border border-[#DAB96A] bg-[#141414] px-5 py-2 text-xs font-extrabold uppercase tracking-wider text-[#DAB96A] shadow-lg">
+                      <div className="mx-auto -mt-12 mb-4 inline-flex items-center gap-2 rounded-full border border-[#F9B405] bg-[#141414] px-5 py-2 text-xs font-extrabold uppercase tracking-wider text-[#F9B405] shadow-lg">
                         <Sparkles className="h-4 w-4" />
                         Program Unggulan Non-Quota
                       </div>
@@ -772,7 +772,7 @@ export function ObsidianSignatureView({
                     <div className="text-center">
                       <span
                         className={`text-xs font-bold uppercase tracking-widest ${
-                          isFeatured ? 'text-[#DAB96A]' : 'text-[#986534]'
+                          isFeatured ? 'text-[#F9B405]' : 'text-[#9C6F00]'
                         }`}
                       >
                         {pkg.duration}
@@ -783,8 +783,8 @@ export function ObsidianSignatureView({
                       <div
                         className={`mx-auto mt-5 inline-block rounded-[57px] px-7 py-3 ${
                           isFeatured
-                            ? 'bg-[#DAB96A] text-[#080808]'
-                            : 'bg-[#F7F5EF] text-[#986534]'
+                            ? 'bg-[#F9B405] text-[#080808]'
+                            : 'bg-[#FBF7EC] text-[#9C6F00]'
                         }`}
                       >
                         <div className="text-2xl font-extrabold">
@@ -823,8 +823,8 @@ export function ObsidianSignatureView({
                           <span
                             className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
                               isFeatured
-                                ? 'bg-[#DAB96A] text-[#080808]'
-                                : 'bg-[#F7F5EF] text-[#986534]'
+                                ? 'bg-[#F9B405] text-[#080808]'
+                                : 'bg-[#FBF7EC] text-[#9C6F00]'
                             }`}
                           >
                             <Check className="h-3.5 w-3.5" />
@@ -845,8 +845,8 @@ export function ObsidianSignatureView({
                         }}
                         className={`w-full rounded-[25px] py-3.5 text-sm font-bold transition duration-300 ${
                           isFeatured
-                            ? 'bg-[#DAB96A] text-[#080808] hover:bg-white'
-                            : 'bg-[#986534] text-white hover:bg-[#DAB96A] hover:text-[#080808]'
+                            ? 'bg-[#F9B405] text-[#080808] hover:bg-white'
+                            : 'bg-[#9C6F00] text-white hover:bg-[#F9B405] hover:text-[#080808]'
                         }`}
                       >
                         Daftar Sekarang
@@ -856,7 +856,7 @@ export function ObsidianSignatureView({
                         onClick={() => onOpenPackage(pkg)}
                         className={`w-full rounded-[25px] py-2.5 text-xs font-bold transition ${
                           isFeatured
-                            ? 'text-[#DAB96A] hover:underline'
+                            ? 'text-[#F9B405] hover:underline'
                             : 'text-[#54595F] hover:text-[#141414]'
                         }`}
                       >
@@ -868,8 +868,8 @@ export function ObsidianSignatureView({
                           onClick={() => onOpenBrochure(pkg)}
                           className={`w-full rounded-[25px] border py-2 text-xs font-bold transition ${
                             isFeatured
-                              ? 'border-[#DAB96A]/40 text-[#DAB96A] hover:bg-[#DAB96A] hover:text-[#080808]'
-                              : 'border-[#986534]/35 text-[#986534] hover:bg-[#F7F5EF]'
+                              ? 'border-[#F9B405]/40 text-[#F9B405] hover:bg-[#F9B405] hover:text-[#080808]'
+                              : 'border-[#9C6F00]/35 text-[#9C6F00] hover:bg-[#FBF7EC]'
                           }`}
                         >
                           Lihat Brosur / Pamflet
@@ -893,11 +893,11 @@ export function ObsidianSignatureView({
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'linear-gradient(135deg, rgba(8,8,8,0.9), rgba(152,101,52,0.62))',
+              'linear-gradient(135deg, rgba(8,8,8,0.9), rgba(156,111,0,0.62))',
           }}
         />
         <div className="relative mx-auto max-w-[1140px] px-4">
-          <div className="text-[14px] font-bold uppercase tracking-[0.08em] text-[#DAB96A]">
+          <div className="text-[14px] font-bold uppercase tracking-[0.08em] text-[#F9B405]">
             Promo Terbatas 45 Seat / Grup
           </div>
           <h2 className="mt-2 text-[30px] font-semibold leading-tight text-white sm:text-[42px] md:text-[50px] lg:text-[60px]">
@@ -911,7 +911,7 @@ export function ObsidianSignatureView({
             <button
               type="button"
               onClick={() => onOpenPackage(packages[0])}
-              className="rounded-[25px] bg-[#DAB96A] px-8 py-4 text-base font-bold text-[#080808] transition hover:bg-[#986534] hover:text-white"
+              className="rounded-[25px] bg-[#F9B405] px-8 py-4 text-base font-bold text-[#080808] transition hover:bg-[#9C6F00] hover:text-white"
             >
               Lihat Promo 15 Free 1
             </button>
@@ -924,7 +924,7 @@ export function ObsidianSignatureView({
         <div className="mx-auto max-w-[1140px] px-4">
           <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <div className="text-[14px] font-bold uppercase tracking-[0.08em] text-[#986534]">
+              <div className="text-[14px] font-bold uppercase tracking-[0.08em] text-[#9C6F00]">
                 Suara Jamaah
               </div>
               <h2 className="mt-2 text-[32px] font-bold leading-[1.15] text-[#141414] lg:text-[45px]">
@@ -934,17 +934,17 @@ export function ObsidianSignatureView({
             <button
               type="button"
               onClick={() => onOpenVideo(videoTestimonials[0]?.id)}
-              className="inline-flex items-center gap-2 rounded-[25px] bg-[#080808] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#DAB96A] hover:text-[#080808]"
+              className="inline-flex items-center gap-2 rounded-[25px] bg-[#080808] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#F9B405] hover:text-[#080808]"
             >
-              <Play className="h-4 w-4 fill-current text-[#DAB96A]" />
+              <Play className="h-4 w-4 fill-current text-[#F9B405]" />
               Buka Playlist Video ({videoTestimonials.length})
             </button>
           </div>
 
           <div className="mt-10 grid gap-6 lg:grid-cols-12">
             {/* Quote Card Slider */}
-            <div className="rounded-[24px] border border-[#E8E2D5] bg-[#F7F5EF] p-8 lg:col-span-7">
-              <Quote className="h-10 w-10 text-[#DAB96A]" />
+            <div className="rounded-[24px] border border-[#E8E2D5] bg-[#FBF7EC] p-8 lg:col-span-7">
+              <Quote className="h-10 w-10 text-[#F9B405]" />
               <p className="mt-4 text-xl font-bold leading-relaxed text-[#141414] sm:text-2xl">
                 &ldquo;{QUOTE_TESTIMONIALS[activeQuoteIdx].quote}&rdquo;
               </p>
@@ -952,7 +952,7 @@ export function ObsidianSignatureView({
                 <div className="text-base font-extrabold text-[#141414]">
                   {QUOTE_TESTIMONIALS[activeQuoteIdx].name}
                 </div>
-                <div className="text-xs font-semibold text-[#986534]">
+                <div className="text-xs font-semibold text-[#9C6F00]">
                   {QUOTE_TESTIMONIALS[activeQuoteIdx].role}
                 </div>
               </div>
@@ -964,8 +964,8 @@ export function ObsidianSignatureView({
                     onClick={() => setActiveQuoteIdx(idx)}
                     className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
                       idx === activeQuoteIdx
-                        ? 'bg-[#080808] text-[#DAB96A]'
-                        : 'bg-white text-[#54595F] hover:bg-[#DAB96A]/30'
+                        ? 'bg-[#080808] text-[#F9B405]'
+                        : 'bg-white text-[#54595F] hover:bg-[#F9B405]/30'
                     }`}
                   >
                     {q.origin}
@@ -981,9 +981,9 @@ export function ObsidianSignatureView({
                   key={vid.id}
                   type="button"
                   onClick={() => onOpenVideo(vid.id)}
-                  className="flex w-full items-center gap-4 rounded-2xl border border-[#E8E2D5] bg-[#FAFAFA] p-4 text-left transition hover:border-[#DAB96A] hover:bg-white hover:shadow-md"
+                  className="flex w-full items-center gap-4 rounded-2xl border border-[#E8E2D5] bg-[#FAFAFA] p-4 text-left transition hover:border-[#F9B405] hover:bg-white hover:shadow-md"
                 >
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#080808] text-[#DAB96A]">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#080808] text-[#F9B405]">
                     <Play className="ml-0.5 h-5 w-5 fill-current" />
                   </div>
                   <div className="min-w-0 flex-1">
@@ -1004,7 +1004,7 @@ export function ObsidianSignatureView({
         <div className="mx-auto max-w-[1140px] px-4">
           <div className="grid items-center gap-10 rounded-[32px] border border-[#E8E2D5] bg-white p-6 shadow-sm sm:p-10 lg:grid-cols-2">
             <div>
-              <div className="text-[14px] font-bold uppercase tracking-[0.08em] text-[#986534]">
+              <div className="text-[14px] font-bold uppercase tracking-[0.08em] text-[#9C6F00]">
                 Pendaftaran Resmi
               </div>
               <h2 className="mt-2 text-3xl font-extrabold text-[#141414]">
@@ -1015,8 +1015,8 @@ export function ObsidianSignatureView({
                 dapat diteruskan langsung ke WhatsApp admin Makassar untuk konfirmasi seat dan
                 rekening resmi.
               </p>
-              <div className="mt-6 rounded-2xl border border-[#DAB96A]/40 bg-[#F7F5EF] p-5">
-                <div className="text-xs font-bold uppercase tracking-wider text-[#986534]">
+              <div className="mt-6 rounded-2xl border border-[#F9B405]/40 bg-[#FBF7EC] p-5">
+                <div className="text-xs font-bold uppercase tracking-wider text-[#9C6F00]">
                   Layanan Konsultasi CS Makassar
                 </div>
                 <div className="mt-2 space-y-2 text-sm text-[#141414]">
@@ -1039,11 +1039,11 @@ export function ObsidianSignatureView({
             className="mt-10 grid gap-6 rounded-[28px] bg-[#080808] p-6 text-white sm:p-8 md:grid-cols-2 lg:grid-cols-3"
           >
             <div className="group flex items-start gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#DAB96A] text-[#080808] transition duration-300 group-hover:bg-white group-hover:text-[#986534]">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#F9B405] text-[#080808] transition duration-300 group-hover:bg-white group-hover:text-[#9C6F00]">
                 <MapPin className="h-5 w-5" />
               </div>
               <div className="min-w-0">
-                <div className="text-xs font-bold uppercase tracking-wider text-[#DAB96A]">
+                <div className="text-xs font-bold uppercase tracking-wider text-[#F9B405]">
                   Kantor Pusat Makassar
                 </div>
                 <p className="mt-1 text-sm text-white/85">{BRAND.address}</p>
@@ -1051,11 +1051,11 @@ export function ObsidianSignatureView({
             </div>
 
             <div className="group flex items-start gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#DAB96A] text-[#080808] transition duration-300 group-hover:bg-white group-hover:text-[#986534]">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#F9B405] text-[#080808] transition duration-300 group-hover:bg-white group-hover:text-[#9C6F00]">
                 <Landmark className="h-5 w-5" />
               </div>
               <div className="min-w-0">
-                <div className="text-xs font-bold uppercase tracking-wider text-[#DAB96A]">
+                <div className="text-xs font-bold uppercase tracking-wider text-[#F9B405]">
                   Rekening Resmi PT
                 </div>
                 <div className="mt-1 space-y-1 text-xs text-white/85">
@@ -1069,18 +1069,18 @@ export function ObsidianSignatureView({
             </div>
 
             <div className="group flex items-start gap-4 md:col-span-2 lg:col-span-1">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#DAB96A] text-[#080808] transition duration-300 group-hover:bg-white group-hover:text-[#986534]">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#F9B405] text-[#080808] transition duration-300 group-hover:bg-white group-hover:text-[#9C6F00]">
                 <Phone className="h-5 w-5" />
               </div>
               <div>
-                <div className="text-xs font-bold uppercase tracking-wider text-[#DAB96A]">
+                <div className="text-xs font-bold uppercase tracking-wider text-[#F9B405]">
                   Telepon / WhatsApp
                 </div>
                 <a
                   href={buildWhatsAppUrl()}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-1 block text-lg font-extrabold text-white hover:text-[#DAB96A]"
+                  className="mt-1 block text-lg font-extrabold text-white hover:text-[#F9B405]"
                 >
                   {BRAND.phoneDisplay}
                 </a>
@@ -1096,7 +1096,7 @@ export function ObsidianSignatureView({
         <div className="mx-auto max-w-[1140px] px-4">
           <div className="grid items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <div className="text-[14px] font-bold uppercase tracking-[0.08em] text-[#986534]">
+              <div className="text-[14px] font-bold uppercase tracking-[0.08em] text-[#9C6F00]">
                 Pusat Informasi
               </div>
               <h2 className="mt-2 text-[32px] font-bold leading-[1.15] text-[#141414] lg:text-[42px]">
@@ -1108,9 +1108,9 @@ export function ObsidianSignatureView({
               </p>
             </div>
             <div className="lg:col-span-7">
-              <div className="relative rounded-3xl border border-[#DAB96A]/40 bg-[#F7F5EF] p-6">
+              <div className="relative rounded-3xl border border-[#F9B405]/40 bg-[#FBF7EC] p-6">
                 <div className="inline-flex items-center gap-2 rounded-[13px] bg-white px-4 py-2 text-xs font-bold text-[#141414] shadow-md">
-                  <HeartHandshake className="h-4 w-4 text-[#986534]" />
+                  <HeartHandshake className="h-4 w-4 text-[#9C6F00]" />
                   Layanan Ramah &amp; Profesional
                 </div>
                 <p className="mt-3 text-sm text-[#54595F]">
@@ -1131,7 +1131,7 @@ export function ObsidianSignatureView({
                     return (
                       <div
                         key={item.q}
-                        className="overflow-hidden rounded-[10px] border-b-2 border-[#986534] bg-[#F7F5EF]"
+                        className="overflow-hidden rounded-[10px] border-b-2 border-[#9C6F00] bg-[#FBF7EC]"
                       >
                         <button
                           type="button"
@@ -1146,7 +1146,7 @@ export function ObsidianSignatureView({
                         >
                           <span>{item.q}</span>
                           <ChevronDown
-                            className={`h-5 w-5 shrink-0 text-[#986534] transition duration-300 ${
+                            className={`h-5 w-5 shrink-0 text-[#9C6F00] transition duration-300 ${
                               isOpen ? 'rotate-180' : ''
                             }`}
                           />
@@ -1171,7 +1171,7 @@ export function ObsidianSignatureView({
         <div className="mx-auto max-w-[1140px] px-4">
           <div className="flex flex-col items-center justify-between gap-4 text-center md:flex-row md:text-left">
             <div>
-              <div className="text-[14px] font-bold uppercase tracking-[0.08em] text-[#986534]">
+              <div className="text-[14px] font-bold uppercase tracking-[0.08em] text-[#9C6F00]">
                 Dokumentasi &amp; Kabar
               </div>
               <h2 className="mt-2 text-[32px] font-bold leading-[1.15] text-[#141414] lg:text-[45px]">
@@ -1182,7 +1182,7 @@ export function ObsidianSignatureView({
               <button
                 type="button"
                 onClick={onOpenPortal}
-                className="rounded-[25px] bg-[#080808] px-6 py-3 text-xs font-extrabold text-[#DAB96A] transition hover:bg-[#986534] hover:text-white"
+                className="rounded-[25px] bg-[#080808] px-6 py-3 text-xs font-extrabold text-[#F9B405] transition hover:bg-[#9C6F00] hover:text-white"
               >
                 Buka Portal Berita &amp; Galeri Grup →
               </button>
@@ -1212,7 +1212,7 @@ export function ObsidianSignatureView({
                   )}
                 </div>
                 <div className="flex flex-1 flex-col p-6">
-                  <div className="flex items-center gap-2 text-xs font-bold text-[#986534]">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#9C6F00]">
                     <Calendar className="h-3.5 w-3.5" />
                     <span>{article.date}</span>
                     <span>·</span>
@@ -1227,7 +1227,7 @@ export function ObsidianSignatureView({
                   <button
                     type="button"
                     onClick={() => (onOpenPortal ? onOpenPortal() : scrollToSection('daftar'))}
-                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#986534] hover:text-[#080808]"
+                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#9C6F00] hover:text-[#080808]"
                   >
                     Baca di Portal Berita <ArrowRight className="h-4 w-4" />
                   </button>
@@ -1238,7 +1238,7 @@ export function ObsidianSignatureView({
         </div>
       </section>
 
-      {/* 15. Footer (4 Columns, #000000 + #986534 bottom accent strip) */}
+      {/* 15. Footer (4 Columns, #000000 + #9C6F00 bottom accent strip) */}
       <footer className="bg-black text-white">
         <div className="mx-auto grid max-w-[1268px] gap-10 px-4 py-14 sm:grid-cols-2 lg:grid-cols-4">
           <div>
@@ -1249,7 +1249,7 @@ export function ObsidianSignatureView({
           </div>
 
           <div>
-            <h4 className="text-sm font-extrabold uppercase tracking-wider text-[#DAB96A]">
+            <h4 className="text-sm font-extrabold uppercase tracking-wider text-[#F9B405]">
               Paket dan Program
             </h4>
             <ul className="mt-4 space-y-2.5 text-sm text-white/80">
@@ -1258,7 +1258,7 @@ export function ObsidianSignatureView({
                   <button
                     type="button"
                     onClick={() => onOpenPackage(pkg)}
-                    className="text-left transition hover:text-[#DAB96A]"
+                    className="text-left transition hover:text-[#F9B405]"
                   >
                     {pkg.title}
                   </button>
@@ -1268,7 +1268,7 @@ export function ObsidianSignatureView({
           </div>
 
           <div>
-            <h4 className="text-sm font-extrabold uppercase tracking-wider text-[#DAB96A]">
+            <h4 className="text-sm font-extrabold uppercase tracking-wider text-[#F9B405]">
               Navigasi &amp; Informasi
             </h4>
             <ul className="mt-4 space-y-2.5 text-sm text-white/80">
@@ -1283,7 +1283,7 @@ export function ObsidianSignatureView({
                   <button
                     type="button"
                     onClick={() => scrollToSection(target)}
-                    className="transition hover:text-[#DAB96A]"
+                    className="transition hover:text-[#F9B405]"
                   >
                     {label}
                   </button>
@@ -1293,18 +1293,18 @@ export function ObsidianSignatureView({
           </div>
 
           <div>
-            <h4 className="text-sm font-extrabold uppercase tracking-wider text-[#DAB96A]">
+            <h4 className="text-sm font-extrabold uppercase tracking-wider text-[#F9B405]">
               Hubungi Kami
             </h4>
             <p className="mt-4 text-sm text-white/75">{BRAND.address}</p>
-            <p className="mt-2 text-sm font-bold text-[#DAB96A]">WA: {BRAND.phoneDisplay}</p>
+            <p className="mt-2 text-sm font-bold text-[#F9B405]">WA: {BRAND.phoneDisplay}</p>
             <div className="mt-4 flex items-center gap-3">
               <a
                 href={BRAND.instagramUrl}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Instagram UJAS TOUR"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-[#DAB96A] transition hover:bg-[#DAB96A] hover:text-[#080808]"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-[#F9B405] transition hover:bg-[#F9B405] hover:text-[#080808]"
               >
                 <Instagram className="h-4 w-4" />
               </a>
@@ -1313,14 +1313,14 @@ export function ObsidianSignatureView({
                 target="_blank"
                 rel="noreferrer"
                 aria-label="YouTube UJAS TOUR"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-[#DAB96A] transition hover:bg-[#DAB96A] hover:text-[#080808]"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-[#F9B405] transition hover:bg-[#F9B405] hover:text-[#080808]"
               >
                 <Youtube className="h-4 w-4" />
               </a>
             </div>
           </div>
         </div>
-        <div className="bg-[#986534] px-4 py-3 text-center text-xs font-semibold text-white">
+        <div className="bg-[#9C6F00] px-4 py-3 text-center text-xs font-semibold text-white">
           © 2026 {BRAND.name} ({BRAND.legalName}). Semua Bisa Bahagia — {BRAND.ppiu} · {BRAND.pihk}.
         </div>
       </footer>

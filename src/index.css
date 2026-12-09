@@ -4,11 +4,13 @@
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --color-ujas-dark: #080808;
   --color-ujas-dark-elevated: #141414;
-  --color-ujas-gold: #DAB96A;
-  --color-ujas-bronze: #986534;
+  --color-ujas-gold: #F9B405;
+  --color-ujas-saffron: #DC9723;
+  --color-ujas-amber: #C58F07;
+  --color-ujas-bronze: #9C6F00;
   --color-ujas-canvas: #FAFAFA;
   --color-ujas-text-muted: #54595F;
-  --color-ujas-tint-soft: #F7F5EF;
+  --color-ujas-tint-soft: #FBF7EC;
 }
 
 @layer base {
@@ -17,17 +19,17 @@
   }
 }
 
-/* Ambient Glow-Ripple from design-brief.md */
+/* Ambient Glow-Ripple */
 @keyframes button-ripple {
   0% {
     transform: scale(1);
     opacity: 0.75;
-    box-shadow: 0 0 0 0 rgba(218, 185, 106, 0.7);
+    box-shadow: 0 0 0 0 rgba(249, 180, 5, 0.7);
   }
   70% {
     transform: scale(1.45);
     opacity: 0;
-    box-shadow: 0 0 0 15px rgba(218, 185, 106, 0);
+    box-shadow: 0 0 0 15px rgba(249, 180, 5, 0);
   }
   100% {
     transform: scale(1.45);
@@ -45,7 +47,7 @@
   position: absolute;
   inset: 0;
   border-radius: 9999px;
-  border: 2px solid #DAB96A;
+  border: 2px solid #F9B405;
   pointer-events: none;
   animation: button-ripple 3s infinite cubic-bezier(0.22, 1, 0.36, 1);
 }
