@@ -36,6 +36,8 @@ import { BrandLogo, HaramainArtwork } from '../components/shared/BrandMark';
 import { Reveal, CountUpNumber } from '../components/shared/Reveal';
 import { RegistrationForm } from '../components/shared/RegistrationForm';
 import { PhotoGalleryStrip } from '../components/shared/PhotoGalleryStrip';
+import ProfileStructureSlide from '../components/shared/ProfileStructureSlide';
+import BranchesNetworkSlide from '../components/shared/BranchesNetworkSlide';
 import sampulUjasImg from '../../assets/sampul-ujas-tour.png';
 
 export function ObsidianSignatureView({
@@ -108,6 +110,13 @@ export function ObsidianSignatureView({
             >
               Tentang
             </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection('struktur-visi')}
+              className="text-sm font-semibold text-white/85 transition hover:text-[#F9B405]"
+            >
+              Struktur
+            </button>
 
             <div
               className="relative"
@@ -159,6 +168,13 @@ export function ObsidianSignatureView({
               className="text-sm font-semibold text-white/85 transition hover:text-[#F9B405]"
             >
               Berita
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection('cabang')}
+              className="text-sm font-semibold text-white/85 transition hover:text-[#F9B405]"
+            >
+              Cabang &amp; Maps
             </button>
             <button
               type="button"
@@ -216,9 +232,11 @@ export function ObsidianSignatureView({
                 {[
                   ['Beranda', 'beranda'],
                   ['Tentang Kami', 'tentang'],
+                  ['Struktur & Visi Misi', 'struktur-visi'],
                   ['Paket Terbaik', 'paket'],
                   ['Perbandingan Harga', 'pricing'],
                   ['Berita & Dokumentasi', 'berita'],
+                  ['Cabang & Maps Kantor', 'cabang'],
                   ['Daftar Sekarang', 'daftar'],
                 ].map(([label, target]) => (
                   <button
@@ -575,8 +593,11 @@ export function ObsidianSignatureView({
         </div>
       </section>
 
-      {/* 6. SLIDE PUTIH + BANNER GOLD WA */}
-      <section className="bg-white px-4 py-12">
+      {/* 5B. SLIDE PUTIH: Visi, Misi, Corporate Value, Motto Layanan & Struktur Organisasi */}
+      <ProfileStructureSlide id="struktur-visi" variant="white" branchesAnchor="#cabang" />
+
+      {/* 6. SLIDE WARM CREAM + BANNER GOLD WA */}
+      <section className="bg-[#FAF7F0] px-4 py-12">
         <Reveal direction="up">
           <div className="relative mx-auto max-w-[1120px] overflow-hidden rounded-[32px] border border-[#F9B405]/35 bg-gradient-to-r from-[#5E4100] via-[#8A6100] to-[#3A2800] px-6 py-10 text-white shadow-2xl sm:px-12 lg:rounded-[80px] lg:py-12">
             <div className="pointer-events-none absolute -right-12 -top-12 h-64 w-64 rounded-full border-[18px] border-[#F9B405]/20" />
@@ -1024,6 +1045,16 @@ export function ObsidianSignatureView({
                 <div className="mt-2 space-y-2 text-sm text-[#1C1409]">
                   <div className="font-semibold">{BRAND.address}</div>
                   <div>
+                    <a
+                      href={BRAND.mapsUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#9C6F00] underline hover:text-[#1C1409]"
+                    >
+                      <MapPin className="h-3.5 w-3.5" /> Buka Peta Lokasi di Google Maps →
+                    </a>
+                  </div>
+                  <div>
                     WhatsApp: <strong className="text-[#9C6F00]">{BRAND.whatsappDisplay}</strong>
                   </div>
                   <div className="text-xs text-[#5C4E3C]">
@@ -1050,6 +1081,14 @@ export function ObsidianSignatureView({
                   Kantor Pusat Makassar
                 </div>
                 <p className="mt-1 text-sm text-[#EADBC0]">{BRAND.address}</p>
+                <a
+                  href={BRAND.mapsUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-1.5 inline-flex items-center gap-1 text-xs font-bold text-[#F9B405] hover:underline"
+                >
+                  Lihat Lokasi di Google Maps →
+                </a>
               </div>
             </div>
 
@@ -1243,8 +1282,11 @@ export function ObsidianSignatureView({
         </div>
       </section>
 
+      {/* 14B. SLIDE DARK ESPRESSO: Daftar Cabang & Perwakilan + Peta Lokasi Kantor Pusat */}
+      <BranchesNetworkSlide id="cabang" variant="espresso" />
+
       {/* 15. Footer */}
-      <footer className="bg-[#150F06] text-white">
+      <footer className="border-t border-[#F9B405]/20 bg-[#150F06] text-white">
         <div className="mx-auto grid max-w-[1268px] gap-10 px-4 py-14 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <BrandLogo />
@@ -1279,8 +1321,9 @@ export function ObsidianSignatureView({
             <ul className="mt-4 space-y-2.5 text-sm text-[#EADBC0]">
               {[
                 ['Tentang Kami', 'tentang'],
+                ['Struktur & Visi Misi', 'struktur-visi'],
                 ['Perbandingan Harga', 'pricing'],
-                ['Promo 15 Free 1', 'promo'],
+                ['Daftar Cabang & Maps', 'cabang'],
                 ['Berita Keberangkatan', 'berita'],
                 ['Formulir Pendaftaran', 'daftar'],
               ].map(([label, target]) => (
@@ -1302,6 +1345,14 @@ export function ObsidianSignatureView({
               Hubungi Kami
             </h4>
             <p className="mt-4 text-sm text-[#EADBC0]">{BRAND.address}</p>
+            <a
+              href={BRAND.mapsUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-[#F9B405] hover:underline"
+            >
+              <MapPin className="h-3.5 w-3.5" /> Buka Google Maps Kantor →
+            </a>
             <p className="mt-2 text-sm font-bold text-[#F9B405]">WA: {BRAND.phoneDisplay}</p>
             <div className="mt-4 flex items-center gap-3">
               <a

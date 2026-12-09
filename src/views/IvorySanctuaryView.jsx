@@ -33,6 +33,8 @@ import { BrandLogo } from '../components/shared/BrandMark';
 import { Reveal } from '../components/shared/Reveal';
 import { RegistrationForm } from '../components/shared/RegistrationForm';
 import { PhotoGalleryStrip } from '../components/shared/PhotoGalleryStrip';
+import ProfileStructureSlide from '../components/shared/ProfileStructureSlide';
+import BranchesNetworkSlide from '../components/shared/BranchesNetworkSlide';
 import sampulUjasImg from '../../assets/sampul-ujas-tour.png';
 
 const CATEGORIES = ['Semua', 'Umrah', 'Haji Khusus', 'Wisata Religi'];
@@ -114,10 +116,10 @@ export function IvorySanctuaryView({
 
           <nav className="hidden items-center gap-7 lg:flex" aria-label="Navigasi">
             {[
-              ['Katalog Paket', 'ivory-katalog'],
-              ['Tabel Perbandingan', 'ivory-compare'],
-              ['Alur Ibadah', 'ivory-alur'],
-              ['Profil & Tim', 'ivory-tim'],
+              ['Katalog', 'ivory-katalog'],
+              ['Perbandingan', 'ivory-compare'],
+              ['Struktur & Visi', 'ivory-struktur'],
+              ['Cabang & Maps', 'ivory-cabang'],
               ['Pendaftaran', 'ivory-daftar'],
             ].map(([label, target]) => (
               <button
@@ -159,7 +161,8 @@ export function IvorySanctuaryView({
                 ['Katalog Paket', 'ivory-katalog'],
                 ['Tabel Perbandingan', 'ivory-compare'],
                 ['Alur Ibadah', 'ivory-alur'],
-                ['Profil & Tim', 'ivory-tim'],
+                ['Struktur & Visi Misi', 'ivory-struktur'],
+                ['Cabang & Maps Kantor', 'ivory-cabang'],
                 ['Pendaftaran', 'ivory-daftar'],
               ].map(([label, target]) => (
                 <button
@@ -676,11 +679,18 @@ export function IvorySanctuaryView({
         </div>
       </section>
 
-      {/* SLIDE 6 (SLIDE PUTIH): Galeri Foto Dokumentasi Asli */}
-      <PhotoGalleryStrip surface="white" onOpenPortal={onOpenPortal} />
+      {/* SLIDE 6 (SLIDE PUTIH): Struktur Organisasi, Visi Misi, Motto & Corporate Value */}
+      <ProfileStructureSlide
+        id="ivory-struktur"
+        variant="white"
+        branchesAnchor="#ivory-cabang"
+      />
 
-      {/* SLIDE 7 (WARM CREAM): News & FAQ */}
-      <section className="bg-[#FAF7F0] py-16">
+      {/* SLIDE 6B (WARM CREAM): Galeri Foto Dokumentasi Asli */}
+      <PhotoGalleryStrip surface="cream" onOpenPortal={onOpenPortal} />
+
+      {/* SLIDE 7 (SLIDE PUTIH): News & FAQ */}
+      <section className="bg-white py-16">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <div className="flex items-end justify-between gap-2">
@@ -768,6 +778,9 @@ export function IvorySanctuaryView({
         </div>
       </section>
 
+      {/* SLIDE 7B (WARM CREAM): Daftar Cabang & Perwakilan + Peta Kantor Makassar */}
+      <BranchesNetworkSlide id="ivory-cabang" variant="white" />
+
       {/* SLIDE 8 (DARK ESPRESSO): Pendaftaran & Rekening */}
       <section id="ivory-daftar" className="bg-[#1C1409] py-16 text-white">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12">
@@ -812,9 +825,14 @@ export function IvorySanctuaryView({
           <div>
             <BrandLogo />
             <div className="mt-3 flex flex-wrap items-center gap-4 text-xs text-[#DFCFAF]">
-              <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-3.5 w-3.5 text-[#F9B405]" /> {BRAND.address}
-              </span>
+              <a
+                href={BRAND.mapsUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-[#F9B405]"
+              >
+                <MapPin className="h-3.5 w-3.5 text-[#F9B405]" /> {BRAND.address} (Maps →)
+              </a>
               <span className="inline-flex items-center gap-1.5">
                 <Phone className="h-3.5 w-3.5 text-[#F9B405]" /> {BRAND.phoneDisplay}
               </span>

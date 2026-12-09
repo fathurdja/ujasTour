@@ -32,6 +32,8 @@ import { useUjasContent } from '../context/UjasContentContext';
 import { BrandLogo } from '../components/shared/BrandMark';
 import { RegistrationForm } from '../components/shared/RegistrationForm';
 import { PhotoGalleryStrip } from '../components/shared/PhotoGalleryStrip';
+import ProfileStructureSlide from '../components/shared/ProfileStructureSlide';
+import BranchesNetworkSlide from '../components/shared/BranchesNetworkSlide';
 import sampulUjasImg from '../../assets/sampul-ujas-tour.png';
 
 export function HaramainBentoView({
@@ -121,9 +123,10 @@ export function HaramainBentoView({
           <div className="hidden items-center gap-1.5 rounded-full border border-[#E6DCC8] bg-[#FAF7F0] p-1 lg:flex">
             {[
               ['Estimator', 'bento-hero'],
-              ['Semua Paket', 'bento-packages'],
-              ['Cek Fasilitas', 'bento-inspector'],
-              ['Rekening Resmi', 'bento-banks'],
+              ['Paket', 'bento-packages'],
+              ['Fasilitas', 'bento-inspector'],
+              ['Struktur & Visi', 'bento-struktur'],
+              ['Cabang & Maps', 'bento-cabang'],
               ['Daftar', 'bento-register'],
             ].map(([label, target]) => (
               <button
@@ -151,8 +154,9 @@ export function HaramainBentoView({
           {[
             ['Estimator', 'bento-hero'],
             ['5 Paket', 'bento-packages'],
-            ['Cek Fasilitas', 'bento-inspector'],
-            ['Rekening', 'bento-banks'],
+            ['Fasilitas', 'bento-inspector'],
+            ['Struktur', 'bento-struktur'],
+            ['Cabang & Maps', 'bento-cabang'],
             ['Daftar', 'bento-register'],
           ].map(([label, target]) => (
             <button
@@ -760,6 +764,16 @@ export function HaramainBentoView({
           </div>
         </section>
 
+        {/* BENTO STRUCTURE & VISI MISI SLIDE */}
+        <ProfileStructureSlide
+          id="bento-struktur"
+          variant="bento"
+          branchesAnchor="#bento-cabang"
+        />
+
+        {/* BENTO BRANCHES & MAPS SLIDE */}
+        <BranchesNetworkSlide id="bento-cabang" variant="bento" />
+
         {/* BENTO ROW 5: Dark Registration Command Card */}
         <section
           id="bento-register"
@@ -783,9 +797,15 @@ export function HaramainBentoView({
               </p>
             </div>
             <div className="mt-6 space-y-2 text-xs text-[#DFCFAF]">
-              <div className="flex items-center gap-2">
-                <MapPin className="h-4 w-4 text-[#F9B405]" /> {BRAND.address}
-              </div>
+              <a
+                href={BRAND.mapsUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-start gap-2 hover:text-[#F9B405]"
+              >
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#F9B405]" />
+                <span>{BRAND.address} (Buka Google Maps →)</span>
+              </a>
               <div className="flex items-center gap-4 pt-2">
                 <a
                   href={BRAND.instagramUrl}

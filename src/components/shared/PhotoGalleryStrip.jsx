@@ -12,16 +12,16 @@ export function PhotoGalleryStrip({ surface = 'white', onOpenPortal }) {
     (item) => cat === 'Semua' || item.category === cat
   );
 
-  const isLight = surface === 'white';
+  const isLight = surface === 'white' || surface === 'cream';
+  const bgClass =
+    surface === 'cream'
+      ? 'bg-[#FAF7F0] text-[#261B0D]'
+      : surface === 'white'
+        ? 'bg-white text-[#261B0D]'
+        : 'bg-[#1C1409] text-[#FFF8E8]';
 
   return (
-    <section
-      className={`py-14 lg:py-[75px] ${
-        isLight
-          ? 'bg-white text-[#261B0D]'
-          : 'bg-[#1C1409] text-[#FFF8E8]'
-      }`}
-    >
+    <section className={`py-14 lg:py-[75px] ${bgClass}`}>
       <div className="mx-auto max-w-[1140px] px-4">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
