@@ -62,7 +62,7 @@ export function NewsPortalView({ onBackToSite }) {
   return (
     <div className="min-h-screen overflow-x-clip bg-[#FAF7F0] text-[#1C1409]">
       {/* Portal Navbar */}
-      <header className="sticky top-[44px] z-30 border-b border-[#C58F07]/25 bg-[#1C1409]/95 text-white backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-[#C58F07]/25 bg-[#1C1409]/95 text-white backdrop-blur-md">
         <div className="mx-auto flex h-[72px] max-w-[1300px] items-center justify-between gap-3 px-4 sm:px-6">
           <div className="flex items-center gap-3">
             <button

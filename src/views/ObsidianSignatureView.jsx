@@ -91,13 +91,13 @@ export function ObsidianSignatureView({
   return (
     <div className="min-h-screen overflow-x-clip bg-white text-[#261B0D]">
       {/* 1. Header Navigation (Dark Espresso) */}
-      <header className="sticky top-[44px] z-30 border-b border-[#C58F07]/25 bg-[#1C1409]/95 text-white backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-[#C58F07]/25 bg-[#1C1409]/95 text-white backdrop-blur-md">
         <div className="mx-auto flex h-[72px] max-w-[1300px] items-center justify-between px-4 sm:h-[84px] sm:px-6">
           <a href="#beranda" onClick={(e) => { e.preventDefault(); scrollToSection('beranda'); }}>
             <BrandLogo />
           </a>
 
-          <nav className="hidden items-center gap-7 lg:flex" aria-label="Navigasi utama">
+          <nav className="hidden items-center gap-5 whitespace-nowrap xl:gap-7 lg:flex" aria-label="Navigasi utama">
             <button
               type="button"
               onClick={() => scrollToSection('beranda')}
@@ -166,18 +166,20 @@ export function ObsidianSignatureView({
             </button>
             <button
               type="button"
-              onClick={() => scrollToSection('berita')}
-              className="text-sm font-semibold text-white/85 transition hover:text-[#F9B405]"
-            >
-              Berita
-            </button>
-            <button
-              type="button"
               onClick={() => scrollToSection('cabang')}
               className="text-sm font-semibold text-white/85 transition hover:text-[#F9B405]"
             >
               Cabang &amp; Maps
             </button>
+            {onOpenPortal && (
+              <button
+                type="button"
+                onClick={onOpenPortal}
+                className="rounded-full border border-[#F9B405]/40 bg-[#F9B405]/15 px-3.5 py-1.5 text-xs font-extrabold text-[#F9B405] transition hover:bg-[#F9B405] hover:text-[#1C1409]"
+              >
+                Portal Berita
+              </button>
+            )}
             <button
               type="button"
               onClick={() => scrollToSection('daftar')}
@@ -250,6 +252,18 @@ export function ObsidianSignatureView({
                     {label}
                   </button>
                 ))}
+                {onOpenPortal && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      onOpenPortal();
+                    }}
+                    className="block w-full rounded-xl border border-[#F9B405]/40 bg-[#F9B405]/15 px-4 py-3 text-left text-base font-extrabold text-[#F9B405] hover:bg-[#F9B405] hover:text-[#1C1409]"
+                  >
+                    Portal Berita &amp; Galeri Grup →
+                  </button>
+                )}
               </div>
               <div className="mt-6 border-t border-white/10 pt-4">
                 <div className="mb-2 text-xs font-bold uppercase tracking-wider text-[#F9B405]">
@@ -1347,6 +1361,17 @@ export function ObsidianSignatureView({
                   </button>
                 </li>
               ))}
+              {onOpenPortal && (
+                <li>
+                  <button
+                    type="button"
+                    onClick={onOpenPortal}
+                    className="font-bold text-[#F9B405] transition hover:underline"
+                  >
+                    Portal Berita &amp; Galeri Grup →
+                  </button>
+                </li>
+              )}
             </ul>
           </div>
 
