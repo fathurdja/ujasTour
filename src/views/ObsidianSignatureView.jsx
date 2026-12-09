@@ -446,52 +446,43 @@ export function ObsidianSignatureView({
       <section className="bg-[#FAF7F0] py-12 lg:py-[75px]">
         <div className="mx-auto grid max-w-[1140px] items-center gap-12 px-4 lg:grid-cols-2">
           <Reveal direction="right">
-            <div className="relative mx-auto max-w-md lg:mx-0">
-              <div className="relative overflow-hidden rounded-[30px] border border-[#C58F07]/40 bg-white p-4 shadow-xl sm:rounded-[36px] sm:p-5">
+            <div className="mx-auto max-w-md lg:mx-0">
+              <div className="overflow-hidden rounded-[30px] border border-[#C58F07]/40 bg-white p-4 shadow-xl sm:rounded-[36px] sm:p-5">
                 <div className="relative h-72 overflow-hidden rounded-[24px] sm:h-80">
                   <img
                     src={SITE_PHOTOS.manasikPodium}
                     alt="Pembekalan Manasik Umrah Akbar UJAS TOUR"
                     className="h-full w-full object-cover object-top"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#1C1409]/85 via-transparent to-transparent" />
-                  <div className="absolute bottom-4 left-4 right-4 text-white">
-                    <div className="text-[11px] font-bold uppercase tracking-widest text-[#F9B405]">
-                      Manasik Umrah Akbar UJAS TOUR
-                    </div>
-                    <div className="text-sm font-extrabold">
-                      {LEADERSHIP.director} &amp; Tim Pembimbing
-                    </div>
+                </div>
+                <div className="mt-3.5 rounded-2xl bg-[#1C1409] px-4 py-3.5 text-white">
+                  <div className="text-[11px] font-bold uppercase tracking-widest text-[#F9B405]">
+                    Manasik Umrah Akbar UJAS TOUR
+                  </div>
+                  <div className="mt-0.5 text-sm font-extrabold text-white sm:text-base">
+                    {LEADERSHIP.director} &amp; Tim Pembimbing
+                  </div>
+                  <div className="mt-1 text-xs font-semibold text-[#EADBC0]">
+                    {BRAND.motto} · &ldquo;{BRAND.tagline}&rdquo;
                   </div>
                 </div>
-                <p className="mt-3 text-center text-xs font-bold text-[#9C6F00]">
-                  {BRAND.motto} · &ldquo;{BRAND.tagline}&rdquo;
-                </p>
               </div>
 
-              <div className="mt-4 grid grid-cols-2 gap-3 lg:mt-0">
-                {PILLARS.map((pillar, i) => {
-                  const posClasses = [
-                    'lg:absolute lg:-left-5 lg:top-6',
-                    'lg:absolute lg:-right-5 lg:top-16',
-                    'lg:absolute lg:-left-5 lg:bottom-12',
-                    'lg:absolute lg:-right-4 lg:bottom-4',
-                  ][i];
-                  return (
-                    <div
-                      key={pillar.id}
-                      className={`${posClasses} rounded-[13px] px-4 py-3 shadow-xl transition duration-300 hover:-translate-y-2 ${
-                        pillar.highlight
-                          ? 'bg-[#1C1409] text-[#F9B405] ring-1 ring-[#F9B405]/50'
-                          : 'bg-white text-[#1C1409] ring-1 ring-[#E8DEC9]'
-                      }`}
-                    >
-                      <div className="text-[11px] font-extrabold leading-tight">
-                        {pillar.shortLabel}
-                      </div>
+              <div className="mt-4 grid grid-cols-2 gap-3">
+                {PILLARS.map((pillar) => (
+                  <div
+                    key={pillar.id}
+                    className={`rounded-[14px] px-4 py-3 shadow-md transition duration-300 hover:-translate-y-1 ${
+                      pillar.highlight
+                        ? 'bg-[#1C1409] text-[#F9B405] ring-1 ring-[#F9B405]/50'
+                        : 'bg-white text-[#1C1409] ring-1 ring-[#E8DEC9]'
+                    }`}
+                  >
+                    <div className="text-xs font-extrabold leading-tight">
+                      {pillar.shortLabel}
                     </div>
-                  );
-                })}
+                  </div>
+                ))}
               </div>
             </div>
           </Reveal>
