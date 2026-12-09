@@ -12,9 +12,9 @@ export const VIEW_OPTIONS = [
   {
     id: 'ivory',
     label: 'Tampilan 2',
-    shortLabel: '2. Ivory',
-    name: 'Warm Sanctuary Ivory',
-    desc: 'Terang & Ramah Senior',
+    shortLabel: '2. Ochre',
+    name: 'Imperial Ochre & Gold',
+    desc: 'Emas Sampul & Ramah Senior',
     icon: Sun,
   },
   {

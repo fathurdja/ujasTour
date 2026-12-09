@@ -5,7 +5,7 @@ import { useUjasContent } from '../../context/UjasContentContext';
 
 export function RegistrationForm({
   preselectedPackage = '',
-  variant = 'light',
+  variant = 'dark',
 }) {
   const { packages } = useUjasContent();
   const [form, setForm] = useState({
@@ -31,31 +31,25 @@ export function RegistrationForm({
 
   const waPayload = `Assalamualaikum UJAS TOUR, saya ingin mendaftar / berkonsultasi:%0A• Nama: ${form.nama || '-'}%0A• Alamat: ${form.alamat || '-'}%0A• No. WA: ${form.wa || '-'}%0A• Email: ${form.email || '-'}%0A• Paket: ${form.paket}%0A• Pertanyaan: ${form.pertanyaan || '-'}`;
 
-  const isDark = variant === 'dark';
-  const inputClass = isDark
-    ? 'w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/45 focus:border-[#F9B405] focus:outline-none'
-    : 'w-full rounded-xl border border-[#E2DDD2] bg-[#FAFAFA] px-4 py-3 text-sm text-[#261B0D] placeholder:text-[#5C4E3C]/65 focus:border-[#9C6F00] focus:bg-white focus:outline-none';
+  const isOchre = variant === 'ochre';
+  const inputClass = isOchre
+    ? 'w-full rounded-xl border border-[#F9B405]/30 bg-[#1C1409]/85 px-4 py-3 text-sm text-[#FFF8E8] placeholder:text-[#DFCFAF]/50 focus:border-[#F9B405] focus:outline-none'
+    : 'w-full rounded-xl border border-[#C58F07]/30 bg-[#171005]/90 px-4 py-3 text-sm text-[#FFF8E8] placeholder:text-[#DFCFAF]/50 focus:border-[#F9B405] focus:outline-none';
 
-  const labelClass = isDark
-    ? 'mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#F9B405]'
-    : 'mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#9C6F00]';
+  const labelClass =
+    'mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#F9B405]';
 
   if (submitted) {
     return (
-      <div
-        className={`rounded-3xl border p-7 text-center ${
-          isDark
-            ? 'border-[#F9B405]/40 bg-[#261B0D] text-white'
-            : 'border-[#F9B405]/50 bg-[#FBF7EC] text-[#261B0D]'
-        }`}
-      >
+      <div className="rounded-3xl border border-[#F9B405]/45 bg-[#1C1409] p-7 text-center text-[#FFF8E8]">
         <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-[#F9B405] text-[#1C1409]">
           <CheckCircle2 className="h-7 w-7" />
         </div>
         <h4 className="text-xl font-extrabold">Pendaftaran Konsultasi Tercatat</h4>
-        <p className={`mt-2 text-sm ${isDark ? 'text-white/75' : 'text-[#5C4E3C]'}`}>
-          Terima kasih, <strong>{form.nama || 'Calon Jamaah'}</strong>. Data untuk paket{' '}
-          <strong>{form.paket}</strong> siap diteruskan ke admin UJAS TOUR Makassar.
+        <p className="mt-2 text-sm text-[#DFCFAF]">
+          Terima kasih, <strong className="text-white">{form.nama || 'Calon Jamaah'}</strong>. Data
+          untuk paket <strong className="text-[#F9B405]">{form.paket}</strong> siap diteruskan ke
+          admin UJAS TOUR Makassar.
         </p>
         <div className="mt-5 flex flex-wrap justify-center gap-3">
           <a
@@ -70,11 +64,7 @@ export function RegistrationForm({
           <button
             type="button"
             onClick={() => setSubmitted(false)}
-            className={`rounded-full border px-5 py-3 text-sm font-semibold transition ${
-              isDark
-                ? 'border-white/25 text-white hover:bg-white/10'
-                : 'border-[#1C1409]/25 text-[#261B0D] hover:bg-white'
-            }`}
+            className="rounded-full border border-[#F9B405]/35 px-5 py-3 text-sm font-semibold text-[#FFF8E8] transition hover:bg-white/10"
           >
             Ubah Data
           </button>
@@ -160,7 +150,7 @@ export function RegistrationForm({
             <option
               key={p.id}
               value={p.title}
-              className="bg-white text-[#261B0D]"
+              className="bg-[#1C1409] text-[#FFF8E8]"
             >
               {p.title} — {p.startingPriceLabel}
             </option>
@@ -185,7 +175,7 @@ export function RegistrationForm({
       <div className="flex flex-col gap-3 pt-1 sm:flex-row">
         <button
           type="submit"
-          className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#9C6F00] px-7 py-3.5 text-sm font-bold text-white shadow-md transition duration-300 hover:bg-[#F9B405] hover:text-[#1C1409]"
+          className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#F9B405] px-7 py-3.5 text-sm font-extrabold text-[#1C1409] shadow-md transition duration-300 hover:bg-[#DC9723]"
         >
           <Send className="h-4 w-4" />
           Kirim Pendaftaran
@@ -196,11 +186,7 @@ export function RegistrationForm({
           )}
           target="_blank"
           rel="noreferrer"
-          className={`inline-flex items-center justify-center gap-2 rounded-full border px-6 py-3.5 text-sm font-bold transition ${
-            isDark
-              ? 'border-[#F9B405] text-[#F9B405] hover:bg-[#F9B405] hover:text-[#1C1409]'
-              : 'border-[#1C1409]/20 bg-white text-[#1C1409] hover:border-[#F9B405] hover:bg-[#F9B405]'
-          }`}
+          className="inline-flex items-center justify-center gap-2 rounded-full border border-[#F9B405]/50 bg-[#261B0D] px-6 py-3.5 text-sm font-bold text-[#F9B405] transition hover:bg-[#F9B405] hover:text-[#1C1409]"
         >
           <MessageCircle className="h-4 w-4" />
           Langsung ke WA

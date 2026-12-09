@@ -60,15 +60,15 @@ export function NewsPortalView({ onBackToSite }) {
   );
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#FAFAFA] text-[#261B0D]">
+    <div className="min-h-screen overflow-x-clip bg-[#171005] text-[#FFF8E8]">
       {/* Portal Navbar */}
-      <header className="sticky top-[44px] z-30 border-b border-white/10 bg-[#1C1409] text-white">
+      <header className="sticky top-[44px] z-30 border-b border-[#C58F07]/25 bg-[#1C1409]/95 text-white backdrop-blur-md">
         <div className="mx-auto flex h-[72px] max-w-[1300px] items-center justify-between gap-3 px-4 sm:px-6">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={onBackToSite}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-bold text-white transition hover:border-[#F9B405] hover:text-[#F9B405]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#F9B405]/30 bg-[#261B0D] px-3.5 py-2 text-xs font-bold text-white transition hover:border-[#F9B405] hover:text-[#F9B405]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Kembali ke Website</span>
@@ -92,18 +92,18 @@ export function NewsPortalView({ onBackToSite }) {
       </header>
 
       {/* Portal Hero Banner */}
-      <section className="bg-[#1C1409] px-4 py-10 text-white sm:px-6 lg:py-14">
+      <section className="border-b border-[#C58F07]/25 bg-gradient-to-br from-[#2B1D05] via-[#6D4D00] to-[#9C6F00] px-4 py-10 text-white sm:px-6 lg:py-14">
         <div className="mx-auto max-w-[1200px]">
           <div className="grid items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#F9B405]/40 bg-[#F9B405]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#F9B405]">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#F9B405]/50 bg-[#1C1409]/55 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#F9B405]">
                 Portal Resmi Informasi &amp; Dokumentasi
               </span>
               <h1 className="mt-4 text-3xl font-extrabold leading-tight sm:text-4xl lg:text-[42px]">
                 Portal Berita, Artikel &amp; Galeri Keberangkatan{' '}
                 <span className="text-[#F9B405]">UJAS TOUR</span>
               </h1>
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#FFF3D6]/90 sm:text-base">
                 Ikuti kabar pelepasan jamaah, panduan manasik ibadah, serta dokumentasi foto dan
                 video per grup keberangkatan menuju Tanah Suci.
               </p>
@@ -111,33 +111,33 @@ export function NewsPortalView({ onBackToSite }) {
 
             {/* Live Dynamic Counters */}
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:col-span-5 lg:grid-cols-2">
-              <div className="rounded-2xl border border-white/10 bg-[#261B0D] p-4">
+              <div className="rounded-2xl border border-[#F9B405]/35 bg-[#1C1409]/80 p-4">
                 <div className="text-2xl font-extrabold text-[#F9B405]">
                   {metrics.totalJamaah.toLocaleString('id-ID')}+
                 </div>
-                <div className="text-xs text-white/70">Jamaah Diberangkatkan</div>
+                <div className="text-xs text-[#DFCFAF]">Jamaah Diberangkatkan</div>
               </div>
-              <div className="rounded-2xl border border-white/10 bg-[#261B0D] p-4">
+              <div className="rounded-2xl border border-[#F9B405]/35 bg-[#1C1409]/80 p-4">
                 <div className="text-2xl font-extrabold text-[#F9B405]">
                   {metrics.totalGroups}+
                 </div>
-                <div className="text-xs text-white/70">Grup Keberangkatan</div>
+                <div className="text-xs text-[#DFCFAF]">Grup Keberangkatan</div>
               </div>
-              <div className="rounded-2xl border border-white/10 bg-[#261B0D] p-4">
+              <div className="rounded-2xl border border-[#F9B405]/35 bg-[#1C1409]/80 p-4">
                 <div className="text-2xl font-extrabold text-white">{news.length}</div>
-                <div className="text-xs text-white/70">Berita Terbit</div>
+                <div className="text-xs text-[#DFCFAF]">Berita Terbit</div>
               </div>
-              <div className="rounded-2xl border border-white/10 bg-[#261B0D] p-4">
+              <div className="rounded-2xl border border-[#F9B405]/35 bg-[#1C1409]/80 p-4">
                 <div className="text-2xl font-extrabold text-white">
                   {articles.length + groupDocs.length}
                 </div>
-                <div className="text-xs text-white/70">Artikel &amp; Album Grup</div>
+                <div className="text-xs text-[#DFCFAF]">Artikel &amp; Album Grup</div>
               </div>
             </div>
           </div>
 
           {/* Search & Category Tabs */}
-          <div className="mt-8 flex flex-col gap-4 border-t border-white/10 pt-6 md:flex-row md:items-center md:justify-between">
+          <div className="mt-8 flex flex-col gap-4 border-t border-white/15 pt-6 md:flex-row md:items-center md:justify-between">
             <div className="flex flex-wrap gap-2">
               {TABS.map((tab) => {
                 const Icon = tab.icon;
@@ -150,7 +150,7 @@ export function NewsPortalView({ onBackToSite }) {
                     className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition ${
                       active
                         ? 'bg-[#F9B405] text-[#1C1409]'
-                        : 'bg-white/10 text-white/80 hover:bg-white/20'
+                        : 'bg-[#1C1409]/65 text-white/90 hover:bg-[#1C1409]'
                     }`}
                   >
                     <Icon className="h-3.5 w-3.5" />
@@ -167,7 +167,7 @@ export function NewsPortalView({ onBackToSite }) {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Cari berita, artikel, atau grup..."
-                className="w-full rounded-full border border-white/15 bg-white/10 py-2 pl-10 pr-4 text-xs text-white placeholder:text-white/50 focus:border-[#F9B405] focus:outline-none"
+                className="w-full rounded-full border border-[#F9B405]/35 bg-[#1C1409]/80 py-2 pl-10 pr-4 text-xs text-white placeholder:text-white/55 focus:border-[#F9B405] focus:outline-none"
               />
             </div>
           </div>
@@ -178,22 +178,20 @@ export function NewsPortalView({ onBackToSite }) {
         {/* SECTION: DOKUMENTASI PER GRUP KEBERANGKATAN */}
         {(activeTab === 'all' || activeTab === 'groups') && (
           <section>
-            <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-              <div>
-                <div className="text-xs font-extrabold uppercase tracking-wider text-[#9C6F00]">
-                  Galeri Foto &amp; Video
-                </div>
-                <h2 className="mt-1 text-2xl font-extrabold text-[#261B0D] sm:text-3xl">
-                  Dokumentasi Per Grup Keberangkatan ({filteredGroups.length})
-                </h2>
+            <div className="mb-6">
+              <div className="text-xs font-extrabold uppercase tracking-wider text-[#F9B405]">
+                Galeri Foto &amp; Video
               </div>
+              <h2 className="mt-1 text-2xl font-extrabold text-white sm:text-3xl">
+                Dokumentasi Per Grup Keberangkatan ({filteredGroups.length})
+              </h2>
             </div>
 
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {filteredGroups.map((grp) => (
                 <article
                   key={grp.id}
-                  className="flex flex-col overflow-hidden rounded-3xl border border-[#E8E2D5] bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+                  className="flex flex-col overflow-hidden rounded-3xl border border-[#C58F07]/30 bg-[#241A0A] shadow-lg transition hover:-translate-y-1 hover:border-[#F9B405]"
                 >
                   {grp.photos && grp.photos.length > 0 ? (
                     <img
@@ -207,41 +205,41 @@ export function NewsPortalView({ onBackToSite }) {
 
                   <div className="flex flex-1 flex-col p-6">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="rounded-full bg-[#FBF7EC] px-3 py-1 text-xs font-extrabold text-[#9C6F00]">
+                      <span className="rounded-full bg-[#9C6F00]/35 px-3 py-1 text-xs font-extrabold text-[#F9B405]">
                         {grp.groupCode}
                       </span>
-                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#5C4E3C]">
-                        <Users className="h-3.5 w-3.5 text-[#9C6F00]" />
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#DFCFAF]">
+                        <Users className="h-3.5 w-3.5 text-[#F9B405]" />
                         {grp.jamaahCount} Jamaah
                       </span>
                     </div>
 
-                    <h3 className="mt-3 text-lg font-extrabold text-[#261B0D]">
+                    <h3 className="mt-3 text-lg font-extrabold text-white">
                       {grp.programName}
                     </h3>
-                    <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-[#5C4E3C]">
+                    <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-[#DFCFAF]">
                       <span className="inline-flex items-center gap-1">
-                        <Calendar className="h-3.5 w-3.5 text-[#9C6F00]" />
+                        <Calendar className="h-3.5 w-3.5 text-[#F9B405]" />
                         {grp.departureDate}
                       </span>
                       <span className="inline-flex items-center gap-1">
-                        <Plane className="h-3.5 w-3.5 text-[#9C6F00]" />
+                        <Plane className="h-3.5 w-3.5 text-[#F9B405]" />
                         {grp.route}
                       </span>
                     </div>
 
-                    <p className="mt-3 flex-1 text-sm leading-relaxed text-[#5C4E3C]">
+                    <p className="mt-3 flex-1 text-sm leading-relaxed text-[#DFCFAF]">
                       {grp.description}
                     </p>
 
-                    <div className="mt-5 flex items-center justify-between border-t border-[#ECE4D4] pt-4 text-xs">
-                      <span className="font-semibold text-[#5C4E3C]">
+                    <div className="mt-5 flex items-center justify-between border-t border-[#C58F07]/25 pt-4 text-xs">
+                      <span className="font-semibold text-[#DFCFAF]">
                         {grp.photos?.length || 0} Foto · {grp.videos?.length || 0} Video
                       </span>
                       <button
                         type="button"
                         onClick={() => setActiveGroupModal(grp)}
-                        className="rounded-full bg-[#1C1409] px-4 py-2 font-bold text-[#F9B405] transition hover:bg-[#9C6F00] hover:text-white"
+                        className="rounded-full bg-[#F9B405] px-4 py-2 font-extrabold text-[#1C1409] transition hover:bg-[#DC9723]"
                       >
                         Buka Galeri
                       </button>
@@ -256,22 +254,20 @@ export function NewsPortalView({ onBackToSite }) {
         {/* SECTION: BERITA TERBARU */}
         {(activeTab === 'all' || activeTab === 'news') && (
           <section>
-            <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-              <div>
-                <div className="text-xs font-extrabold uppercase tracking-wider text-[#9C6F00]">
-                  Kabar &amp; Pengumuman
-                </div>
-                <h2 className="mt-1 text-2xl font-extrabold text-[#261B0D] sm:text-3xl">
-                  Berita Terkini UJAS TOUR ({filteredNews.length})
-                </h2>
+            <div className="mb-6">
+              <div className="text-xs font-extrabold uppercase tracking-wider text-[#F9B405]">
+                Kabar &amp; Pengumuman
               </div>
+              <h2 className="mt-1 text-2xl font-extrabold text-white sm:text-3xl">
+                Berita Terkini UJAS TOUR ({filteredNews.length})
+              </h2>
             </div>
 
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {filteredNews.map((item, idx) => (
                 <article
                   key={item.id}
-                  className="flex flex-col overflow-hidden rounded-2xl border border-[#E8E2D5] bg-white shadow-sm transition hover:shadow-md"
+                  className="flex flex-col overflow-hidden rounded-2xl border border-[#C58F07]/30 bg-[#241A0A] shadow-lg transition hover:border-[#F9B405]"
                 >
                   {item.coverImage ? (
                     <img
@@ -286,19 +282,19 @@ export function NewsPortalView({ onBackToSite }) {
                     />
                   )}
                   <div className="flex flex-1 flex-col p-5">
-                    <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-[#9C6F00]">
-                      <span className="rounded-full bg-[#FBF7EC] px-2.5 py-0.5">
+                    <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-[#F9B405]">
+                      <span className="rounded-full bg-[#9C6F00]/35 px-2.5 py-0.5">
                         {item.category}
                       </span>
-                      <span>· {item.date}</span>
+                      <span className="text-[#DFCFAF]">· {item.date}</span>
                     </div>
-                    <h3 className="mt-2.5 text-lg font-extrabold leading-snug text-[#261B0D]">
+                    <h3 className="mt-2.5 text-lg font-extrabold leading-snug text-white">
                       {item.title}
                     </h3>
-                    <p className="mt-2 flex-1 text-sm text-[#5C4E3C]">{item.excerpt}</p>
-                    <div className="mt-4 flex items-center justify-between border-t border-[#EFE9DC] pt-3">
-                      <span className="inline-flex items-center gap-1 text-xs text-[#5C4E3C]">
-                        <MapPin className="h-3.5 w-3.5 text-[#9C6F00]" />
+                    <p className="mt-2 flex-1 text-sm text-[#DFCFAF]">{item.excerpt}</p>
+                    <div className="mt-4 flex items-center justify-between border-t border-[#C58F07]/20 pt-3">
+                      <span className="inline-flex items-center gap-1 text-xs text-[#DFCFAF]">
+                        <MapPin className="h-3.5 w-3.5 text-[#F9B405]" />
                         {item.location}
                       </span>
                       <button
@@ -312,7 +308,7 @@ export function NewsPortalView({ onBackToSite }) {
                             body: item.content || item.excerpt,
                           })
                         }
-                        className="text-xs font-extrabold text-[#9C6F00] hover:text-[#1C1409]"
+                        className="text-xs font-extrabold text-[#F9B405] hover:underline"
                       >
                         Baca Selengkapnya →
                       </button>
@@ -327,22 +323,20 @@ export function NewsPortalView({ onBackToSite }) {
         {/* SECTION: ARTIKEL EDUKASI & MANASIK */}
         {(activeTab === 'all' || activeTab === 'articles') && (
           <section>
-            <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-              <div>
-                <div className="text-xs font-extrabold uppercase tracking-wider text-[#9C6F00]">
-                  Edukasi &amp; Panduan Ibadah
-                </div>
-                <h2 className="mt-1 text-2xl font-extrabold text-[#261B0D] sm:text-3xl">
-                  Artikel &amp; Wawasan Jamaah ({filteredArticles.length})
-                </h2>
+            <div className="mb-6">
+              <div className="text-xs font-extrabold uppercase tracking-wider text-[#F9B405]">
+                Edukasi &amp; Panduan Ibadah
               </div>
+              <h2 className="mt-1 text-2xl font-extrabold text-white sm:text-3xl">
+                Artikel &amp; Wawasan Jamaah ({filteredArticles.length})
+              </h2>
             </div>
 
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {filteredArticles.map((art) => (
                 <article
                   key={art.id}
-                  className="flex flex-col overflow-hidden rounded-2xl border border-[#E8E2D5] bg-white p-6 shadow-sm transition hover:border-[#F9B405]"
+                  className="flex flex-col overflow-hidden rounded-2xl border border-[#C58F07]/30 bg-[#241A0A] p-6 shadow-lg transition hover:border-[#F9B405]"
                 >
                   {art.coverImage && (
                     <img
@@ -351,18 +345,18 @@ export function NewsPortalView({ onBackToSite }) {
                       className="mb-4 h-40 w-full rounded-xl object-cover"
                     />
                   )}
-                  <div className="flex items-center justify-between text-xs font-bold text-[#9C6F00]">
+                  <div className="flex items-center justify-between text-xs font-bold text-[#F9B405]">
                     <span>{art.category}</span>
-                    <span className="text-[#5C4E3C]">{art.readTime}</span>
+                    <span className="text-[#DFCFAF]">{art.readTime}</span>
                   </div>
-                  <h3 className="mt-2.5 text-lg font-extrabold leading-snug text-[#261B0D]">
+                  <h3 className="mt-2.5 text-lg font-extrabold leading-snug text-white">
                     {art.title}
                   </h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-[#5C4E3C]">
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-[#DFCFAF]">
                     {art.summary}
                   </p>
-                  <div className="mt-5 flex items-center justify-between border-t border-[#EFE9DC] pt-3 text-xs">
-                    <span className="font-semibold text-[#5C4E3C]">{art.author}</span>
+                  <div className="mt-5 flex items-center justify-between border-t border-[#C58F07]/20 pt-3 text-xs">
+                    <span className="font-semibold text-[#DFCFAF]">{art.author}</span>
                     <button
                       type="button"
                       onClick={() =>
@@ -374,7 +368,7 @@ export function NewsPortalView({ onBackToSite }) {
                           body: art.content || art.summary,
                         })
                       }
-                      className="font-extrabold text-[#9C6F00] hover:text-[#1C1409]"
+                      className="font-extrabold text-[#F9B405] hover:underline"
                     >
                       Baca Artikel →
                     </button>
@@ -393,25 +387,25 @@ export function NewsPortalView({ onBackToSite }) {
           onClick={() => setReadingItem(null)}
         >
           <div
-            className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl sm:p-8"
+            className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-[#F9B405]/35 bg-[#1F1608] p-6 text-[#FFF8E8] shadow-2xl sm:p-8"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <span className="rounded-full bg-[#FBF7EC] px-3 py-1 text-xs font-extrabold text-[#9C6F00]">
+                <span className="rounded-full bg-[#F9B405] px-3 py-1 text-xs font-extrabold text-[#1C1409]">
                   {readingItem.kind}
                 </span>
-                <div className="mt-2 text-xs font-semibold text-[#5C4E3C]">
+                <div className="mt-2 text-xs font-semibold text-[#DFCFAF]">
                   {readingItem.meta}
                 </div>
-                <h3 className="mt-2 text-2xl font-extrabold text-[#261B0D]">
+                <h3 className="mt-2 text-2xl font-extrabold text-white">
                   {readingItem.title}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setReadingItem(null)}
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FBF7EC] text-[#261B0D] hover:bg-[#F9B405]"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#2D200C] text-white hover:bg-[#F9B405] hover:text-[#1C1409]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -423,11 +417,11 @@ export function NewsPortalView({ onBackToSite }) {
                 className="mt-5 max-h-72 w-full rounded-2xl object-cover"
               />
             )}
-            <div className="mt-5 whitespace-pre-line text-base leading-relaxed text-[#3D4145]">
+            <div className="mt-5 whitespace-pre-line text-base leading-relaxed text-[#EADBC0]">
               {readingItem.body}
             </div>
-            <div className="mt-6 flex flex-wrap justify-between gap-3 border-t border-[#E8E2D5] pt-4">
-              <span className="text-xs text-[#5C4E3C]">
+            <div className="mt-6 flex flex-wrap justify-between gap-3 border-t border-[#C58F07]/25 pt-4">
+              <span className="text-xs text-[#DFCFAF]">
                 Diterbitkan oleh {BRAND.name} ({BRAND.legalName})
               </span>
               <a
@@ -553,7 +547,7 @@ export function NewsPortalView({ onBackToSite }) {
                           </div>
                         )}
                         {!vid.isLocalFile && vParsed.platform === 'instagram' && vParsed.embedUrl && (
-                          <div className="mx-auto mt-3 max-w-sm overflow-hidden rounded-xl bg-white">
+                          <div className="mx-auto mt-3 max-w-sm overflow-hidden rounded-xl bg-[#150F06]">
                             <iframe
                               src={vParsed.embedUrl}
                               title={vid.title}
