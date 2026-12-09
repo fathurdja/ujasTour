@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-ujas-dark: #080808;
+  --color-ujas-dark-elevated: #141414;
+  --color-ujas-gold: #DAB96A;
+  --color-ujas-bronze: #986534;
+  --color-ujas-canvas: #FAFAFA;
+  --color-ujas-text-muted: #54595F;
+  --color-ujas-tint-soft: #F7F5EF;
+}
+
+@layer base {
+  html, body {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+}
+
+/* Ambient Glow-Ripple from design-brief.md */
+@keyframes button-ripple {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+    box-shadow: 0 0 0 0 rgba(218, 185, 106, 0.7);
+  }
+  70% {
+    transform: scale(1.45);
+    opacity: 0;
+    box-shadow: 0 0 0 15px rgba(218, 185, 106, 0);
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+.glow-ripple-btn {
+  position: relative;
+}
+
+.glow-ripple-btn::before,
+.glow-ripple-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid #DAB96A;
+  pointer-events: none;
+  animation: button-ripple 3s infinite cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.glow-ripple-btn::before {
+  animation-delay: 0.9s;
+}
+
+.glow-ripple-btn::after {
+  animation-delay: 0.3s;
+}
+
+/* Infinite Accreditation Strip Marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Directional Scroll Reveal */
+.reveal-base {
+  transition-property: opacity, transform;
+  transition-duration: 600ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow-ripple-btn::before,
+  .glow-ripple-btn::after,
+  .animate-marquee {
+    animation: none !important;
+  }
+  .reveal-base {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

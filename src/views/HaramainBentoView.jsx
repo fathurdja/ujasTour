@@ -1,0 +1,737 @@
+import { useState } from 'react';
+import {
+  Calculator,
+  Check,
+  Copy,
+  CheckCircle2,
+  AlertCircle,
+  Play,
+  ShieldCheck,
+  MessageCircle,
+  ArrowUpRight,
+  Plane,
+  Building2,
+  PackageCheck,
+  FileText,
+  Sparkles,
+  MapPin,
+  Instagram,
+  Youtube,
+  Newspaper,
+} from 'lucide-react';
+import {
+  BRAND,
+  PACKAGES,
+  BANK_ACCOUNTS,
+  ACCREDITATIONS,
+  VIDEO_TESTIMONIALS,
+  QUOTE_TESTIMONIALS,
+  NEWS_ARTICLES,
+  LEADERSHIP,
+  buildWhatsAppUrl,
+} from '../data/ujastourData';
+import { BrandLogo, HaramainArtwork } from '../components/shared/BrandMark';
+import { RegistrationForm } from '../components/shared/RegistrationForm';
+
+export function HaramainBentoView({
+  onOpenPackage,
+  onOpenVideo,
+  selectedFormPackage,
+  onSelectFormPackage,
+}) {
+  // Interactive Estimator State
+  const [estPkgId, setEstPkgId] = useState(PACKAGES[0].id);
+  const [estRoomType, setEstRoomType] = useState('Quad');
+  const [jamaahCount, setJamaahCount] = useState(2);
+
+  // Interactive Checklist Inspector State
+  const [inspectPkgId, setInspectPkgId] = useState(PACKAGES[3].id); // Default Haji Khusus Langsung
+  const [inspectTab, setInspectTab] = useState('included');
+
+  // Copy Bank State
+  const [copiedBank, setCopiedBank] = useState('');
+
+  const estPkg = PACKAGES.find((p) => p.id === estPkgId) || PACKAGES[0];
+  const estRoom =
+    estPkg.rooms.find((r) => r.type === estRoomType) || estPkg.rooms[0];
+
+  const isThaifPromoEligible =
+    estPkg.id === 'umrah-thaif' && jamaahCount >= 15;
+  const chargeableCount = isThaifPromoEligible
+    ? jamaahCount - Math.floor(jamaahCount / 15)
+    : jamaahCount;
+
+  const totalCost = estRoom.priceNum * chargeableCount;
+
+  const formatMoney = (num, currency) => {
+    if (currency === 'USD') {
+      return `$${num.toLocaleString('en-US')}`;
+    }
+    return `Rp ${num.toLocaleString('id-ID')}`;
+  };
+
+  const totalDpText = (() => {
+    if (estPkg.currency === 'USD' && estPkg.dpNumUsd) {
+      return `$${(estPkg.dpNumUsd * chargeableCount).toLocaleString('en-US')}`;
+    }
+    if (estPkg.dpNumIdr) {
+      return `Rp ${(estPkg.dpNumIdr * chargeableCount).toLocaleString('id-ID')}`;
+    }
+    return estPkg.dpLabel;
+  })();
+
+  const estimatorWaMessage = `Assalamualaikum UJAS TOUR, saya menghitung estimasi biaya di portal:%0A• Paket: ${estPkg.title}%0A• Tipe Kamar: ${estRoom.type} (${estRoom.priceLabel}/org)%0A• Jumlah Jamaah: ${jamaahCount} orang${isThaifPromoEligible ? ' (Promo 15 Free 1 aktif)' : ''}%0A• Estimasi Total: ${formatMoney(totalCost, estPkg.currency)}%0A• Estimasi DP: ${totalDpText}%0AMohon info ketersediaan seat.`;
+
+  const inspectPkg =
+    PACKAGES.find((p) => p.id === inspectPkgId) || PACKAGES[0];
+
+  const handleCopyAccount = async (bankName, accNum) => {
+    try {
+      await navigator.clipboard.writeText(accNum);
+      setCopiedBank(bankName);
+      setTimeout(() => setCopiedBank(''), 2000);
+    } catch {
+      setCopiedBank(bankName);
+      setTimeout(() => setCopiedBank(''), 2000);
+    }
+  };
+
+  const scrollTo = (id) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  return (
+    <div className="min-h-screen bg-[#F3F1EC] text-[#141414]">
+      {/* Compact Command Navbar */}
+      <header className="sticky top-[44px] z-30 border-b border-black/10 bg-[#F3F1EC]/90 backdrop-blur-md">
+        <div className="mx-auto flex h-[72px] max-w-[1320px] items-center justify-between px-4 sm:px-6">
+          <BrandLogo darkText />
+          <div className="hidden items-center gap-2 rounded-full border border-black/10 bg-white p-1 md:flex">
+            {[
+              ['Estimator', 'bento-hero'],
+              ['Semua Paket', 'bento-packages'],
+              ['Cek Fasilitas', 'bento-inspector'],
+              ['Rekening Resmi', 'bento-banks'],
+              ['Daftar', 'bento-register'],
+            ].map(([label, target]) => (
+              <button
+                key={target}
+                type="button"
+                onClick={() => scrollTo(target)}
+                className="rounded-full px-4 py-1.5 text-xs font-bold text-[#45433E] transition hover:bg-[#0D0D10] hover:text-[#DAB96A]"
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <a
+            href={buildWhatsAppUrl()}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 rounded-full bg-[#0D0D10] px-5 py-2.5 text-xs font-bold text-[#DAB96A] transition hover:bg-[#986534] hover:text-white"
+          >
+            <MessageCircle className="h-4 w-4" />
+            <span>{BRAND.whatsappDisplay}</span>
+          </a>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-[1320px] space-y-6 px-4 py-6 sm:px-6 lg:py-8">
+        {/* BENTO ROW 1: Hero + Live Cost Estimator */}
+        <section id="bento-hero" className="grid gap-6 lg:grid-cols-12">
+          {/* Left Hero Bento Tile (7 cols) */}
+          <div className="relative flex flex-col justify-between overflow-hidden rounded-[28px] bg-[#0D0D10] p-7 text-white shadow-xl sm:p-10 lg:col-span-7">
+            <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[#DAB96A]/15 blur-3xl" />
+
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DAB96A] px-3.5 py-1 text-xs font-extrabold text-[#0D0D10]">
+                  <ShieldCheck className="h-3.5 w-3.5" />
+                  {BRAND.ppiuShort} · {BRAND.pihkShort}
+                </span>
+                <span className="rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-xs font-semibold text-white/80">
+                  Makassar · Indonesia Timur
+                </span>
+              </div>
+
+              <h1 className="mt-6 text-3xl font-extrabold leading-[1.12] tracking-tight sm:text-[44px]">
+                Rencanakan Ibadah <span className="text-[#DAB96A]">Umrah &amp; Haji Khusus</span>{' '}
+                Secara Transparan.
+              </h1>
+
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-white/75">
+                Hitung estimasi biaya kamar Quad/Triple/Double, bandingkan fasilitas hotel dan
+                maskapai, serta cek rekening resmi PT Al-Bayan Permata Ujas dalam satu portal.
+              </p>
+            </div>
+
+            {/* Bottom Bento Sub-tiles */}
+            <div className="mt-8 grid gap-4 sm:grid-cols-3">
+              <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
+                <div className="text-2xl font-extrabold text-[#DAB96A]">1.000+</div>
+                <div className="mt-0.5 text-xs text-white/70">Jamaah Terberangkatkan</div>
+              </div>
+              <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
+                <div className="text-2xl font-extrabold text-[#DAB96A]">183+</div>
+                <div className="mt-0.5 text-xs text-white/70">Grup Keberangkatan</div>
+              </div>
+              <button
+                type="button"
+                onClick={() => onOpenVideo(VIDEO_TESTIMONIALS[0].id)}
+                className="flex items-center justify-between rounded-2xl border border-[#DAB96A]/40 bg-[#DAB96A]/15 p-4 text-left transition hover:bg-[#DAB96A] hover:text-[#0D0D10]"
+              >
+                <div>
+                  <div className="text-xs font-extrabold uppercase">Testimoni</div>
+                  <div className="text-sm font-bold">{VIDEO_TESTIMONIALS.length} Video</div>
+                </div>
+                <Play className="h-6 w-6 fill-current" />
+              </button>
+            </div>
+          </div>
+
+          {/* Right Interactive Cost Estimator Tile (5 cols) */}
+          <div className="flex flex-col justify-between rounded-[28px] border border-black/10 bg-white p-6 shadow-sm sm:p-8 lg:col-span-5">
+            <div>
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#986534]">
+                  <Calculator className="h-4 w-4" /> Kalkulator Estimasi Biaya
+                </span>
+                <span className="rounded-full bg-[#F7F5EF] px-3 py-1 text-[11px] font-bold text-[#986534]">
+                  Real-time
+                </span>
+              </div>
+
+              <div className="mt-5 space-y-4">
+                {/* Package Selector */}
+                <div>
+                  <label className="mb-1.5 block text-xs font-bold text-[#45433E]">
+                    1. Pilih Program Paket
+                  </label>
+                  <select
+                    value={estPkgId}
+                    onChange={(e) => setEstPkgId(e.target.value)}
+                    className="w-full rounded-xl border border-black/15 bg-[#F8F7F4] px-3.5 py-2.5 text-sm font-bold text-[#141414] focus:border-[#986534] focus:outline-none"
+                  >
+                    {PACKAGES.map((p) => (
+                      <option key={p.id} value={p.id}>
+                        {p.title} ({p.startingPriceLabel})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {/* Room Type Buttons */}
+                <div>
+                  <label className="mb-1.5 block text-xs font-bold text-[#45433E]">
+                    2. Pilih Tipe Kamar
+                  </label>
+                  <div className="grid grid-cols-3 gap-2">
+                    {estPkg.rooms.map((room) => (
+                      <button
+                        key={room.type}
+                        type="button"
+                        onClick={() => setEstRoomType(room.type)}
+                        className={`rounded-xl border px-3 py-2.5 text-center transition ${
+                          estRoomType === room.type
+                            ? 'border-[#0D0D10] bg-[#0D0D10] text-[#DAB96A]'
+                            : 'border-black/10 bg-[#F8F7F4] text-[#141414] hover:border-[#986534]'
+                        }`}
+                      >
+                        <div className="text-xs font-extrabold">{room.type}</div>
+                        <div className="text-[11px] opacity-85">{room.priceLabel}</div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Jamaah Counter */}
+                <div>
+                  <div className="mb-1.5 flex items-center justify-between">
+                    <label className="text-xs font-bold text-[#45433E]">
+                      3. Jumlah Jamaah
+                    </label>
+                    {estPkg.id === 'umrah-thaif' && (
+                      <span className="text-[11px] font-bold text-[#986534]">
+                        {isThaifPromoEligible
+                          ? 'Promo 15 Free 1 Aktif!'
+                          : '15 orang = Gratis 1 seat'}
+                      </span>
+                    )}
+                  </div>
+                  <div className="flex items-center justify-between rounded-xl border border-black/10 bg-[#F8F7F4] p-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setJamaahCount((c) => Math.max(1, c - 1))}
+                      className="flex h-9 w-11 items-center justify-center rounded-lg bg-white text-lg font-bold shadow-sm hover:bg-[#DAB96A]"
+                    >
+                      -
+                    </button>
+                    <div className="text-sm font-extrabold">
+                      {jamaahCount} Orang{' '}
+                      {isThaifPromoEligible && (
+                        <span className="text-xs font-bold text-[#986534]">
+                          (Bayar {chargeableCount})
+                        </span>
+                      )}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setJamaahCount((c) => Math.min(45, c + 1))}
+                      className="flex h-9 w-11 items-center justify-center rounded-lg bg-white text-lg font-bold shadow-sm hover:bg-[#DAB96A]"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Result Summary */}
+            <div className="mt-6 rounded-2xl bg-[#F7F5EF] p-4 ring-1 ring-[#DAB96A]/40">
+              <div className="flex items-baseline justify-between">
+                <span className="text-xs font-bold uppercase text-[#986534]">
+                  Estimasi Total Biaya
+                </span>
+                <span className="text-2xl font-extrabold text-[#0D0D10]">
+                  {formatMoney(totalCost, estPkg.currency)}
+                </span>
+              </div>
+              <div className="mt-1 flex items-center justify-between text-xs text-[#54595F]">
+                <span>Estimasi DP Minimal</span>
+                <span className="font-bold text-[#141414]">{totalDpText}</span>
+              </div>
+              {estPkg.currency === 'USD' && estPkg.usdRateRef && (
+                <div className="mt-1 text-[11px] text-[#54595F]">
+                  ≈ Rp {(totalCost * estPkg.usdRateRef).toLocaleString('id-ID')} (kurs acuan Rp 15.000)
+                </div>
+              )}
+
+              <a
+                href={`https://wa.me/${BRAND.whatsappNumber}?text=${estimatorWaMessage}`}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[#DAB96A] py-3 text-xs font-extrabold text-[#0D0D10] transition hover:bg-[#986534] hover:text-white"
+              >
+                <MessageCircle className="h-4 w-4" />
+                Kirim Hasil Estimasi ke WhatsApp
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* Accreditation Strip Bento */}
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+          {ACCREDITATIONS.map((a) => (
+            <div
+              key={a.code}
+              className="rounded-2xl border border-black/10 bg-white px-4 py-3 text-center shadow-xs"
+            >
+              <div className="text-xs font-extrabold text-[#986534]">{a.code}</div>
+              <div className="mt-0.5 text-[11px] text-[#54595F]">{a.title}</div>
+            </div>
+          ))}
+        </div>
+
+        {/* BENTO ROW 2: 5 Packages Bento Grid */}
+        <section id="bento-packages" className="space-y-4">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span className="text-xs font-extrabold uppercase tracking-wider text-[#986534]">
+                Katalog Lengkap
+              </span>
+              <h2 className="text-2xl font-extrabold text-[#141414] sm:text-3xl">
+                5 Program Resmi UJAS TOUR
+              </h2>
+            </div>
+            <span className="text-xs font-semibold text-[#54595F]">
+              Klik kartu untuk detail dokumen, hotel &amp; syarat
+            </span>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {PACKAGES.map((pkg) => {
+              const dark = pkg.featured;
+              return (
+                <div
+                  key={pkg.id}
+                  className={`flex flex-col justify-between rounded-[24px] p-6 transition hover:-translate-y-1 ${
+                    dark
+                      ? 'bg-[#0D0D10] text-white shadow-xl ring-2 ring-[#DAB96A] lg:col-span-1'
+                      : 'border border-black/10 bg-white text-[#141414] shadow-xs'
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className={`rounded-full px-3 py-1 text-[11px] font-extrabold ${
+                          dark
+                            ? 'bg-[#DAB96A] text-[#0D0D10]'
+                            : 'bg-[#F7F5EF] text-[#986534]'
+                        }`}
+                      >
+                        {pkg.badge}
+                      </span>
+                      <span
+                        className={`text-xs font-semibold ${
+                          dark ? 'text-white/65' : 'text-[#54595F]'
+                        }`}
+                      >
+                        {pkg.duration}
+                      </span>
+                    </div>
+
+                    <h3 className="mt-4 text-xl font-extrabold">{pkg.title}</h3>
+                    <p
+                      className={`mt-1.5 text-sm ${
+                        dark ? 'text-white/75' : 'text-[#54595F]'
+                      }`}
+                    >
+                      {pkg.subtitle}
+                    </p>
+
+                    <div
+                      className={`mt-4 space-y-1.5 rounded-xl p-3 text-xs ${
+                        dark ? 'bg-white/5 text-white/80' : 'bg-[#F8F7F4] text-[#45433E]'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2">
+                        <Plane className="h-3.5 w-3.5 text-[#DAB96A]" />
+                        <span>{pkg.airline} ({pkg.route})</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Building2 className="h-3.5 w-3.5 text-[#DAB96A]" />
+                        <span className="truncate">{pkg.hotels.makkah}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-6 flex items-end justify-between border-t border-current/10 pt-4">
+                    <div>
+                      <div
+                        className={`text-[11px] font-bold uppercase ${
+                          dark ? 'text-[#DAB96A]' : 'text-[#986534]'
+                        }`}
+                      >
+                        Quad / Mulai
+                      </div>
+                      <div className="text-2xl font-extrabold">{pkg.startingPriceLabel}</div>
+                    </div>
+                    <div className="flex gap-2">
+                      <button
+                        type="button"
+                        onClick={() => onOpenPackage(pkg)}
+                        className={`inline-flex items-center gap-1 rounded-xl px-4 py-2.5 text-xs font-bold transition ${
+                          dark
+                            ? 'bg-[#DAB96A] text-[#0D0D10] hover:bg-white'
+                            : 'bg-[#0D0D10] text-white hover:bg-[#986534]'
+                        }`}
+                      >
+                        Rincian <ArrowUpRight className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+
+            {/* 6th Bento Card: Direct Custom Group CTA */}
+            <div className="flex flex-col justify-between rounded-[24px] border border-[#DAB96A]/60 bg-gradient-to-br from-[#F7F5EF] to-[#EFE5CC] p-6">
+              <div>
+                <Sparkles className="h-8 w-8 text-[#986534]" />
+                <h3 className="mt-4 text-xl font-extrabold text-[#141414]">
+                  Konsultasi Rombongan &amp; Majelis Taklim
+                </h3>
+                <p className="mt-2 text-sm text-[#45433E]">
+                  Ingin berangkat bersama keluarga besar, kantor, atau BKMT daerah (Bone, Gowa,
+                  Gorontalo, Poso, Kolaka)? Dapatkan penawaran grup &amp; promo khusus.
+                </p>
+              </div>
+              <a
+                href={buildWhatsAppUrl(
+                  'Assalamualaikum UJAS TOUR, kami ingin konsultasi keberangkatan rombongan / keluarga.'
+                )}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-[#986534] py-3 text-xs font-extrabold text-white transition hover:bg-[#0D0D10]"
+              >
+                <MessageCircle className="h-4 w-4" />
+                Hubungi Tim Rombongan
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* BENTO ROW 3: Interactive Facility & Document Inspector + Copy Rekening */}
+        <section id="bento-inspector" className="grid gap-6 lg:grid-cols-12">
+          {/* Interactive Inspector (7 cols) */}
+          <div className="rounded-[28px] border border-black/10 bg-white p-6 shadow-xs sm:p-8 lg:col-span-7">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div className="text-xs font-extrabold uppercase tracking-wider text-[#986534]">
+                  Inspeksi Transparan
+                </div>
+                <h2 className="text-2xl font-extrabold text-[#141414]">
+                  Cek Fasilitas, Syarat &amp; Jadwal Paket
+                </h2>
+              </div>
+              <select
+                aria-label="Pilih paket untuk dicek fasilitasnya"
+                value={inspectPkgId}
+                onChange={(e) => setInspectPkgId(e.target.value)}
+                className="rounded-xl border border-black/15 bg-[#F8F7F4] px-3 py-2 text-xs font-bold text-[#141414]"
+              >
+                {PACKAGES.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.title}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="mt-5 flex flex-wrap gap-2">
+              {[
+                ['included', 'Termasuk (Included)', CheckCircle2],
+                ['excluded', 'Belum Termasuk', AlertCircle],
+                ['docs', 'Dokumen & Syarat', FileText],
+                ['rooms', 'Kamar & Jadwal', PackageCheck],
+              ].map(([key, label, Icon]) => (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => setInspectTab(key)}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition ${
+                    inspectTab === key
+                      ? 'bg-[#0D0D10] text-[#DAB96A]'
+                      : 'bg-[#F3F1EC] text-[#45433E] hover:bg-[#E7E3D8]'
+                  }`}
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                  {label}
+                </button>
+              ))}
+            </div>
+
+            <div className="mt-5 rounded-2xl bg-[#F8F7F4] p-5">
+              {inspectTab === 'included' && (
+                <ul className="grid gap-2.5 sm:grid-cols-2">
+                  {inspectPkg.included.map((item) => (
+                    <li key={item} className="flex items-start gap-2 text-sm text-[#141414]">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#986534]" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {inspectTab === 'excluded' && (
+                <ul className="space-y-2.5">
+                  {inspectPkg.excluded.map((item) => (
+                    <li key={item} className="flex items-start gap-2 text-sm text-[#45433E]">
+                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#986534]" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {inspectTab === 'docs' && (
+                <div className="space-y-4">
+                  <div className="flex flex-wrap gap-2">
+                    {inspectPkg.documents.map((doc) => (
+                      <span
+                        key={doc}
+                        className="rounded-xl border border-black/10 bg-white px-3.5 py-2 text-xs font-bold text-[#141414]"
+                      >
+                        {doc}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="text-xs text-[#54595F]">
+                    <strong>Ketentuan:</strong> {inspectPkg.terms.join(' ')}
+                  </div>
+                </div>
+              )}
+              {inspectTab === 'rooms' && (
+                <div className="space-y-4">
+                  <div className="grid gap-3 sm:grid-cols-3">
+                    {inspectPkg.rooms.map((r) => (
+                      <div key={r.type} className="rounded-xl bg-white p-3 text-center shadow-xs">
+                        <div className="text-xs font-bold text-[#986534]">{r.type}</div>
+                        <div className="mt-1 text-base font-extrabold">{r.priceLabel}</div>
+                        <div className="text-[11px] text-[#54595F]">{r.desc}</div>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="text-xs text-[#45433E]">
+                    <strong>Jadwal:</strong> {inspectPkg.schedules.join(' · ')}
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* One-Click Copy Bank Verification Bento (5 cols) */}
+          <div
+            id="bento-banks"
+            className="flex flex-col justify-between rounded-[28px] bg-[#0D0D10] p-6 text-white shadow-xl sm:p-8 lg:col-span-5"
+          >
+            <div>
+              <div className="text-xs font-extrabold uppercase tracking-wider text-[#DAB96A]">
+                Verifikasi Pembayaran Aman
+              </div>
+              <h2 className="mt-1 text-2xl font-extrabold">
+                Rekening Resmi PT Al-Bayan Permata Ujas
+              </h2>
+              <p className="mt-2 text-xs text-white/70">
+                Salin nomor rekening resmi di bawah ini dan pastikan konfirmasi ke WhatsApp{' '}
+                {BRAND.whatsappDisplay} sebelum melakukan transfer.
+              </p>
+
+              <div className="mt-5 space-y-3">
+                {BANK_ACCOUNTS.map((b) => {
+                  const isCopied = copiedBank === b.bank;
+                  return (
+                    <div
+                      key={b.bank}
+                      className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/5 p-4"
+                    >
+                      <div className="min-w-0">
+                        <div className="text-xs font-bold text-[#DAB96A]">{b.bank}</div>
+                        <div className="mt-0.5 text-lg font-extrabold tracking-wide text-white">
+                          {b.accountNumber}
+                        </div>
+                        <div className="text-[11px] text-white/60">{b.altNote}</div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => handleCopyAccount(b.bank, b.accountNumber)}
+                        className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#DAB96A] px-3.5 py-2 text-xs font-extrabold text-[#0D0D10] transition hover:bg-white"
+                      >
+                        {isCopied ? (
+                          <>
+                            <Check className="h-3.5 w-3.5" /> Tersalin
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3.5 w-3.5" /> Salin
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="mt-5 rounded-xl bg-[#986534]/25 px-4 py-3 text-xs text-[#DAB96A]">
+              Direktur Utama: <strong>{LEADERSHIP.director}</strong> · Komisaris:{' '}
+              <strong>{LEADERSHIP.commissioner}</strong>
+            </div>
+          </div>
+        </section>
+
+        {/* BENTO ROW 4: Media, Testimoni & News Magazine */}
+        <section className="grid gap-6 lg:grid-cols-12">
+          <div className="rounded-[28px] border border-black/10 bg-white p-6 sm:p-8 lg:col-span-5">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-[#986534]">
+                Testimoni Jamaah
+              </span>
+              <button
+                type="button"
+                onClick={() => onOpenVideo(VIDEO_TESTIMONIALS[0].id)}
+                className="text-xs font-bold text-[#0D0D10] underline"
+              >
+                Putar Video ({VIDEO_TESTIMONIALS.length})
+              </button>
+            </div>
+            <div className="mt-4 space-y-3">
+              {QUOTE_TESTIMONIALS.map((q) => (
+                <div key={q.id} className="rounded-2xl bg-[#F8F7F4] p-4">
+                  <p className="text-sm font-semibold text-[#141414]">
+                    &ldquo;{q.quote}&rdquo;
+                  </p>
+                  <div className="mt-2 text-xs font-bold text-[#986534]">
+                    {q.name} · <span className="text-[#54595F]">{q.role}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-[28px] border border-black/10 bg-white p-6 sm:p-8 lg:col-span-7">
+            <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#986534]">
+              <Newspaper className="h-4 w-4" /> Arsip Berita &amp; Keberangkatan Terbaru
+            </div>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              {NEWS_ARTICLES.map((article) => (
+                <div
+                  key={article.id}
+                  className="flex flex-col justify-between rounded-2xl border border-black/10 bg-[#F8F7F4] p-4"
+                >
+                  <div>
+                    <div className="text-[11px] font-bold text-[#986534]">
+                      {article.date} · {article.location}
+                    </div>
+                    <h3 className="mt-1 text-sm font-extrabold leading-snug text-[#141414]">
+                      {article.title}
+                    </h3>
+                  </div>
+                  <p className="mt-2 text-xs text-[#54595F]">{article.excerpt}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* BENTO ROW 5: Registration Command Card */}
+        <section
+          id="bento-register"
+          className="grid gap-8 rounded-[28px] bg-[#0D0D10] p-6 text-white shadow-xl sm:p-10 lg:grid-cols-12"
+        >
+          <div className="flex flex-col justify-between lg:col-span-5">
+            <div>
+              <HaramainArtwork variant="kaaba" className="h-48 w-full rounded-2xl" />
+              <h2 className="mt-6 text-3xl font-extrabold">
+                Daftarkan Diri &amp; Keluarga Sekarang
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-white/75">
+                Formulir pendaftaran terpadu UJAS TOUR — terhubung langsung ke layanan konsultasi
+                Makassar.
+              </p>
+            </div>
+            <div className="mt-6 space-y-2 text-xs text-white/75">
+              <div className="flex items-center gap-2">
+                <MapPin className="h-4 w-4 text-[#DAB96A]" /> {BRAND.address}
+              </div>
+              <div className="flex items-center gap-4 pt-2">
+                <a
+                  href={BRAND.instagramUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 text-[#DAB96A] hover:underline"
+                >
+                  <Instagram className="h-4 w-4" /> {BRAND.instagram}
+                </a>
+                <a
+                  href={BRAND.youtubeUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 text-[#DAB96A] hover:underline"
+                >
+                  <Youtube className="h-4 w-4" /> {BRAND.youtube}
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7">
+            <RegistrationForm
+              preselectedPackage={selectedFormPackage}
+              variant="dark"
+            />
+          </div>
+        </section>
+      </main>
+    </div>
+  );
+}
