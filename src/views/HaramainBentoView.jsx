@@ -28,8 +28,9 @@ import {
   buildWhatsAppUrl,
 } from '../data/ujastourData';
 import { useUjasContent } from '../context/UjasContentContext';
-import { BrandLogo, HaramainArtwork } from '../components/shared/BrandMark';
+import { BrandLogo } from '../components/shared/BrandMark';
 import { RegistrationForm } from '../components/shared/RegistrationForm';
+import sampulUjasImg from '../../assets/sampul-ujas-tour.png';
 
 export function HaramainBentoView({
   onOpenPackage,
@@ -765,7 +766,13 @@ export function HaramainBentoView({
         >
           <div className="flex flex-col justify-between lg:col-span-5">
             <div>
-              <HaramainArtwork variant="kaaba" className="h-48 w-full rounded-2xl" />
+              <div className="aspect-video overflow-hidden rounded-2xl border border-[#F9B405]/35 bg-[#9C6F00] shadow-lg">
+                <img
+                  src={sampulUjasImg}
+                  alt="Sampul Resmi UJAS TOUR — Biro Perjalanan Umrah dan Haji Khusus"
+                  className="h-full w-full object-cover"
+                />
+              </div>
               <h2 className="mt-6 text-3xl font-extrabold">
                 Daftarkan Diri &amp; Keluarga Sekarang
               </h2>

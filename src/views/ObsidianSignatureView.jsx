@@ -34,6 +34,7 @@ import { useUjasContent } from '../context/UjasContentContext';
 import { BrandLogo, HaramainArtwork } from '../components/shared/BrandMark';
 import { Reveal, CountUpNumber } from '../components/shared/Reveal';
 import { RegistrationForm } from '../components/shared/RegistrationForm';
+import sampulUjasImg from '../../assets/sampul-ujas-tour.png';
 
 export function ObsidianSignatureView({
   onOpenPackage,
@@ -542,16 +543,22 @@ export function ObsidianSignatureView({
           </Reveal>
 
           <Reveal direction="left">
-            <div className="relative rounded-[36px] border-2 border-[#F9B405]/45 bg-[#1C1409] p-4 text-white shadow-2xl">
-              <HaramainArtwork variant="nabawi" className="h-64 w-full rounded-[26px] sm:h-72" />
-              <div className="mt-4 rounded-2xl bg-[#261B0D] p-5">
+            <div className="relative rounded-[32px] border border-[#F9B405]/45 bg-[#1C1409] p-3.5 text-white shadow-[0_24px_50px_rgba(28,20,9,0.28)] sm:p-4">
+              <div className="aspect-video overflow-hidden rounded-[22px] border border-[#F9B405]/30 bg-[#9C6F00]">
+                <img
+                  src={sampulUjasImg}
+                  alt="Sampul Resmi UJAS TOUR — Biro Perjalanan Umrah dan Haji Khusus"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <div className="mt-3.5 rounded-2xl bg-[#261B0D] p-5">
                 <div className="text-xs font-bold uppercase tracking-wider text-[#F9B405]">
                   Jaringan Cabang &amp; Pelepasan Jamaah
                 </div>
                 <p className="mt-1.5 text-sm font-semibold text-white">
                   Seremoni Pelepasan Pemberangkatan Jamaah UJAS TOUR — Kantor Pusat Makassar &amp; Perwakilan Kabupaten Bone
                 </p>
-                <p className="mt-2 text-xs text-white/65">
+                <p className="mt-2 text-xs text-white/70">
                   Visi: {LEADERSHIP.visi}
                 </p>
               </div>

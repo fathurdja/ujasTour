@@ -31,6 +31,7 @@ import { useUjasContent } from '../context/UjasContentContext';
 import { BrandLogo, HaramainArtwork } from '../components/shared/BrandMark';
 import { Reveal } from '../components/shared/Reveal';
 import { RegistrationForm } from '../components/shared/RegistrationForm';
+import sampulUjasImg from '../../assets/sampul-ujas-tour.png';
 
 const CATEGORIES = ['Semua', 'Umrah', 'Haji Khusus', 'Wisata Religi'];
 
@@ -561,6 +562,17 @@ export function IvorySanctuaryView({
       {/* Profil Organisasi, Visi Misi & Testimoni */}
       <section id="ivory-tim" className="border-y border-[#E8E0D0] bg-white py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          {/* Editorial Framed Brand Cover */}
+          <div className="mb-12 overflow-hidden rounded-[28px] border border-[#C58F07]/40 bg-[#1C1409] p-2.5 shadow-[0_20px_50px_rgba(28,20,9,0.16)] sm:p-3.5">
+            <div className="aspect-video overflow-hidden rounded-[20px] bg-[#9C6F00]">
+              <img
+                src={sampulUjasImg}
+                alt="Sampul Resmi UJAS TOUR — Biro Perjalanan Umrah dan Haji Khusus"
+                className="h-full w-full object-cover"
+              />
+            </div>
+          </div>
+
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-6">
               <div className="text-xs font-bold uppercase tracking-widest text-[#9C6F00]">
