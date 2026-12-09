@@ -1,3 +1,8 @@
+import asitaLogo from '../../assets/asita.webp';
+import bnspLogo from '../../assets/bnsp.webp';
+import kesthuriLogo from '../../assets/Kesthuri.png';
+import akreditasiKanLogo from '../../assets/LOGO PPIU PT AL BAYAN PERMATA UJAS (UJAS TOUR & TRAVEL) .png';
+
 export const BRAND = {
   name: 'UJAS TOUR',
   legalName: 'PT Al-Bayan Permata Ujas',
@@ -50,29 +55,40 @@ export const BANK_ACCOUNTS = [
 
 export const ACCREDITATIONS = [
   {
+    code: 'AKREDITASI A · KAN',
+    title: 'DTM Certified & KAN LSUHK-024-IDN',
+    subtitle: 'Akreditasi A · PPIU & PIHK Resmi',
+    logo: akreditasiKanLogo,
+  },
+  {
     code: 'KEMENAG RI',
     title: 'Kementerian Agama RI',
     subtitle: 'Ikhlas Beramal · Resmi PPIU & PIHK',
+    logo: null,
   },
   {
     code: 'SISKOPATUH',
     title: 'SISKOPATUH Kemenag',
     subtitle: 'Sistem Pengawasan Terpadu Umrah',
+    logo: null,
   },
   {
     code: 'BNSP',
     title: 'BNSP Sertifikasi',
     subtitle: 'Pembimbing & Tour Leader Tersertifikasi',
+    logo: bnspLogo,
   },
   {
     code: 'ASITA',
     title: 'ASITA Indonesia',
     subtitle: 'Association of The Indonesian Tours',
+    logo: asitaLogo,
   },
   {
     code: 'KESTHURI',
     title: 'KESTHURI',
     subtitle: 'Kesatuan Tour Travel Haji Umrah RI',
+    logo: kesthuriLogo,
   },
 ];
 
@@ -493,6 +509,108 @@ export const VIDEO_TESTIMONIALS = [
     duration: '1:32',
     region: 'Kolaka',
     youtubeSearchUrl: 'https://www.youtube.com/results?search_query=Testimoni+Ujas+Tour+Kolaka',
+  },
+];
+
+export const INITIAL_METRICS = {
+  totalJamaah: 1000,
+  totalGroups: 183,
+  yearLicensed: 2020,
+  amanahPercent: 100,
+};
+
+export const INITIAL_ARTICLES = [
+  {
+    id: 'art-1',
+    title: 'Panduan Lengkap Persiapan Fisik & Mental Jamaah Sebelum Manasik Umrah',
+    category: 'Panduan Manasik',
+    author: 'Dr. H. Usman Jasad, S.Ag., M.Pd',
+    readTime: '4 Menit Baca',
+    date: '05 Desember 2026',
+    coverImage: null,
+    summary:
+      'Persiapan ibadah Umrah bukan hanya soal koper dan paspor, melainkan menata niat, latihan berjalan untuk thawaf & sai, serta menjaga stamina sejak di tanah air.',
+    content:
+      'Ibadah Umrah adalah perjalanan ruhani sekaligus aktivitas fisik yang memerlukan kebugaran prima. Pembimbing UJAS TOUR selalu menyarankan calon jamaah mulai membiasakan jalan kaki ringan 20–30 menit setiap pagi sejak sebulan sebelum keberangkatan.\n\nSelain kesiapan fisik, jamaah perlu memahami rukun dan wajib umrah agar setiap langkah di Masjidil Haram dan Masjid Nabawi dijalani dengan penuh kekhusyukan sesuai motto NYATA: Nyaman, Hikmat, dan Amanah.',
+  },
+  {
+    id: 'art-2',
+    title: 'Perbedaan Haji Khusus Antri Resmi Kemenag vs Haji Khusus Langsung Berangkat',
+    category: 'Edukasi Haji & Umrah',
+    author: 'Tim Layanan Haji UJAS TOUR',
+    readTime: '5 Menit Baca',
+    date: '28 November 2026',
+    coverImage: null,
+    summary:
+      'Memahami skema nomor porsi PIHK dengan masa tunggu 5–7 tahun dibandingkan program Non-Quota langsung berangkat di musim haji berjalan.',
+    content:
+      'Banyak calon jamaah bertanya mengenai perbedaan antara Haji Khusus Antri ($15.500, DP minimal $5.000) dan Haji Khusus Langsung Berangkat ($19.500, DP minimal $10.000). Kedua program ini sama-sama dilayani oleh PT Al-Bayan Permata Ujas dengan fasilitas hotel bintang 5 Anjum/Pullman Zamzam di Makkah serta Grand Plaza/Emar Royal di Madinah.\n\nPerbedaan utamanya terletak pada jalur kuota: Haji Khusus Antri mendapatkan nomor porsi resmi Kemenag RI dengan estimasi tunggu 5–7 tahun, sedangkan Langsung Berangkat menggunakan alokasi visa haji non-quota untuk keberangkatan musim berjalan.',
+  },
+  {
+    id: 'art-3',
+    title: 'Keutamaan Shalat Arbain dan Ziarah Kota Thaif dalam Rangkaian Umrah Bahagia',
+    category: 'Kisah Hikmah',
+    author: 'Harisal Habil, S.Pd.I',
+    readTime: '3 Menit Baca',
+    date: '14 November 2026',
+    coverImage: null,
+    summary:
+      'Mengenal sejarah perjuangan dakwah Rasulullah SAW di Kota Thaif serta kesejukan udara pegunungan yang menjadi destinasi spesial jamaah UJAS TOUR.',
+    content:
+      'Dalam program Umrah Bahagia Plus Thaif, jamaah tidak hanya beribadah di Makkah dan Madinah, tetapi juga diajak menapaki jejak sejarah Islam di Kota Thaif. Kota berhawa sejuk di dataran tinggi ini menjadi saksi keteguhan dakwah Nabi Muhammad SAW.\n\nDengan penerbangan langsung Garuda Indonesia dari Makassar menuju Jeddah, jamaah dapat menjaga energi sehingga ziarah berjalan nyaman dan penuh makna.',
+  },
+];
+
+export const INITIAL_GROUP_DOCS = [
+  {
+    id: 'grp-201',
+    groupCode: 'Umroh Akbar · 201 Jamaah',
+    departureDate: '19 November 2025',
+    jamaahCount: 201,
+    programName: 'Paket Umrah Bahagia',
+    route: 'UPG – JED (Makassar Langsung)',
+    description:
+      'Pelepasan khidmat 201 jamaah Umroh Akbar UJAS TOUR dari Bandara Sultan Hasanuddin Makassar bersama tim pembimbing dan keluarga jamaah.',
+    photos: [],
+    videos: [
+      {
+        id: 'v-201',
+        title: 'Suasana Doa Bersama & Pelepasan 201 Jamaah di Bandara',
+        url: 'https://www.youtube.com/results?search_query=Ujas+Tour+201+Jamaah+Umroh+Akbar',
+        isLocalFile: false,
+      },
+    ],
+  },
+  {
+    id: 'grp-183',
+    groupCode: 'Grup 183 · 47 Jamaah',
+    departureDate: '14 Juli 2025',
+    jamaahCount: 47,
+    programName: 'Umrah Bahagia Plus Thaif',
+    route: 'UPG – JED | MED – UPG',
+    description:
+      'Dokumentasi manasik di Hotel Dalton Makassar hingga rangkaian ibadah thawaf, sai, dan ziarah Kota Thaif rombongan Grup 183.',
+    photos: [],
+    videos: [
+      {
+        id: 'v-183',
+        title: 'Dokumentasi Manasik & Keberangkatan Grup 183',
+        url: 'https://www.youtube.com/results?search_query=Manasik+Umrah+Ujas+Tour+Grup+183',
+        isLocalFile: false,
+      },
+    ],
+  },
+  {
+    id: 'grp-170',
+    groupCode: 'Grup 170 · Program 13 Hari',
+    departureDate: '17 September 2024',
+    jamaahCount: 45,
+    programName: 'Paket Umrah Bahagia (13 Hari)',
+    route: 'UPG – JED Direct',
+    description:
+      'Perjalanan 13 hari jamaah UJAS TOUR Makassar langsung Jeddah dengan penginapan hotel strategis dekat pelataran Masjid Nabawi & Masjidil Haram.',
+    photos: [],
+    videos: [],
   },
 ];
 

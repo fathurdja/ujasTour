@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { UjasContentProvider } from './context/UjasContentContext';
 import { ViewSwitcher, VIEW_OPTIONS } from './components/shared/ViewSwitcher';
 import { PackageDetailModal } from './components/shared/PackageDetailModal';
 import { VideoLightboxModal } from './components/shared/VideoLightboxModal';
@@ -6,6 +7,8 @@ import { FloatingWhatsApp } from './components/shared/FloatingWhatsApp';
 import { ObsidianSignatureView } from './views/ObsidianSignatureView';
 import { IvorySanctuaryView } from './views/IvorySanctuaryView';
 import { HaramainBentoView } from './views/HaramainBentoView';
+import { NewsPortalView } from './components/portal/NewsPortalView';
+import { AdminDashboardView } from './components/portal/AdminDashboardView';
 
 function getInitialView() {
   if (typeof window === 'undefined') return 'obsidian';
@@ -17,8 +20,9 @@ function getInitialView() {
   return 'obsidian';
 }
 
-export default function App() {
+function AppShell() {
   const [activeView, setActiveView] = useState(getInitialView);
+  const [lastSiteView, setLastSiteView] = useState('obsidian');
   const [modalPackage, setModalPackage] = useState(null);
   const [videoModalState, setVideoModalState] = useState({
     open: false,
@@ -33,6 +37,9 @@ export default function App() {
   }, [activeView]);
 
   const handleChangeView = (viewId) => {
+    if (viewId === 'obsidian' || viewId === 'ivory' || viewId === 'bento') {
+      setLastSiteView(viewId);
+    }
     setActiveView(viewId);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -65,6 +72,7 @@ export default function App() {
           onOpenVideo={handleOpenVideo}
           selectedFormPackage={selectedFormPackage}
           onSelectFormPackage={setSelectedFormPackage}
+          onOpenPortal={() => handleChangeView('portal')}
         />
       )}
 
@@ -74,6 +82,7 @@ export default function App() {
           onOpenVideo={handleOpenVideo}
           selectedFormPackage={selectedFormPackage}
           onSelectFormPackage={setSelectedFormPackage}
+          onOpenPortal={() => handleChangeView('portal')}
         />
       )}
 
@@ -83,6 +92,21 @@ export default function App() {
           onOpenVideo={handleOpenVideo}
           selectedFormPackage={selectedFormPackage}
           onSelectFormPackage={setSelectedFormPackage}
+          onOpenPortal={() => handleChangeView('portal')}
+        />
+      )}
+
+      {activeView === 'portal' && (
+        <NewsPortalView
+          onBackToSite={() => handleChangeView(lastSiteView)}
+          onOpenAdmin={() => handleChangeView('admin')}
+        />
+      )}
+
+      {activeView === 'admin' && (
+        <AdminDashboardView
+          onBackToSite={() => handleChangeView(lastSiteView)}
+          onOpenPortal={() => handleChangeView('portal')}
         />
       )}
 
@@ -100,5 +124,13 @@ export default function App() {
 
       <FloatingWhatsApp />
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <UjasContentProvider>
+      <AppShell />
+    </UjasContentProvider>
   );
 }

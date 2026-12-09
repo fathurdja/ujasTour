@@ -22,14 +22,13 @@ import {
   BRAND,
   ACCREDITATIONS,
   LEADERSHIP,
-  PACKAGES,
   QUOTE_TESTIMONIALS,
   VIDEO_TESTIMONIALS,
-  NEWS_ARTICLES,
   FAQ_COLUMNS,
   BANK_ACCOUNTS,
   buildWhatsAppUrl,
 } from '../data/ujastourData';
+import { useUjasContent } from '../context/UjasContentContext';
 import { BrandLogo, HaramainArtwork } from '../components/shared/BrandMark';
 import { Reveal } from '../components/shared/Reveal';
 import { RegistrationForm } from '../components/shared/RegistrationForm';
@@ -64,14 +63,16 @@ export function IvorySanctuaryView({
   onOpenVideo,
   selectedFormPackage,
   onSelectFormPackage,
+  onOpenPortal,
 }) {
+  const { packages, metrics, news } = useUjasContent();
   const [activeCategory, setActiveCategory] = useState('Semua');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedRoom, setSelectedRoom] = useState('Quad');
   const [openFaqIdx, setOpenFaqIdx] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const filteredPackages = PACKAGES.filter((pkg) => {
+  const filteredPackages = packages.filter((pkg) => {
     const matchCat = activeCategory === 'Semua' || pkg.category === activeCategory;
     const q = searchQuery.trim().toLowerCase();
     const matchSearch =
@@ -221,15 +222,21 @@ export function IvorySanctuaryView({
                 <HaramainArtwork variant="nabawi" className="h-64 w-full rounded-[24px]" />
                 <div className="mt-4 grid grid-cols-3 divide-x divide-[#ECE4D4] text-center">
                   <div className="px-2 py-2">
-                    <div className="text-xl font-extrabold text-[#8C5828]">1.000+</div>
+                    <div className="text-xl font-extrabold text-[#8C5828]">
+                      {metrics.totalJamaah.toLocaleString('id-ID')}+
+                    </div>
                     <div className="text-xs font-medium text-[#5A544B]">Jamaah</div>
                   </div>
                   <div className="px-2 py-2">
-                    <div className="text-xl font-extrabold text-[#8C5828]">183+</div>
+                    <div className="text-xl font-extrabold text-[#8C5828]">
+                      {metrics.totalGroups}+
+                    </div>
                     <div className="text-xs font-medium text-[#5A544B]">Grup</div>
                   </div>
                   <div className="px-2 py-2">
-                    <div className="text-xl font-extrabold text-[#8C5828]">2020</div>
+                    <div className="text-xl font-extrabold text-[#8C5828]">
+                      {metrics.yearLicensed}
+                    </div>
                     <div className="text-xs font-medium text-[#5A544B]">Resmi RI</div>
                   </div>
                 </div>
@@ -244,10 +251,13 @@ export function IvorySanctuaryView({
             <span className="text-xs font-bold uppercase tracking-widest text-[#8C5828]">
               Terakreditasi &amp; Diawasi:
             </span>
-            <div className="flex flex-wrap items-center gap-5">
+            <div className="flex flex-wrap items-center gap-4">
               {ACCREDITATIONS.map((acc) => (
-                <div key={acc.code} className="text-sm font-bold text-[#1A1917]">
-                  {acc.code}
+                <div key={acc.code} className="flex items-center gap-2 rounded-xl bg-[#FBF9F4] px-3 py-1.5">
+                  {acc.logo && (
+                    <img src={acc.logo} alt={acc.title} className="h-6 w-auto object-contain" />
+                  )}
+                  <span className="text-xs font-bold text-[#1A1917]">{acc.code}</span>
                 </div>
               ))}
             </div>
@@ -397,7 +407,7 @@ export function IvorySanctuaryView({
 
           {/* Mobile Card Comparison (< md) — zero horizontal scroll on phones */}
           <div className="mt-6 space-y-3 md:hidden">
-            {PACKAGES.map((pkg) => {
+            {packages.map((pkg) => {
               const roomObj =
                 pkg.rooms.find((r) => r.type === selectedRoom) || pkg.rooms[0];
               return (
@@ -461,7 +471,7 @@ export function IvorySanctuaryView({
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#EFE7D8] text-sm">
-                {PACKAGES.map((pkg) => {
+                {packages.map((pkg) => {
                   const roomObj =
                     pkg.rooms.find((r) => r.type === selectedRoom) || pkg.rooms[0];
                   return (
@@ -620,14 +630,27 @@ export function IvorySanctuaryView({
         <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12">
           {/* News List */}
           <div className="lg:col-span-6">
-            <div className="text-xs font-bold uppercase tracking-widest text-[#8C5828]">
-              Kabar Terkini
+            <div className="flex items-end justify-between gap-2">
+              <div>
+                <div className="text-xs font-bold uppercase tracking-widest text-[#8C5828]">
+                  Kabar Terkini
+                </div>
+                <h2 className="mt-1.5 text-2xl font-extrabold text-[#1A1917]">
+                  Dokumentasi Keberangkatan &amp; Manasik
+                </h2>
+              </div>
+              {onOpenPortal && (
+                <button
+                  type="button"
+                  onClick={onOpenPortal}
+                  className="shrink-0 text-xs font-extrabold text-[#8C5828] hover:underline"
+                >
+                  Portal Berita →
+                </button>
+              )}
             </div>
-            <h2 className="mt-1.5 text-2xl font-extrabold text-[#1A1917]">
-              Dokumentasi Keberangkatan &amp; Manasik
-            </h2>
             <div className="mt-6 space-y-4">
-              {NEWS_ARTICLES.slice(0, 4).map((n) => (
+              {news.slice(0, 4).map((n) => (
                 <div
                   key={n.id}
                   className="rounded-2xl border border-[#E6DCC8] bg-white p-5 transition hover:border-[#C59B38]"
@@ -737,7 +760,7 @@ export function IvorySanctuaryView({
             </div>
           </div>
           <div className="flex flex-wrap gap-3">
-            {PACKAGES.map((p) => (
+            {packages.map((p) => (
               <button
                 key={p.id}
                 type="button"

@@ -1,30 +1,15 @@
 import { BRAND } from '../../data/ujastourData';
+import ujasLogoImg from '../../../assets/Frame 1.png';
 
 export function BrandLogo({ darkText = false, compact = false }) {
   return (
     <div className="inline-flex items-center gap-3 select-none">
-      <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#DAB96A] via-[#C39A45] to-[#986534] p-[2px] shadow-md">
-        <div className="flex h-full w-full items-center justify-center rounded-[10px] bg-[#080808]">
-          <svg
-            viewBox="0 0 36 36"
-            className="h-6 w-6"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M18 4L29 10.5V25.5L18 32L7 25.5V10.5L18 4Z"
-              stroke="#DAB96A"
-              strokeWidth="1.6"
-            />
-            <path
-              d="M13 12V20.5C13 23 15 24.5 18 24.5C21 24.5 23 23 23 20.5V12"
-              stroke="#FFFFFF"
-              strokeWidth="2.1"
-              strokeLinecap="round"
-            />
-            <circle cx="18" cy="10" r="1.5" fill="#DAB96A" />
-          </svg>
-        </div>
+      <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#DAB96A]/60 bg-[#080808] shadow-md">
+        <img
+          src={ujasLogoImg}
+          alt="Logo UJAS TOUR"
+          className="h-full w-full object-cover"
+        />
       </div>
       <div className="leading-tight">
         <div

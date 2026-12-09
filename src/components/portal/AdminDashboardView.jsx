@@ -1,0 +1,1164 @@
+import { useState } from 'react';
+import {
+  ArrowLeft,
+  Camera,
+  Newspaper,
+  BookOpen,
+  Package,
+  Users,
+  Plus,
+  Trash2,
+  Upload,
+  CheckCircle2,
+  RotateCcw,
+  Save,
+  Video,
+  Image as ImageIcon,
+  Globe,
+} from 'lucide-react';
+import {
+  useUjasContent,
+  compressImageFile,
+} from '../../context/UjasContentContext';
+import { BrandLogo } from '../shared/BrandMark';
+
+const ADMIN_TABS = [
+  { id: 'groups', label: 'Dokumentasi Grup (Foto & Video)', icon: Camera },
+  { id: 'news', label: 'Post Berita', icon: Newspaper },
+  { id: 'articles', label: 'Post Artikel', icon: BookOpen },
+  { id: 'dynamic', label: 'Paket Umroh & Statistik Jamaah', icon: Package },
+];
+
+export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
+  const {
+    packages,
+    metrics,
+    news,
+    articles,
+    groupDocs,
+    addNews,
+    deleteNews,
+    addArticle,
+    deleteArticle,
+    addGroupDoc,
+    deleteGroupDoc,
+    updatePackage,
+    addPackage,
+    deletePackage,
+    updateMetrics,
+    resetToDefaults,
+  } = useUjasContent();
+
+  const [activeTab, setActiveTab] = useState('groups');
+  const [toast, setToast] = useState('');
+
+  // Group Documentation Form State
+  const [groupForm, setGroupForm] = useState({
+    groupCode: '',
+    departureDate: '',
+    jamaahCount: 45,
+    programName: packages[0]?.title || 'Paket Umrah Bahagia',
+    route: 'UPG – JED | MED – UPG',
+    description: '',
+    videoTitle: '',
+    videoUrl: '',
+    incrementMetrics: true,
+  });
+  const [groupPhotos, setGroupPhotos] = useState([]);
+  const [groupLocalVideos, setGroupLocalVideos] = useState([]);
+
+  // News Form State
+  const [newsForm, setNewsForm] = useState({
+    title: '',
+    category: 'Keberangkatan Akbar',
+    date: '09 Desember 2026',
+    location: 'Makassar',
+    excerpt: '',
+    content: '',
+    coverImage: null,
+  });
+
+  // Article Form State
+  const [articleForm, setArticleForm] = useState({
+    title: '',
+    category: 'Panduan Manasik',
+    author: 'Tim Pembimbing UJAS TOUR',
+    readTime: '4 Menit Baca',
+    date: '09 Desember 2026',
+    summary: '',
+    content: '',
+    coverImage: null,
+  });
+
+  // Dynamic Metrics Form State
+  const [metricsForm, setMetricsForm] = useState(metrics);
+
+  // Add New Package State
+  const [newPkgForm, setNewPkgForm] = useState({
+    title: '',
+    category: 'Umrah',
+    badge: 'Promo Baru',
+    startingPriceLabel: 'Rp 31.000.000',
+    startingPriceNum: 31000000,
+    duration: '12 Hari',
+    airline: 'Garuda Indonesia',
+    route: 'UPG – JED',
+    madinahHotel: '★★★ Setaraf',
+    makkahHotel: '★★★★ Setaraf',
+  });
+
+  const notify = (msg) => {
+    setToast(msg);
+    setTimeout(() => setToast(''), 3200);
+  };
+
+  const handleGroupPhotosUpload = async (e) => {
+    const files = Array.from(e.target.files || []);
+    const compressed = await Promise.all(
+      files.map(async (file, i) => ({
+        id: `ph-${Date.now()}-${i}`,
+        url: await compressImageFile(file),
+        caption: file.name,
+      }))
+    );
+    setGroupPhotos((prev) => [...prev, ...compressed]);
+  };
+
+  const handleGroupVideoFileUpload = (e) => {
+    const files = Array.from(e.target.files || []);
+    const mapped = files.map((file, i) => ({
+      id: `vid-local-${Date.now()}-${i}`,
+      title: file.name,
+      url: URL.createObjectURL(file),
+      isLocalFile: true,
+    }));
+    setGroupLocalVideos((prev) => [...prev, ...mapped]);
+  };
+
+  const handleSubmitGroup = (e) => {
+    e.preventDefault();
+    const videos = [...groupLocalVideos];
+    if (groupForm.videoUrl.trim()) {
+      videos.push({
+        id: `vid-url-${Date.now()}`,
+        title: groupForm.videoTitle || `Video ${groupForm.groupCode}`,
+        url: groupForm.videoUrl.trim(),
+        isLocalFile: false,
+      });
+    }
+    addGroupDoc({
+      groupCode: groupForm.groupCode,
+      departureDate: groupForm.departureDate,
+      jamaahCount: Number(groupForm.jamaahCount || 0),
+      programName: groupForm.programName,
+      route: groupForm.route,
+      description: groupForm.description,
+      photos: groupPhotos,
+      videos,
+      incrementMetrics: groupForm.incrementMetrics,
+    });
+    if (groupForm.incrementMetrics) {
+      setMetricsForm((prev) => ({
+        ...prev,
+        totalJamaah: prev.totalJamaah + Number(groupForm.jamaahCount || 0),
+        totalGroups: prev.totalGroups + 1,
+      }));
+    }
+    setGroupForm({
+      ...groupForm,
+      groupCode: '',
+      departureDate: '',
+      description: '',
+      videoTitle: '',
+      videoUrl: '',
+    });
+    setGroupPhotos([]);
+    setGroupLocalVideos([]);
+    notify('Dokumentasi grup keberangkatan berhasil dipublikasikan ke Portal!');
+  };
+
+  const handleCoverUpload = async (e, setter) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const dataUrl = await compressImageFile(file);
+    setter((prev) => ({ ...prev, coverImage: dataUrl }));
+  };
+
+  const handleSubmitNews = (e) => {
+    e.preventDefault();
+    addNews(newsForm);
+    setNewsForm({
+      title: '',
+      category: 'Keberangkatan Akbar',
+      date: '09 Desember 2026',
+      location: 'Makassar',
+      excerpt: '',
+      content: '',
+      coverImage: null,
+    });
+    notify('Berita berhasil diterbitkan ke Website & Portal Berita!');
+  };
+
+  const handleSubmitArticle = (e) => {
+    e.preventDefault();
+    addArticle(articleForm);
+    setArticleForm({
+      title: '',
+      category: 'Panduan Manasik',
+      author: 'Tim Pembimbing UJAS TOUR',
+      readTime: '4 Menit Baca',
+      date: '09 Desember 2026',
+      summary: '',
+      content: '',
+      coverImage: null,
+    });
+    notify('Artikel edukasi berhasil diterbitkan ke Portal Berita!');
+  };
+
+  const handleSaveMetrics = (e) => {
+    e.preventDefault();
+    updateMetrics({
+      totalJamaah: Number(metricsForm.totalJamaah),
+      totalGroups: Number(metricsForm.totalGroups),
+      yearLicensed: Number(metricsForm.yearLicensed),
+    });
+    notify('Statistik jumlah jamaah & grup berhasil diperbarui di seluruh website!');
+  };
+
+  const handleAddPackage = (e) => {
+    e.preventDefault();
+    addPackage({
+      slug: newPkgForm.title.toLowerCase().replace(/\s+/g, '-'),
+      category: newPkgForm.category,
+      title: newPkgForm.title,
+      subtitle: `${newPkgForm.airline} (${newPkgForm.route}) · Program ${newPkgForm.duration}`,
+      badge: newPkgForm.badge,
+      quotaBadge: 'Tersedia',
+      featured: false,
+      currency: 'IDR',
+      startingPriceNum: Number(newPkgForm.startingPriceNum),
+      startingPriceLabel: newPkgForm.startingPriceLabel,
+      dpLabel: 'Booking Seat Rp 5.000.000',
+      dpNumIdr: 5000000,
+      duration: newPkgForm.duration,
+      airline: newPkgForm.airline,
+      route: newPkgForm.route,
+      schedules: ['Jadwal Terbaru Tersedia'],
+      hotels: {
+        madinah: newPkgForm.madinahHotel,
+        makkah: newPkgForm.makkahHotel,
+      },
+      rooms: [
+        {
+          type: 'Quad',
+          desc: '4 Orang / Kamar',
+          priceLabel: newPkgForm.startingPriceLabel,
+          priceNum: Number(newPkgForm.startingPriceNum),
+        },
+        {
+          type: 'Triple',
+          desc: '3 Orang / Kamar',
+          priceLabel: `Rp ${(Number(newPkgForm.startingPriceNum) + 2500000).toLocaleString('id-ID')}`,
+          priceNum: Number(newPkgForm.startingPriceNum) + 2500000,
+        },
+        {
+          type: 'Double',
+          desc: '2 Orang / Kamar',
+          priceLabel: `Rp ${(Number(newPkgForm.startingPriceNum) + 5000000).toLocaleString('id-ID')}`,
+          priceNum: Number(newPkgForm.startingPriceNum) + 5000000,
+        },
+      ],
+      highlights: [
+        `Tiket PP ${newPkgForm.airline}`,
+        'Visa Umrah & SISKOPATUH',
+        'Mutawwif & Pembimbing Berpengalaman',
+        'Hotel Strategis Fullboard',
+      ],
+      included: ['Tiket PP', 'Visa', 'Hotel', 'Transportasi Bus AC', 'Mutawwif'],
+      excluded: ['Pembuatan Paspor', 'Vaksinasi Meningitis'],
+      terms: ['Harga & jadwal mengikuti ketentuan resmi UJAS TOUR.'],
+      documents: ['KTP', 'Kartu Keluarga', 'Paspor aktif min. 7 bulan'],
+      themeTone: 'gold',
+    });
+    setNewPkgForm({
+      ...newPkgForm,
+      title: '',
+    });
+    notify('Paket Umrah baru ditambahkan & langsung tampil di website!');
+  };
+
+  return (
+    <div className="min-h-screen overflow-x-clip bg-[#F4F2ED] text-[#141414]">
+      {/* Admin Header */}
+      <header className="sticky top-[44px] z-30 border-b border-white/10 bg-[#080808] text-white">
+        <div className="mx-auto flex h-[72px] max-w-[1320px] items-center justify-between gap-3 px-4 sm:px-6">
+          <div className="flex items-center gap-3">
+            <BrandLogo compact />
+            <div className="hidden sm:block">
+              <div className="text-xs font-extrabold uppercase tracking-wider text-[#DAB96A]">
+                Dashboard Admin CMS
+              </div>
+              <div className="text-xs text-white/70">
+                Kelola Berita, Artikel, Dokumentasi Grup &amp; Paket Dinamis
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={onOpenPortal}
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#DAB96A] px-3.5 py-2 text-xs font-extrabold text-[#080808] transition hover:bg-white"
+            >
+              <Globe className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Lihat Portal Berita</span>
+              <span className="sm:hidden">Portal</span>
+            </button>
+            <button
+              type="button"
+              onClick={onBackToSite}
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-bold text-white transition hover:border-[#DAB96A]"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Lihat Website</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Toast Notification */}
+      {toast && (
+        <div className="fixed bottom-20 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full bg-[#080808] px-5 py-3 text-xs font-bold text-[#DAB96A] shadow-2xl ring-1 ring-[#DAB96A]">
+          <CheckCircle2 className="h-4 w-4" />
+          <span>{toast}</span>
+        </div>
+      )}
+
+      <main className="mx-auto max-w-[1320px] space-y-6 px-4 py-6 sm:px-6">
+        {/* Top KPI Bar */}
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="rounded-2xl border border-[#DAB96A]/40 bg-[#080808] p-4 text-white">
+            <div className="text-[11px] font-bold uppercase text-[#DAB96A]">Jamaah Berangkat</div>
+            <div className="mt-1 text-2xl font-extrabold">
+              {metrics.totalJamaah.toLocaleString('id-ID')}+
+            </div>
+          </div>
+          <div className="rounded-2xl border border-black/10 bg-white p-4">
+            <div className="text-[11px] font-bold uppercase text-[#986534]">Total Grup</div>
+            <div className="mt-1 text-2xl font-extrabold">{metrics.totalGroups}+</div>
+          </div>
+          <div className="rounded-2xl border border-black/10 bg-white p-4">
+            <div className="text-[11px] font-bold uppercase text-[#986534]">Album Grup</div>
+            <div className="mt-1 text-2xl font-extrabold">{groupDocs.length}</div>
+          </div>
+          <div className="rounded-2xl border border-black/10 bg-white p-4">
+            <div className="text-[11px] font-bold uppercase text-[#986534]">Post Berita</div>
+            <div className="mt-1 text-2xl font-extrabold">{news.length}</div>
+          </div>
+          <div className="rounded-2xl border border-black/10 bg-white p-4">
+            <div className="text-[11px] font-bold uppercase text-[#986534]">Post Artikel</div>
+            <div className="mt-1 text-2xl font-extrabold">{articles.length}</div>
+          </div>
+          <div className="flex flex-col justify-between rounded-2xl border border-black/10 bg-white p-4">
+            <div className="text-[11px] font-bold uppercase text-[#986534]">Paket Aktif</div>
+            <div className="mt-1 flex items-center justify-between">
+              <span className="text-2xl font-extrabold">{packages.length}</span>
+              <button
+                type="button"
+                onClick={() => {
+                  resetToDefaults();
+                  notify('Data demo berhasil dikembalikan ke pengaturan awal.');
+                }}
+                title="Reset data demo"
+                className="inline-flex items-center gap-1 rounded-lg bg-[#F4F2ED] px-2 py-1 text-[10px] font-bold text-[#54595F] hover:bg-[#DAB96A] hover:text-[#080808]"
+              >
+                <RotateCcw className="h-3 w-3" /> Reset
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Admin Navigation Tabs */}
+        <div className="flex flex-wrap gap-2 rounded-2xl border border-black/10 bg-white p-2">
+          {ADMIN_TABS.map((tab) => {
+            const Icon = tab.icon;
+            const active = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveTab(tab.id)}
+                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-extrabold transition ${
+                  active
+                    ? 'bg-[#080808] text-[#DAB96A]'
+                    : 'text-[#54595F] hover:bg-[#F4F2ED] hover:text-[#141414]'
+                }`}
+              >
+                <Icon className="h-4 w-4" />
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* TAB 1: UPLOAD DOKUMENTASI PER GRUP KEBERANGKATAN */}
+        {activeTab === 'groups' && (
+          <div className="grid gap-6 lg:grid-cols-12">
+            <form
+              onSubmit={handleSubmitGroup}
+              className="space-y-4 rounded-3xl border border-black/10 bg-white p-6 lg:col-span-6"
+            >
+              <h2 className="text-xl font-extrabold">
+                Upload Dokumentasi Per Grup Keberangkatan
+              </h2>
+              <p className="text-xs text-[#54595F]">
+                Unggah foto-foto dan video dokumentasi tiap kloter/grup keberangkatan untuk tampil di
+                Portal Berita &amp; Galeri.
+              </p>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-[#986534]">
+                    Nama / Nomor Grup *
+                  </label>
+                  <input
+                    required
+                    value={groupForm.groupCode}
+                    onChange={(e) => setGroupForm({ ...groupForm, groupCode: e.target.value })}
+                    placeholder="Contoh: Grup 184 · Makassar"
+                    className="w-full rounded-xl border border-black/15 bg-[#FAFAFA] px-3.5 py-2.5 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-[#986534]">
+                    Tanggal Keberangkatan *
+                  </label>
+                  <input
+                    required
+                    value={groupForm.departureDate}
+                    onChange={(e) =>
+                      setGroupForm({ ...groupForm, departureDate: e.target.value })
+                    }
+                    placeholder="Contoh: 18 Desember 2026"
+                    className="w-full rounded-xl border border-black/15 bg-[#FAFAFA] px-3.5 py-2.5 text-sm"
+                  />
+                </div>
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-3">
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-[#986534]">
+                    Jumlah Jamaah
+                  </label>
+                  <input
+                    type="number"
+                    min={1}
+                    value={groupForm.jamaahCount}
+                    onChange={(e) =>
+                      setGroupForm({ ...groupForm, jamaahCount: e.target.value })
+                    }
+                    className="w-full rounded-xl border border-black/15 bg-[#FAFAFA] px-3.5 py-2.5 text-sm"
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <label className="mb-1 block text-xs font-bold text-[#986534]">
+                    Program Paket
+                  </label>
+                  <select
+                    value={groupForm.programName}
+                    onChange={(e) =>
+                      setGroupForm({ ...groupForm, programName: e.target.value })
+                    }
+                    className="w-full rounded-xl border border-black/15 bg-[#FAFAFA] px-3.5 py-2.5 text-sm"
+                  >
+                    {packages.map((p) => (
+                      <option key={p.id} value={p.title}>
+                        {p.title}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-bold text-[#986534]">
+                  Deskripsi Momen Keberangkatan *
+                </label>
+                <textarea
+                  required
+                  rows={3}
+                  value={groupForm.description}
+                  onChange={(e) =>
+                    setGroupForm({ ...groupForm, description: e.target.value })
+                  }
+                  placeholder="Ceritakan suasana pelepasan di bandara, manasik, atau kegiatan di Tanah Suci..."
+                  className="w-full rounded-xl border border-black/15 bg-[#FAFAFA] px-3.5 py-2.5 text-sm"
+                />
+              </div>
+
+              {/* Multi Photo Upload */}
+              <div className="rounded-2xl border border-dashed border-[#986534]/50 bg-[#FBF9F4] p-4">
+                <label className="flex cursor-pointer items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#DAB96A] text-[#080808]">
+                      <ImageIcon className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <div className="text-xs font-extrabold text-[#141414]">
+                        Upload Foto Dokumentasi Grup (Bisa Banyak Foto)
+                      </div>
+                      <div className="text-[11px] text-[#54595F]">
+                        JPG, PNG, WEBP — otomatis dikompresi agar cepat dimuat
+                      </div>
+                    </div>
+                  </div>
+                  <span className="rounded-full bg-[#080808] px-3 py-1.5 text-xs font-bold text-white">
+                    Pilih Foto
+                  </span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    multiple
+                    onChange={handleGroupPhotosUpload}
+                    className="hidden"
+                  />
+                </label>
+                {groupPhotos.length > 0 && (
+                  <div className="mt-3 grid grid-cols-4 gap-2">
+                    {groupPhotos.map((ph) => (
+                      <img
+                        key={ph.id}
+                        src={ph.url}
+                        alt={ph.caption}
+                        className="h-16 w-full rounded-lg object-cover"
+                      />
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Video Upload or URL */}
+              <div className="space-y-3 rounded-2xl border border-black/10 bg-[#FAFAFA] p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 text-xs font-extrabold text-[#141414]">
+                    <Video className="h-4 w-4 text-[#986534]" />
+                    Upload Video / Tautan YouTube Grup
+                  </div>
+                  <label className="cursor-pointer rounded-full border border-[#080808]/20 bg-white px-3 py-1 text-[11px] font-bold hover:bg-[#DAB96A]">
+                    + File Video (MP4/WebM)
+                    <input
+                      type="file"
+                      accept="video/*"
+                      multiple
+                      onChange={handleGroupVideoFileUpload}
+                      className="hidden"
+                    />
+                  </label>
+                </div>
+                {groupLocalVideos.length > 0 && (
+                  <div className="text-xs font-semibold text-[#986534]">
+                    {groupLocalVideos.length} file video siap diputar di galeri.
+                  </div>
+                )}
+                <div className="grid gap-2 sm:grid-cols-2">
+                  <input
+                    value={groupForm.videoTitle}
+                    onChange={(e) =>
+                      setGroupForm({ ...groupForm, videoTitle: e.target.value })
+                    }
+                    placeholder="Judul Video (opsional)"
+                    className="rounded-xl border border-black/15 bg-white px-3 py-2 text-xs"
+                  />
+                  <input
+                    value={groupForm.videoUrl}
+                    onChange={(e) =>
+                      setGroupForm({ ...groupForm, videoUrl: e.target.value })
+                    }
+                    placeholder="Link YouTube / Video URL (opsional)"
+                    className="rounded-xl border border-black/15 bg-white px-3 py-2 text-xs"
+                  />
+                </div>
+              </div>
+
+              <label className="flex items-center gap-2 text-xs font-semibold text-[#45433E]">
+                <input
+                  type="checkbox"
+                  checked={groupForm.incrementMetrics}
+                  onChange={(e) =>
+                    setGroupForm({ ...groupForm, incrementMetrics: e.target.checked })
+                  }
+                  className="h-4 w-4 accent-[#986534]"
+                />
+                Otomatis tambahkan jumlah jamaah grup ini ke statistik website
+              </label>
+
+              <button
+                type="submit"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#080808] py-3 text-sm font-extrabold text-[#DAB96A] transition hover:bg-[#986534] hover:text-white"
+              >
+                <Upload className="h-4 w-4" />
+                Publikasikan Dokumentasi Grup
+              </button>
+            </form>
+
+            {/* Existing Group Docs List */}
+            <div className="space-y-3 lg:col-span-6">
+              <h3 className="text-base font-extrabold">
+                Daftar Album Grup Tersimpan ({groupDocs.length})
+              </h3>
+              {groupDocs.map((grp) => (
+                <div
+                  key={grp.id}
+                  className="flex items-start justify-between gap-4 rounded-2xl border border-black/10 bg-white p-4"
+                >
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="rounded-full bg-[#F7F5EF] px-2.5 py-0.5 text-xs font-extrabold text-[#986534]">
+                        {grp.groupCode}
+                      </span>
+                      <span className="text-xs font-semibold text-[#54595F]">
+                        {grp.departureDate} · {grp.jamaahCount} Jamaah
+                      </span>
+                    </div>
+                    <div className="mt-1.5 text-sm font-extrabold">{grp.programName}</div>
+                    <p className="mt-1 text-xs text-[#54595F]">{grp.description}</p>
+                    <div className="mt-2 text-[11px] font-bold text-[#986534]">
+                      {grp.photos?.length || 0} Foto · {grp.videos?.length || 0} Video
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => deleteGroupDoc(grp.id)}
+                    aria-label={`Hapus ${grp.groupCode}`}
+                    className="rounded-xl p-2 text-red-600 hover:bg-red-50"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* TAB 2: POST BERITA */}
+        {activeTab === 'news' && (
+          <div className="grid gap-6 lg:grid-cols-12">
+            <form
+              onSubmit={handleSubmitNews}
+              className="space-y-4 rounded-3xl border border-black/10 bg-white p-6 lg:col-span-6"
+            >
+              <h2 className="text-xl font-extrabold">Buat &amp; Terbitkan Berita Baru</h2>
+              <div>
+                <label className="mb-1 block text-xs font-bold text-[#986534]">
+                  Judul Berita *
+                </label>
+                <input
+                  required
+                  value={newsForm.title}
+                  onChange={(e) => setNewsForm({ ...newsForm, title: e.target.value })}
+                  placeholder="Contoh: Pelepasan 90 Jamaah Umrah Bahagia Grup 184 Makassar"
+                  className="w-full rounded-xl border border-black/15 bg-[#FAFAFA] px-3.5 py-2.5 text-sm"
+                />
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-3">
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-[#986534]">Kategori</label>
+                  <select
+                    value={newsForm.category}
+                    onChange={(e) => setNewsForm({ ...newsForm, category: e.target.value })}
+                    className="w-full rounded-xl border border-black/15 bg-[#FAFAFA] px-3 py-2.5 text-xs font-bold"
+                  >
+                    <option>Keberangkatan Akbar</option>
+                    <option>Manasik Ibadah</option>
+                    <option>Keberangkatan Grup</option>
+                    <option>Pengumuman Resmi</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-[#986534]">Tanggal</label>
+                  <input
+                    value={newsForm.date}
+                    onChange={(e) => setNewsForm({ ...newsForm, date: e.target.value })}
+                    className="w-full rounded-xl border border-black/15 bg-[#FAFAFA] px-3 py-2.5 text-xs"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-[#986534]">Lokasi</label>
+                  <input
+                    value={newsForm.location}
+                    onChange={(e) => setNewsForm({ ...newsForm, location: e.target.value })}
+                    className="w-full rounded-xl border border-black/15 bg-[#FAFAFA] px-3 py-2.5 text-xs"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-bold text-[#986534]">
+                  Ringkasan Singkat *
+                </label>
+                <textarea
+                  required
+                  rows={2}
+                  value={newsForm.excerpt}
+                  onChange={(e) => setNewsForm({ ...newsForm, excerpt: e.target.value })}
+                  placeholder="Ringkasan yang tampil pada kartu berita..."
+                  className="w-full rounded-xl border border-black/15 bg-[#FAFAFA] px-3.5 py-2.5 text-sm"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-bold text-[#986534]">
+                  Isi Berita Lengkap
+                </label>
+                <textarea
+                  rows={4}
+                  value={newsForm.content}
+                  onChange={(e) => setNewsForm({ ...newsForm, content: e.target.value })}
+                  placeholder="Tulis berita lengkap di sini..."
+                  className="w-full rounded-xl border border-black/15 bg-[#FAFAFA] px-3.5 py-2.5 text-sm"
+                />
+              </div>
+
+              <div>
+                <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-[#986534] bg-[#FBF9F4] px-4 py-2.5 text-xs font-bold text-[#986534]">
+                  <Upload className="h-4 w-4" />
+                  {newsForm.coverImage ? 'Ganti Foto Cover Berita ✓' : 'Upload Foto Cover Berita'}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={(e) => handleCoverUpload(e, setNewsForm)}
+                    className="hidden"
+                  />
+                </label>
+              </div>
+
+              <button
+                type="submit"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#986534] py-3 text-sm font-extrabold text-white transition hover:bg-[#080808]"
+              >
+                <Plus className="h-4 w-4" />
+                Terbitkan Berita ke Website
+              </button>
+            </form>
+
+            <div className="space-y-3 lg:col-span-6">
+              <h3 className="text-base font-extrabold">Berita Aktif ({news.length})</h3>
+              {news.map((item) => (
+                <div
+                  key={item.id}
+                  className="flex items-start justify-between gap-3 rounded-2xl border border-black/10 bg-white p-4"
+                >
+                  <div>
+                    <div className="text-[11px] font-bold text-[#986534]">
+                      {item.category} · {item.date} · {item.location}
+                    </div>
+                    <div className="mt-1 text-sm font-extrabold">{item.title}</div>
+                    <p className="mt-1 text-xs text-[#54595F]">{item.excerpt}</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => deleteNews(item.id)}
+                    className="rounded-xl p-2 text-red-600 hover:bg-red-50"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* TAB 3: POST ARTIKEL */}
+        {activeTab === 'articles' && (
+          <div className="grid gap-6 lg:grid-cols-12">
+            <form
+              onSubmit={handleSubmitArticle}
+              className="space-y-4 rounded-3xl border border-black/10 bg-white p-6 lg:col-span-6"
+            >
+              <h2 className="text-xl font-extrabold">Tulis &amp; Terbitkan Artikel Edukasi</h2>
+              <div>
+                <label className="mb-1 block text-xs font-bold text-[#986534]">
+                  Judul Artikel *
+                </label>
+                <input
+                  required
+                  value={articleForm.title}
+                  onChange={(e) => setArticleForm({ ...articleForm, title: e.target.value })}
+                  placeholder="Contoh: Doa dan Etika Ziarah di Raudhah Masjid Nabawi"
+                  className="w-full rounded-xl border border-black/15 bg-[#FAFAFA] px-3.5 py-2.5 text-sm"
+                />
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-3">
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-[#986534]">Topik</label>
+                  <select
+                    value={articleForm.category}
+                    onChange={(e) =>
+                      setArticleForm({ ...articleForm, category: e.target.value })
+                    }
+                    className="w-full rounded-xl border border-black/15 bg-[#FAFAFA] px-3 py-2.5 text-xs font-bold"
+                  >
+                    <option>Panduan Manasik</option>
+                    <option>Tips Kesehatan Jamaah</option>
+                    <option>Edukasi Haji &amp; Umrah</option>
+                    <option>Kisah Hikmah</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-[#986534]">Penulis</label>
+                  <input
+                    value={articleForm.author}
+                    onChange={(e) => setArticleForm({ ...articleForm, author: e.target.value })}
+                    className="w-full rounded-xl border border-black/15 bg-[#FAFAFA] px-3 py-2.5 text-xs"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-[#986534]">
+                    Estimasi Baca
+                  </label>
+                  <input
+                    value={articleForm.readTime}
+                    onChange={(e) =>
+                      setArticleForm({ ...articleForm, readTime: e.target.value })
+                    }
+                    className="w-full rounded-xl border border-black/15 bg-[#FAFAFA] px-3 py-2.5 text-xs"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-bold text-[#986534]">
+                  Ringkasan Artikel *
+                </label>
+                <textarea
+                  required
+                  rows={2}
+                  value={articleForm.summary}
+                  onChange={(e) => setArticleForm({ ...articleForm, summary: e.target.value })}
+                  className="w-full rounded-xl border border-black/15 bg-[#FAFAFA] px-3.5 py-2.5 text-sm"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-bold text-[#986534]">
+                  Konten Artikel Lengkap *
+                </label>
+                <textarea
+                  required
+                  rows={5}
+                  value={articleForm.content}
+                  onChange={(e) => setArticleForm({ ...articleForm, content: e.target.value })}
+                  className="w-full rounded-xl border border-black/15 bg-[#FAFAFA] px-3.5 py-2.5 text-sm"
+                />
+              </div>
+
+              <div>
+                <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-[#986534] bg-[#FBF9F4] px-4 py-2.5 text-xs font-bold text-[#986534]">
+                  <Upload className="h-4 w-4" />
+                  {articleForm.coverImage
+                    ? 'Ganti Gambar Cover Artikel ✓'
+                    : 'Upload Gambar Cover Artikel'}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={(e) => handleCoverUpload(e, setArticleForm)}
+                    className="hidden"
+                  />
+                </label>
+              </div>
+
+              <button
+                type="submit"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#080808] py-3 text-sm font-extrabold text-[#DAB96A] transition hover:bg-[#986534] hover:text-white"
+              >
+                <Plus className="h-4 w-4" />
+                Terbitkan Artikel
+              </button>
+            </form>
+
+            <div className="space-y-3 lg:col-span-6">
+              <h3 className="text-base font-extrabold">Artikel Terbit ({articles.length})</h3>
+              {articles.map((art) => (
+                <div
+                  key={art.id}
+                  className="flex items-start justify-between gap-3 rounded-2xl border border-black/10 bg-white p-4"
+                >
+                  <div>
+                    <div className="text-[11px] font-bold text-[#986534]">
+                      {art.category} · {art.author} · {art.readTime}
+                    </div>
+                    <div className="mt-1 text-sm font-extrabold">{art.title}</div>
+                    <p className="mt-1 text-xs text-[#54595F]">{art.summary}</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => deleteArticle(art.id)}
+                    className="rounded-xl p-2 text-red-600 hover:bg-red-50"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* TAB 4: PAKET UMROH & STATISTIK JAMAAH DINAMIS */}
+        {activeTab === 'dynamic' && (
+          <div className="space-y-6">
+            {/* Dynamic Jamaah Stats Editor */}
+            <form
+              onSubmit={handleSaveMetrics}
+              className="rounded-3xl border border-[#DAB96A]/50 bg-white p-6"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="flex items-center gap-2 text-xl font-extrabold">
+                    <Users className="h-5 w-5 text-[#986534]" />
+                    Statistik Dinamis Jamaah &amp; Grup Keberangkatan
+                  </h2>
+                  <p className="text-xs text-[#54595F]">
+                    Angka yang disimpan langsung memperbarui counter di Tampilan 1, Tampilan 2,
+                    Tampilan 3, dan Portal Berita.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setMetricsForm((prev) => ({
+                      ...prev,
+                      totalJamaah: Number(prev.totalJamaah) + 45,
+                      totalGroups: Number(prev.totalGroups) + 1,
+                    }))
+                  }
+                  className="rounded-full bg-[#F7F5EF] px-4 py-2 text-xs font-extrabold text-[#986534] hover:bg-[#DAB96A] hover:text-[#080808]"
+                >
+                  + Simulasi 1 Grup (+45 Jamaah)
+                </button>
+              </div>
+
+              <div className="mt-5 grid gap-4 sm:grid-cols-3">
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-[#986534]">
+                    Total Jamaah Diberangkatkan
+                  </label>
+                  <input
+                    type="number"
+                    value={metricsForm.totalJamaah}
+                    onChange={(e) =>
+                      setMetricsForm({ ...metricsForm, totalJamaah: e.target.value })
+                    }
+                    className="w-full rounded-xl border border-black/15 bg-[#FAFAFA] px-4 py-3 text-lg font-extrabold"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-[#986534]">
+                    Total Grup Keberangkatan
+                  </label>
+                  <input
+                    type="number"
+                    value={metricsForm.totalGroups}
+                    onChange={(e) =>
+                      setMetricsForm({ ...metricsForm, totalGroups: e.target.value })
+                    }
+                    className="w-full rounded-xl border border-black/15 bg-[#FAFAFA] px-4 py-3 text-lg font-extrabold"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-[#986534]">
+                    Tahun Izin Resmi Kemenag
+                  </label>
+                  <input
+                    type="number"
+                    value={metricsForm.yearLicensed}
+                    onChange={(e) =>
+                      setMetricsForm({ ...metricsForm, yearLicensed: e.target.value })
+                    }
+                    className="w-full rounded-xl border border-black/15 bg-[#FAFAFA] px-4 py-3 text-lg font-extrabold"
+                  />
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#080808] px-6 py-3 text-xs font-extrabold text-[#DAB96A] transition hover:bg-[#986534] hover:text-white"
+              >
+                <Save className="h-4 w-4" />
+                Simpan Statistik Dinamis
+              </button>
+            </form>
+
+            {/* Dynamic Packages Editor + Add New */}
+            <div className="grid gap-6 lg:grid-cols-12">
+              <div className="space-y-4 rounded-3xl border border-black/10 bg-white p-6 lg:col-span-7">
+                <h3 className="text-lg font-extrabold">
+                  Edit Harga, Badge Promo &amp; Jadwal Paket ({packages.length})
+                </h3>
+                <div className="space-y-4">
+                  {packages.map((pkg) => (
+                    <div
+                      key={pkg.id}
+                      className="rounded-2xl border border-black/10 bg-[#FAFAFA] p-4"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                          <span className="text-xs font-bold text-[#986534]">{pkg.category}</span>
+                          <div className="text-base font-extrabold">{pkg.title}</div>
+                        </div>
+                        {packages.length > 1 && (
+                          <button
+                            type="button"
+                            onClick={() => deletePackage(pkg.id)}
+                            className="rounded-lg p-1.5 text-red-600 hover:bg-red-50"
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </button>
+                        )}
+                      </div>
+
+                      <div className="mt-3 grid gap-3 sm:grid-cols-3">
+                        <div>
+                          <label className="mb-1 block text-[11px] font-bold text-[#54595F]">
+                            Label Harga Mulai
+                          </label>
+                          <input
+                            value={pkg.startingPriceLabel}
+                            onChange={(e) =>
+                              updatePackage(pkg.id, { startingPriceLabel: e.target.value })
+                            }
+                            className="w-full rounded-lg border border-black/15 bg-white px-3 py-1.5 text-xs font-bold"
+                          />
+                        </div>
+                        <div>
+                          <label className="mb-1 block text-[11px] font-bold text-[#54595F]">
+                            Badge Promo / Kuota
+                          </label>
+                          <input
+                            value={pkg.badge}
+                            onChange={(e) => updatePackage(pkg.id, { badge: e.target.value })}
+                            className="w-full rounded-lg border border-black/15 bg-white px-3 py-1.5 text-xs font-bold"
+                          />
+                        </div>
+                        <div>
+                          <label className="mb-1 block text-[11px] font-bold text-[#54595F]">
+                            Status Seat
+                          </label>
+                          <input
+                            value={pkg.quotaBadge}
+                            onChange={(e) =>
+                              updatePackage(pkg.id, { quotaBadge: e.target.value })
+                            }
+                            className="w-full rounded-lg border border-black/15 bg-white px-3 py-1.5 text-xs"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <form
+                onSubmit={handleAddPackage}
+                className="space-y-3 rounded-3xl border border-black/10 bg-white p-6 lg:col-span-5"
+              >
+                <h3 className="text-lg font-extrabold">Tambah Paket Baru</h3>
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-[#986534]">
+                    Nama Paket *
+                  </label>
+                  <input
+                    required
+                    value={newPkgForm.title}
+                    onChange={(e) => setNewPkgForm({ ...newPkgForm, title: e.target.value })}
+                    placeholder="Contoh: Umrah Syawal Berkah 12 Hari"
+                    className="w-full rounded-xl border border-black/15 bg-[#FAFAFA] px-3 py-2 text-sm"
+                  />
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="mb-1 block text-xs font-bold text-[#986534]">Kategori</label>
+                    <select
+                      value={newPkgForm.category}
+                      onChange={(e) =>
+                        setNewPkgForm({ ...newPkgForm, category: e.target.value })
+                      }
+                      className="w-full rounded-xl border border-black/15 bg-[#FAFAFA] px-3 py-2 text-xs font-bold"
+                    >
+                      <option>Umrah</option>
+                      <option>Haji Khusus</option>
+                      <option>Wisata Religi</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="mb-1 block text-xs font-bold text-[#986534]">Badge</label>
+                    <input
+                      value={newPkgForm.badge}
+                      onChange={(e) => setNewPkgForm({ ...newPkgForm, badge: e.target.value })}
+                      className="w-full rounded-xl border border-black/15 bg-[#FAFAFA] px-3 py-2 text-xs"
+                    />
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="mb-1 block text-xs font-bold text-[#986534]">
+                      Label Harga
+                    </label>
+                    <input
+                      value={newPkgForm.startingPriceLabel}
+                      onChange={(e) =>
+                        setNewPkgForm({ ...newPkgForm, startingPriceLabel: e.target.value })
+                      }
+                      className="w-full rounded-xl border border-black/15 bg-[#FAFAFA] px-3 py-2 text-xs font-bold"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block text-xs font-bold text-[#986534]">
+                      Nominal Angka
+                    </label>
+                    <input
+                      type="number"
+                      value={newPkgForm.startingPriceNum}
+                      onChange={(e) =>
+                        setNewPkgForm({ ...newPkgForm, startingPriceNum: e.target.value })
+                      }
+                      className="w-full rounded-xl border border-black/15 bg-[#FAFAFA] px-3 py-2 text-xs"
+                    />
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="mb-1 block text-xs font-bold text-[#986534]">Maskapai</label>
+                    <input
+                      value={newPkgForm.airline}
+                      onChange={(e) => setNewPkgForm({ ...newPkgForm, airline: e.target.value })}
+                      className="w-full rounded-xl border border-black/15 bg-[#FAFAFA] px-3 py-2 text-xs"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block text-xs font-bold text-[#986534]">Durasi</label>
+                    <input
+                      value={newPkgForm.duration}
+                      onChange={(e) =>
+                        setNewPkgForm({ ...newPkgForm, duration: e.target.value })
+                      }
+                      className="w-full rounded-xl border border-black/15 bg-[#FAFAFA] px-3 py-2 text-xs"
+                    />
+                  </div>
+                </div>
+                <button
+                  type="submit"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#986534] py-3 text-xs font-extrabold text-white transition hover:bg-[#080808]"
+                >
+                  <Plus className="h-4 w-4" />
+                  Tambah Paket ke Katalog Website
+                </button>
+              </form>
+            </div>
+          </div>
+        )}
+      </main>
+    </div>
+  );
+}

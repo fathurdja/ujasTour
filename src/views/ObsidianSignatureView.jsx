@@ -25,15 +25,13 @@ import {
   ACCREDITATIONS,
   PILLARS,
   LEADERSHIP,
-  PACKAGES,
-  STATS,
   QUOTE_TESTIMONIALS,
   VIDEO_TESTIMONIALS,
-  NEWS_ARTICLES,
   FAQ_COLUMNS,
   BANK_ACCOUNTS,
   buildWhatsAppUrl,
 } from '../data/ujastourData';
+import { useUjasContent } from '../context/UjasContentContext';
 import { BrandLogo, HaramainArtwork } from '../components/shared/BrandMark';
 import { Reveal, CountUpNumber } from '../components/shared/Reveal';
 import { RegistrationForm } from '../components/shared/RegistrationForm';
@@ -43,22 +41,31 @@ export function ObsidianSignatureView({
   onOpenVideo,
   selectedFormPackage,
   onSelectFormPackage,
+  onOpenPortal,
 }) {
+  const { packages, metrics, news } = useUjasContent();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [paketDropdownOpen, setPaketDropdownOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState({ col0: 0, col1: 0 });
   const [activeQuoteIdx, setActiveQuoteIdx] = useState(0);
 
+  const dynamicStats = [
+    { value: metrics.totalJamaah, suffix: '+', label: 'Jamaah Diberangkatkan' },
+    { value: metrics.totalGroups, suffix: '+', label: 'Grup Keberangkatan' },
+    { value: metrics.yearLicensed, suffix: '', label: 'Izin Resmi PPIU & PIHK' },
+    { value: metrics.amanahPercent, suffix: '%', label: 'Komitmen NYATA Amanah' },
+  ];
+
   const bestPackages = [
-    PACKAGES.find((p) => p.id === 'umrah-thaif'),
-    PACKAGES.find((p) => p.id === 'umrah-bahagia'),
-    PACKAGES.find((p) => p.id === 'wisata-religi'),
+    packages.find((p) => p.id === 'umrah-thaif') || packages[0],
+    packages.find((p) => p.id === 'umrah-bahagia') || packages[1],
+    packages.find((p) => p.id === 'wisata-religi') || packages[2],
   ].filter(Boolean);
 
   const pricingPackages = [
-    PACKAGES.find((p) => p.id === 'umrah-thaif'),
-    PACKAGES.find((p) => p.id === 'haji-antri'),
-    PACKAGES.find((p) => p.id === 'haji-langsung'),
+    packages.find((p) => p.id === 'umrah-thaif') || packages[0],
+    packages.find((p) => p.id === 'haji-antri') || packages[2],
+    packages.find((p) => p.id === 'haji-langsung') || packages[3],
   ].filter(Boolean);
 
   const scrollToSection = (id) => {
@@ -111,7 +118,7 @@ export function ObsidianSignatureView({
               {paketDropdownOpen && (
                 <div className="absolute left-0 top-full pt-3">
                   <div className="w-[240px] rounded-2xl border border-[#DAB96A]/30 bg-[#141414] p-2 shadow-2xl">
-                    {PACKAGES.map((pkg) => (
+                    {packages.map((pkg) => (
                       <button
                         key={pkg.id}
                         type="button"
@@ -223,7 +230,7 @@ export function ObsidianSignatureView({
                   Pilihan Paket
                 </div>
                 <div className="space-y-1">
-                  {PACKAGES.map((p) => (
+                  {packages.map((p) => (
                     <button
                       key={p.id}
                       type="button"
@@ -331,7 +338,9 @@ export function ObsidianSignatureView({
                           <div className="text-xs text-white/65">{LEADERSHIP.directorRole}</div>
                         </div>
                         <div className="rounded-2xl bg-[#DAB96A]/15 px-3 py-2 text-center ring-1 ring-[#DAB96A]/40">
-                          <div className="text-lg font-extrabold text-[#DAB96A]">183+</div>
+                          <div className="text-lg font-extrabold text-[#DAB96A]">
+                            {metrics.totalGroups}+
+                          </div>
                           <div className="text-[10px] font-semibold uppercase text-white/75">Grup</div>
                         </div>
                       </div>
@@ -360,11 +369,21 @@ export function ObsidianSignatureView({
             {[...ACCREDITATIONS, ...ACCREDITATIONS].map((item, idx) => (
               <div
                 key={`${item.code}-${idx}`}
-                className="flex min-w-[205px] items-center gap-3 rounded-[30px] border border-[#E8E2D5] bg-white px-4 py-3 shadow-sm sm:min-w-[240px] sm:gap-3.5 sm:px-6 sm:py-4"
+                className="flex min-w-[225px] items-center gap-3 rounded-[30px] border border-[#E8E2D5] bg-white px-4 py-3 shadow-sm sm:min-w-[260px] sm:gap-3.5 sm:px-6 sm:py-4"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F7F5EF] text-xs font-extrabold text-[#986534]">
-                  <Award className="h-5 w-5" />
-                </div>
+                {item.logo ? (
+                  <div className="flex h-11 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-1">
+                    <img
+                      src={item.logo}
+                      alt={item.title}
+                      className="max-h-full max-w-full object-contain"
+                    />
+                  </div>
+                ) : (
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F7F5EF] text-xs font-extrabold text-[#986534]">
+                    <Award className="h-5 w-5" />
+                  </div>
+                )}
                 <div className="text-left">
                   <div className="text-sm font-extrabold text-[#141414]">{item.code}</div>
                   <div className="text-xs text-[#54595F]">{item.subtitle}</div>
@@ -678,7 +697,7 @@ export function ObsidianSignatureView({
           }}
         />
         <div className="relative mx-auto grid max-w-[1140px] grid-cols-2 gap-8 px-4 text-center md:grid-cols-4">
-          {STATS.map((stat) => (
+          {dynamicStats.map((stat) => (
             <div key={stat.label}>
               <div className="text-4xl font-extrabold text-[#DAB96A] sm:text-[45px]">
                 <CountUpNumber target={stat.value} suffix={stat.suffix} />
@@ -859,7 +878,7 @@ export function ObsidianSignatureView({
           <div className="mt-7">
             <button
               type="button"
-              onClick={() => onOpenPackage(PACKAGES[0])}
+              onClick={() => onOpenPackage(packages[0])}
               className="rounded-[25px] bg-[#DAB96A] px-8 py-4 text-base font-bold text-[#080808] transition hover:bg-[#986534] hover:text-white"
             >
               Lihat Promo 15 Free 1
@@ -1118,17 +1137,28 @@ export function ObsidianSignatureView({
       {/* 14. Berita & Dokumentasi Keberangkatan */}
       <section id="berita" className="py-14 lg:py-[75px]">
         <div className="mx-auto max-w-[1140px] px-4">
-          <div className="text-center">
-            <div className="text-[14px] font-bold uppercase tracking-[0.08em] text-[#986534]">
-              Dokumentasi &amp; Kabar
+          <div className="flex flex-col items-center justify-between gap-4 text-center md:flex-row md:text-left">
+            <div>
+              <div className="text-[14px] font-bold uppercase tracking-[0.08em] text-[#986534]">
+                Dokumentasi &amp; Kabar
+              </div>
+              <h2 className="mt-2 text-[32px] font-bold leading-[1.15] text-[#141414] lg:text-[45px]">
+                Berita &amp; Keberangkatan Jamaah
+              </h2>
             </div>
-            <h2 className="mt-2 text-[32px] font-bold leading-[1.15] text-[#141414] lg:text-[45px]">
-              Berita &amp; Keberangkatan Jamaah
-            </h2>
+            {onOpenPortal && (
+              <button
+                type="button"
+                onClick={onOpenPortal}
+                className="rounded-[25px] bg-[#080808] px-6 py-3 text-xs font-extrabold text-[#DAB96A] transition hover:bg-[#986534] hover:text-white"
+              >
+                Buka Portal Berita &amp; Galeri Grup →
+              </button>
+            )}
           </div>
 
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {NEWS_ARTICLES.slice(0, 3).map((article, idx) => (
+            {news.slice(0, 3).map((article, idx) => (
               <article
                 key={article.id}
                 className={`group flex flex-col overflow-hidden rounded-[10px] bg-white shadow-[0_10px_30px_rgba(0,0,0,0.08)] ${
@@ -1136,10 +1166,18 @@ export function ObsidianSignatureView({
                 }`}
               >
                 <div className="overflow-hidden">
-                  <HaramainArtwork
-                    variant={idx === 0 ? 'kaaba' : idx === 1 ? 'nabawi' : 'thaif'}
-                    className="h-44 w-full transition duration-400 group-hover:rotate-2 group-hover:scale-105 group-hover:opacity-85"
-                  />
+                  {article.coverImage ? (
+                    <img
+                      src={article.coverImage}
+                      alt={article.title}
+                      className="h-44 w-full object-cover transition duration-400 group-hover:scale-105"
+                    />
+                  ) : (
+                    <HaramainArtwork
+                      variant={idx === 0 ? 'kaaba' : idx === 1 ? 'nabawi' : 'thaif'}
+                      className="h-44 w-full transition duration-400 group-hover:rotate-2 group-hover:scale-105 group-hover:opacity-85"
+                    />
+                  )}
                 </div>
                 <div className="flex flex-1 flex-col p-6">
                   <div className="flex items-center gap-2 text-xs font-bold text-[#986534]">
@@ -1156,10 +1194,10 @@ export function ObsidianSignatureView({
                   </p>
                   <button
                     type="button"
-                    onClick={() => scrollToSection('daftar')}
+                    onClick={() => (onOpenPortal ? onOpenPortal() : scrollToSection('daftar'))}
                     className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#986534] hover:text-[#080808]"
                   >
-                    Tanya Jadwal Grup Berikutnya <ArrowRight className="h-4 w-4" />
+                    Baca di Portal Berita <ArrowRight className="h-4 w-4" />
                   </button>
                 </div>
               </article>
@@ -1183,7 +1221,7 @@ export function ObsidianSignatureView({
               Paket dan Program
             </h4>
             <ul className="mt-4 space-y-2.5 text-sm text-white/80">
-              {PACKAGES.map((pkg) => (
+              {packages.map((pkg) => (
                 <li key={pkg.id}>
                   <button
                     type="button"

@@ -1,17 +1,19 @@
 import { useEffect, useState } from 'react';
 import { Send, CheckCircle2, MessageCircle } from 'lucide-react';
-import { PACKAGES, buildWhatsAppUrl } from '../../data/ujastourData';
+import { buildWhatsAppUrl } from '../../data/ujastourData';
+import { useUjasContent } from '../../context/UjasContentContext';
 
 export function RegistrationForm({
   preselectedPackage = '',
   variant = 'light',
 }) {
+  const { packages } = useUjasContent();
   const [form, setForm] = useState({
     nama: '',
     alamat: '',
     wa: '',
     email: '',
-    paket: preselectedPackage || PACKAGES[0].title,
+    paket: preselectedPackage || packages[0]?.title || '',
     pertanyaan: '',
   });
   const [submitted, setSubmitted] = useState(false);
@@ -154,7 +156,7 @@ export function RegistrationForm({
           onChange={(e) => setForm({ ...form, paket: e.target.value })}
           className={inputClass}
         >
-          {PACKAGES.map((p) => (
+          {packages.map((p) => (
             <option
               key={p.id}
               value={p.title}

@@ -21,15 +21,14 @@ import {
 } from 'lucide-react';
 import {
   BRAND,
-  PACKAGES,
   BANK_ACCOUNTS,
   ACCREDITATIONS,
   VIDEO_TESTIMONIALS,
   QUOTE_TESTIMONIALS,
-  NEWS_ARTICLES,
   LEADERSHIP,
   buildWhatsAppUrl,
 } from '../data/ujastourData';
+import { useUjasContent } from '../context/UjasContentContext';
 import { BrandLogo, HaramainArtwork } from '../components/shared/BrandMark';
 import { RegistrationForm } from '../components/shared/RegistrationForm';
 
@@ -38,20 +37,25 @@ export function HaramainBentoView({
   onOpenVideo,
   selectedFormPackage,
   onSelectFormPackage,
+  onOpenPortal,
 }) {
+  const { packages, metrics, news } = useUjasContent();
+
   // Interactive Estimator State
-  const [estPkgId, setEstPkgId] = useState(PACKAGES[0].id);
+  const [estPkgId, setEstPkgId] = useState(packages[0]?.id || 'umrah-thaif');
   const [estRoomType, setEstRoomType] = useState('Quad');
   const [jamaahCount, setJamaahCount] = useState(2);
 
   // Interactive Checklist Inspector State
-  const [inspectPkgId, setInspectPkgId] = useState(PACKAGES[3].id); // Default Haji Khusus Langsung
+  const [inspectPkgId, setInspectPkgId] = useState(
+    packages[3]?.id || packages[0]?.id || 'haji-langsung'
+  );
   const [inspectTab, setInspectTab] = useState('included');
 
   // Copy Bank State
   const [copiedBank, setCopiedBank] = useState('');
 
-  const estPkg = PACKAGES.find((p) => p.id === estPkgId) || PACKAGES[0];
+  const estPkg = packages.find((p) => p.id === estPkgId) || packages[0];
   const estRoom =
     estPkg.rooms.find((r) => r.type === estRoomType) || estPkg.rooms[0];
 
@@ -83,7 +87,7 @@ export function HaramainBentoView({
   const estimatorWaMessage = `Assalamualaikum UJAS TOUR, saya menghitung estimasi biaya di portal:%0A• Paket: ${estPkg.title}%0A• Tipe Kamar: ${estRoom.type} (${estRoom.priceLabel}/org)%0A• Jumlah Jamaah: ${jamaahCount} orang${isThaifPromoEligible ? ' (Promo 15 Free 1 aktif)' : ''}%0A• Estimasi Total: ${formatMoney(totalCost, estPkg.currency)}%0A• Estimasi DP: ${totalDpText}%0AMohon info ketersediaan seat.`;
 
   const inspectPkg =
-    PACKAGES.find((p) => p.id === inspectPkgId) || PACKAGES[0];
+    packages.find((p) => p.id === inspectPkgId) || packages[0];
 
   const handleCopyAccount = async (bankName, accNum) => {
     try {
@@ -189,11 +193,15 @@ export function HaramainBentoView({
             {/* Bottom Bento Sub-tiles */}
             <div className="mt-8 grid gap-4 sm:grid-cols-3">
               <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-                <div className="text-2xl font-extrabold text-[#DAB96A]">1.000+</div>
+                <div className="text-2xl font-extrabold text-[#DAB96A]">
+                  {metrics.totalJamaah.toLocaleString('id-ID')}+
+                </div>
                 <div className="mt-0.5 text-xs text-white/70">Jamaah Terberangkatkan</div>
               </div>
               <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-                <div className="text-2xl font-extrabold text-[#DAB96A]">183+</div>
+                <div className="text-2xl font-extrabold text-[#DAB96A]">
+                  {metrics.totalGroups}+
+                </div>
                 <div className="mt-0.5 text-xs text-white/70">Grup Keberangkatan</div>
               </div>
               <button
@@ -233,7 +241,7 @@ export function HaramainBentoView({
                     onChange={(e) => setEstPkgId(e.target.value)}
                     className="w-full rounded-xl border border-black/15 bg-[#F8F7F4] px-3.5 py-2.5 text-sm font-bold text-[#141414] focus:border-[#986534] focus:outline-none"
                   >
-                    {PACKAGES.map((p) => (
+                    {packages.map((p) => (
                       <option key={p.id} value={p.id}>
                         {p.title} ({p.startingPriceLabel})
                       </option>
@@ -341,16 +349,21 @@ export function HaramainBentoView({
         </section>
 
         {/* Accreditation Strip Bento */}
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-          {ACCREDITATIONS.map((a, idx) => (
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          {ACCREDITATIONS.map((a) => (
             <div
               key={a.code}
-              className={`rounded-2xl border border-black/10 bg-white px-4 py-3 text-center shadow-xs ${
-                idx === 4 ? 'col-span-2 sm:col-span-1' : ''
-              }`}
+              className="flex flex-col items-center justify-center rounded-2xl border border-black/10 bg-white px-3 py-3 text-center shadow-xs"
             >
+              {a.logo && (
+                <img
+                  src={a.logo}
+                  alt={a.title}
+                  className="mb-1.5 h-8 w-auto object-contain"
+                />
+              )}
               <div className="text-xs font-extrabold text-[#986534]">{a.code}</div>
-              <div className="mt-0.5 text-[11px] text-[#54595F]">{a.title}</div>
+              <div className="mt-0.5 text-[10px] text-[#54595F]">{a.title}</div>
             </div>
           ))}
         </div>
@@ -372,7 +385,7 @@ export function HaramainBentoView({
           </div>
 
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {PACKAGES.map((pkg) => {
+            {packages.map((pkg) => {
               const dark = pkg.featured;
               return (
                 <div
@@ -503,7 +516,7 @@ export function HaramainBentoView({
                 onChange={(e) => setInspectPkgId(e.target.value)}
                 className="rounded-xl border border-black/15 bg-[#F8F7F4] px-3 py-2 text-xs font-bold text-[#141414]"
               >
-                {PACKAGES.map((p) => (
+                {packages.map((p) => (
                   <option key={p.id} value={p.id}>
                     {p.title}
                   </option>
@@ -681,11 +694,22 @@ export function HaramainBentoView({
           </div>
 
           <div className="rounded-[28px] border border-black/10 bg-white p-6 sm:p-8 lg:col-span-7">
-            <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#986534]">
-              <Newspaper className="h-4 w-4" /> Arsip Berita &amp; Keberangkatan Terbaru
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#986534]">
+                <Newspaper className="h-4 w-4" /> Arsip Berita &amp; Keberangkatan Terbaru
+              </div>
+              {onOpenPortal && (
+                <button
+                  type="button"
+                  onClick={onOpenPortal}
+                  className="text-xs font-extrabold text-[#0D0D10] underline hover:text-[#986534]"
+                >
+                  Buka Portal Berita &amp; Dokumentasi →
+                </button>
+              )}
             </div>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              {NEWS_ARTICLES.map((article) => (
+              {news.slice(0, 6).map((article) => (
                 <div
                   key={article.id}
                   className="flex flex-col justify-between rounded-2xl border border-black/10 bg-[#F8F7F4] p-4"
