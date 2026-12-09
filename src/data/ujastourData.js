@@ -210,7 +210,7 @@ export const PILLARS = [
 ];
 
 export const LEADERSHIP = {
-  director: 'Dr. H. Usman Jasad, S.Ag., M.Pd',
+  director: 'Hj. Muh. Abyan Usman, S.Sos.',
   directorRole: 'Direktur',
   commissioner: 'Hj. A. Ardiana Usman, S.Ag',
   commissionerRole: 'Komisaris',
