@@ -93,7 +93,7 @@ export function IvorySanctuaryView({
   };
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#FBF9F4] text-[#1A1917]">
+    <div className="min-h-screen overflow-x-clip bg-[#FBF9F4] text-[#261B0D]">
       {/* Light Editorial Header */}
       <header className="sticky top-[44px] z-30 border-b border-[#E8E0D0] bg-[#FBF9F4]/95 backdrop-blur-md">
         <div className="mx-auto flex h-[72px] max-w-6xl items-center justify-between px-4 sm:h-20 sm:px-6">
@@ -125,7 +125,7 @@ export function IvorySanctuaryView({
               href={buildWhatsAppUrl()}
               target="_blank"
               rel="noreferrer"
-              className="hidden items-center gap-2 rounded-full bg-[#1A1917] px-5 py-2.5 text-sm font-bold text-[#FBF9F4] transition hover:bg-[#9C6F00] sm:inline-flex"
+              className="hidden items-center gap-2 rounded-full bg-[#261B0D] px-5 py-2.5 text-sm font-bold text-[#FBF9F4] transition hover:bg-[#9C6F00] sm:inline-flex"
             >
               <MessageCircle className="h-4 w-4 text-[#F9B405]" />
               <span>Konsultasi Gratis</span>
@@ -134,7 +134,7 @@ export function IvorySanctuaryView({
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label="Toggle navigasi Warm Sanctuary"
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#DFD5C3] bg-white text-[#1A1917] lg:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#DFD5C3] bg-white text-[#261B0D] lg:hidden"
             >
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -156,7 +156,7 @@ export function IvorySanctuaryView({
                   key={target}
                   type="button"
                   onClick={() => scrollTo(target)}
-                  className="rounded-xl px-4 py-2.5 text-left text-sm font-bold text-[#1A1917] hover:bg-[#F7F1E1] hover:text-[#9C6F00]"
+                  className="rounded-xl px-4 py-2.5 text-left text-sm font-bold text-[#261B0D] hover:bg-[#F7F1E1] hover:text-[#9C6F00]"
                 >
                   {label}
                 </button>
@@ -165,7 +165,7 @@ export function IvorySanctuaryView({
                 href={buildWhatsAppUrl()}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1A1917] px-4 py-2.5 text-sm font-bold text-[#FBF9F4] sm:col-span-2"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#261B0D] px-4 py-2.5 text-sm font-bold text-[#FBF9F4] sm:col-span-2"
               >
                 <MessageCircle className="h-4 w-4 text-[#F9B405]" />
                 Konsultasi Gratis via WhatsApp
@@ -185,13 +185,13 @@ export function IvorySanctuaryView({
                 Izin Resmi Kemenag RI · {BRAND.ppiuShort} &amp; {BRAND.pihkShort}
               </div>
 
-              <h1 className="mt-5 text-[28px] font-extrabold leading-[1.15] tracking-tight text-[#1A1917] sm:text-4xl lg:text-5xl">
+              <h1 className="mt-5 text-[28px] font-extrabold leading-[1.15] tracking-tight text-[#261B0D] sm:text-4xl lg:text-5xl">
                 Ibadah Tenang untuk Keluarga &amp; Orang Tua Tercinta.
               </h1>
 
               <p className="mt-5 max-w-xl text-[17px] leading-[1.7] text-[#4A453E]">
                 Dirancang dengan kejelasan jadwal, huruf nyaman dibaca, serta bimbingan{' '}
-                <strong className="text-[#1A1917]">{BRAND.motto}</strong> oleh tim{' '}
+                <strong className="text-[#261B0D]">{BRAND.motto}</strong> oleh tim{' '}
                 <strong>{BRAND.legalName}</strong> Makassar.
               </p>
 
@@ -199,7 +199,7 @@ export function IvorySanctuaryView({
                 <button
                   type="button"
                   onClick={() => scrollTo('ivory-katalog')}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#9C6F00] px-7 py-3.5 text-base font-bold text-white shadow-sm transition hover:bg-[#1A1917]"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#9C6F00] px-7 py-3.5 text-base font-bold text-white shadow-sm transition hover:bg-[#261B0D]"
                 >
                   Lihat Paket Tersedia
                   <ArrowRight className="h-4 w-4" />
@@ -207,7 +207,7 @@ export function IvorySanctuaryView({
                 <button
                   type="button"
                   onClick={() => onOpenVideo(videoTestimonials[0]?.id)}
-                  className="inline-flex items-center gap-2.5 rounded-full border border-[#D4C7B0] bg-white px-6 py-3.5 text-base font-bold text-[#1A1917] transition hover:border-[#9C6F00]"
+                  className="inline-flex items-center gap-2.5 rounded-full border border-[#D4C7B0] bg-white px-6 py-3.5 text-base font-bold text-[#261B0D] transition hover:border-[#9C6F00]"
                 >
                   <Play className="h-4 w-4 fill-[#9C6F00] text-[#9C6F00]" />
                   Video Jamaah
@@ -257,7 +257,7 @@ export function IvorySanctuaryView({
                   {acc.logo && (
                     <img src={acc.logo} alt={acc.title} className="h-6 w-auto object-contain" />
                   )}
-                  <span className="text-xs font-bold text-[#1A1917]">{acc.code}</span>
+                  <span className="text-xs font-bold text-[#261B0D]">{acc.code}</span>
                 </div>
               ))}
             </div>
@@ -273,7 +273,7 @@ export function IvorySanctuaryView({
               <div className="text-xs font-bold uppercase tracking-widest text-[#9C6F00]">
                 Katalog Terstruktur
               </div>
-              <h2 className="mt-1.5 text-3xl font-extrabold text-[#1A1917] sm:text-4xl">
+              <h2 className="mt-1.5 text-3xl font-extrabold text-[#261B0D] sm:text-4xl">
                 Pilih Program Ibadah Sesuai Kebutuhan
               </h2>
             </div>
@@ -286,7 +286,7 @@ export function IvorySanctuaryView({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Cari paket, hotel, maskapai..."
-                className="w-full rounded-full border border-[#DFD5C3] bg-white py-2.5 pl-11 pr-4 text-sm text-[#1A1917] placeholder:text-[#7A7267] focus:border-[#9C6F00] focus:outline-none"
+                className="w-full rounded-full border border-[#DFD5C3] bg-white py-2.5 pl-11 pr-4 text-sm text-[#261B0D] placeholder:text-[#7A7267] focus:border-[#9C6F00] focus:outline-none"
               />
             </div>
           </div>
@@ -302,7 +302,7 @@ export function IvorySanctuaryView({
                   onClick={() => setActiveCategory(cat)}
                   className={`rounded-full px-5 py-2 text-sm font-bold transition ${
                     active
-                      ? 'bg-[#1A1917] text-white'
+                      ? 'bg-[#261B0D] text-white'
                       : 'border border-[#DFD5C3] bg-white text-[#4A453E] hover:border-[#9C6F00]'
                   }`}
                 >
@@ -337,13 +337,13 @@ export function IvorySanctuaryView({
                       alt={`Brosur ${pkg.title}`}
                       className="h-44 w-full object-cover transition duration-300 group-hover:scale-105"
                     />
-                    <span className="absolute bottom-2.5 right-2.5 rounded-full bg-[#1A1917]/85 px-3 py-1 text-[11px] font-bold text-[#F9B405]">
+                    <span className="absolute bottom-2.5 right-2.5 rounded-full bg-[#261B0D]/85 px-3 py-1 text-[11px] font-bold text-[#F9B405]">
                       Lihat Brosur Resmi
                     </span>
                   </button>
                 )}
 
-                <h3 className="mt-4 text-2xl font-extrabold text-[#1A1917]">{pkg.title}</h3>
+                <h3 className="mt-4 text-2xl font-extrabold text-[#261B0D]">{pkg.title}</h3>
                 <p className="mt-2 text-base leading-relaxed text-[#4A453E]">{pkg.subtitle}</p>
 
                 <div className="mt-5 space-y-2.5 rounded-2xl bg-[#FBF9F4] p-4 text-sm text-[#4A453E]">
@@ -371,7 +371,7 @@ export function IvorySanctuaryView({
                   <div className="flex items-end justify-between gap-3">
                     <div>
                       <div className="text-xs font-bold uppercase text-[#9C6F00]">Mulai dari</div>
-                      <div className="text-2xl font-extrabold text-[#1A1917]">
+                      <div className="text-2xl font-extrabold text-[#261B0D]">
                         {pkg.startingPriceLabel}
                       </div>
                       <div className="text-xs text-[#5A544B]">{pkg.dpLabel}</div>
@@ -379,7 +379,7 @@ export function IvorySanctuaryView({
                     <button
                       type="button"
                       onClick={() => onOpenPackage(pkg)}
-                      className="rounded-full bg-[#1A1917] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#9C6F00]"
+                      className="rounded-full bg-[#261B0D] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#9C6F00]"
                     >
                       Detail Lengkap
                     </button>
@@ -399,7 +399,7 @@ export function IvorySanctuaryView({
               <div className="text-xs font-bold uppercase tracking-widest text-[#9C6F00]">
                 Ramah Keluarga &amp; Lansia
               </div>
-              <h2 className="mt-1.5 text-3xl font-extrabold text-[#1A1917]">
+              <h2 className="mt-1.5 text-3xl font-extrabold text-[#261B0D]">
                 Tabel Perbandingan Biaya Kamar &amp; Jadwal
               </h2>
             </div>
@@ -413,7 +413,7 @@ export function IvorySanctuaryView({
                   className={`rounded-full px-4 py-1.5 text-xs font-bold transition ${
                     selectedRoom === room
                       ? 'bg-[#9C6F00] text-white'
-                      : 'text-[#4A453E] hover:text-[#1A1917]'
+                      : 'text-[#4A453E] hover:text-[#261B0D]'
                   }`}
                 >
                   Kamar {room}
@@ -434,7 +434,7 @@ export function IvorySanctuaryView({
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <div className="text-base font-extrabold text-[#1A1917]">{pkg.title}</div>
+                      <div className="text-base font-extrabold text-[#261B0D]">{pkg.title}</div>
                       <div className="text-xs font-semibold text-[#9C6F00]">
                         {pkg.badge} · {pkg.duration}
                       </div>
@@ -456,14 +456,14 @@ export function IvorySanctuaryView({
                       <strong>Hotel:</strong> {pkg.hotels.makkah}
                     </div>
                     <div className="mt-2 flex items-center justify-between gap-2">
-                      <span className="font-semibold text-[#1A1917]">{pkg.dpLabel}</span>
+                      <span className="font-semibold text-[#261B0D]">{pkg.dpLabel}</span>
                       <button
                         type="button"
                         onClick={() => {
                           onSelectFormPackage(pkg.title);
                           scrollTo('ivory-daftar');
                         }}
-                        className="rounded-full bg-[#1A1917] px-4 py-1.5 text-xs font-bold text-white"
+                        className="rounded-full bg-[#261B0D] px-4 py-1.5 text-xs font-bold text-white"
                       >
                         Pilih Paket
                       </button>
@@ -494,12 +494,12 @@ export function IvorySanctuaryView({
                   return (
                     <tr key={pkg.id} className="transition hover:bg-[#FBF9F4]">
                       <td className="px-6 py-4">
-                        <div className="font-extrabold text-[#1A1917]">{pkg.title}</div>
+                        <div className="font-extrabold text-[#261B0D]">{pkg.title}</div>
                         <div className="text-xs text-[#9C6F00]">{pkg.badge}</div>
                       </td>
                       <td className="px-6 py-4 font-semibold text-[#4A453E]">{pkg.duration}</td>
                       <td className="px-6 py-4 text-xs text-[#4A453E]">
-                        <div className="font-bold text-[#1A1917]">{pkg.airline}</div>
+                        <div className="font-bold text-[#261B0D]">{pkg.airline}</div>
                         <div>{pkg.hotels.makkah}</div>
                       </td>
                       <td className="px-6 py-4 text-base font-extrabold text-[#9C6F00]">
@@ -515,7 +515,7 @@ export function IvorySanctuaryView({
                             onSelectFormPackage(pkg.title);
                             scrollTo('ivory-daftar');
                           }}
-                          className="rounded-full bg-[#1A1917] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#9C6F00]"
+                          className="rounded-full bg-[#261B0D] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#9C6F00]"
                         >
                           Pilih Paket
                         </button>
@@ -536,7 +536,7 @@ export function IvorySanctuaryView({
             <div className="text-xs font-bold uppercase tracking-widest text-[#9C6F00]">
               Pendampingan Terstruktur
             </div>
-            <h2 className="mt-1.5 text-3xl font-extrabold text-[#1A1917]">
+            <h2 className="mt-1.5 text-3xl font-extrabold text-[#261B0D]">
               4 Langkah Mudah Menuju Tanah Suci
             </h2>
           </div>
@@ -550,7 +550,7 @@ export function IvorySanctuaryView({
                 <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F7F1E1] text-base font-extrabold text-[#9C6F00]">
                   {item.step}
                 </div>
-                <h3 className="mt-4 text-lg font-extrabold text-[#1A1917]">{item.title}</h3>
+                <h3 className="mt-4 text-lg font-extrabold text-[#261B0D]">{item.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#4A453E]">{item.desc}</p>
               </div>
             ))}
@@ -566,7 +566,7 @@ export function IvorySanctuaryView({
               <div className="text-xs font-bold uppercase tracking-widest text-[#9C6F00]">
                 Struktur Manajemen Resmi
               </div>
-              <h2 className="mt-1.5 text-3xl font-extrabold text-[#1A1917]">
+              <h2 className="mt-1.5 text-3xl font-extrabold text-[#261B0D]">
                 Dikelola Tim Profesional &amp; Amanah
               </h2>
               <p className="mt-3 text-base leading-relaxed text-[#4A453E]">
@@ -578,7 +578,7 @@ export function IvorySanctuaryView({
                   <div className="text-xs font-bold uppercase text-[#9C6F00]">
                     {LEADERSHIP.commissionerRole}
                   </div>
-                  <div className="mt-1 text-sm font-extrabold text-[#1A1917]">
+                  <div className="mt-1 text-sm font-extrabold text-[#261B0D]">
                     {LEADERSHIP.commissioner}
                   </div>
                 </div>
@@ -586,7 +586,7 @@ export function IvorySanctuaryView({
                   <div className="text-xs font-bold uppercase text-[#9C6F00]">
                     Direktur Utama
                   </div>
-                  <div className="mt-1 text-sm font-extrabold text-[#1A1917]">
+                  <div className="mt-1 text-sm font-extrabold text-[#261B0D]">
                     {LEADERSHIP.director}
                   </div>
                 </div>
@@ -599,7 +599,7 @@ export function IvorySanctuaryView({
                 <div className="grid gap-2 sm:grid-cols-2">
                   {LEADERSHIP.team.map((member) => (
                     <div key={member.name} className="text-xs">
-                      <span className="font-bold text-[#1A1917]">{member.name}</span>
+                      <span className="font-bold text-[#261B0D]">{member.name}</span>
                       <span className="block text-[#5A544B]">{member.role}</span>
                     </div>
                   ))}
@@ -627,11 +627,11 @@ export function IvorySanctuaryView({
                     key={t.id}
                     className="flex flex-col justify-between rounded-2xl border border-[#E6DCC8] bg-[#FBF9F4] p-5"
                   >
-                    <p className="text-sm font-semibold leading-relaxed text-[#1A1917]">
+                    <p className="text-sm font-semibold leading-relaxed text-[#261B0D]">
                       &ldquo;{t.quote}&rdquo;
                     </p>
                     <div className="mt-4 border-t border-[#E6DCC8] pt-3">
-                      <div className="text-xs font-extrabold text-[#1A1917]">{t.name}</div>
+                      <div className="text-xs font-extrabold text-[#261B0D]">{t.name}</div>
                       <div className="text-[11px] text-[#9C6F00]">{t.role}</div>
                     </div>
                   </div>
@@ -652,7 +652,7 @@ export function IvorySanctuaryView({
                 <div className="text-xs font-bold uppercase tracking-widest text-[#9C6F00]">
                   Kabar Terkini
                 </div>
-                <h2 className="mt-1.5 text-2xl font-extrabold text-[#1A1917]">
+                <h2 className="mt-1.5 text-2xl font-extrabold text-[#261B0D]">
                   Dokumentasi Keberangkatan &amp; Manasik
                 </h2>
               </div>
@@ -676,7 +676,7 @@ export function IvorySanctuaryView({
                     <Calendar className="h-3.5 w-3.5" />
                     {n.date} · {n.location}
                   </div>
-                  <h3 className="mt-1.5 text-base font-extrabold text-[#1A1917]">{n.title}</h3>
+                  <h3 className="mt-1.5 text-base font-extrabold text-[#261B0D]">{n.title}</h3>
                   <p className="mt-1.5 text-sm text-[#4A453E]">{n.excerpt}</p>
                 </div>
               ))}
@@ -688,7 +688,7 @@ export function IvorySanctuaryView({
             <div className="text-xs font-bold uppercase tracking-widest text-[#9C6F00]">
               Informasi Penting
             </div>
-            <h2 className="mt-1.5 text-2xl font-extrabold text-[#1A1917]">
+            <h2 className="mt-1.5 text-2xl font-extrabold text-[#261B0D]">
               Tanya Jawab Calon Jamaah
             </h2>
             <div className="mt-6 space-y-3">
@@ -702,7 +702,7 @@ export function IvorySanctuaryView({
                     <button
                       type="button"
                       onClick={() => setOpenFaqIdx(open ? -1 : idx)}
-                      className="flex w-full items-center justify-between gap-3 px-5 py-4 text-left text-sm font-bold text-[#1A1917]"
+                      className="flex w-full items-center justify-between gap-3 px-5 py-4 text-left text-sm font-bold text-[#261B0D]"
                     >
                       <span>{item.q}</span>
                       <ChevronDown
@@ -731,7 +731,7 @@ export function IvorySanctuaryView({
             <div className="inline-flex items-center gap-1.5 rounded-full bg-[#F7F1E1] px-3 py-1 text-xs font-bold text-[#9C6F00]">
               <Sparkles className="h-3.5 w-3.5" /> Pendaftaran Resmi
             </div>
-            <h2 className="mt-3 text-3xl font-extrabold text-[#1A1917]">
+            <h2 className="mt-3 text-3xl font-extrabold text-[#261B0D]">
               Siap Melayani Konsultasi Keluarga Anda
             </h2>
             <p className="mt-3 text-base leading-relaxed text-[#4A453E]">
@@ -747,7 +747,7 @@ export function IvorySanctuaryView({
                 >
                   <div>
                     <div className="text-xs font-bold text-[#9C6F00]">{b.bank}</div>
-                    <div className="text-base font-extrabold text-[#1A1917]">{b.accountNumber}</div>
+                    <div className="text-base font-extrabold text-[#261B0D]">{b.accountNumber}</div>
                     <div className="text-[11px] text-[#5A544B]">a.n. {b.holder}</div>
                   </div>
                   <Landmark className="h-5 w-5 text-[#C58F07]" />
@@ -763,7 +763,7 @@ export function IvorySanctuaryView({
       </section>
 
       {/* Light Editorial Footer */}
-      <footer className="border-t border-[#E8E0D0] bg-[#1A1917] px-4 py-12 text-white sm:px-6">
+      <footer className="border-t border-[#E8E0D0] bg-[#261B0D] px-4 py-12 text-white sm:px-6">
         <div className="mx-auto flex max-w-6xl flex-col justify-between gap-8 md:flex-row md:items-center">
           <div>
             <BrandLogo />

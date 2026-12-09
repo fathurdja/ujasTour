@@ -4,7 +4,7 @@ import ujasLogoImg from '../../../assets/Frame 1.png';
 export function BrandLogo({ darkText = false, compact = false }) {
   return (
     <div className="inline-flex items-center gap-3 select-none">
-      <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#F9B405]/60 bg-[#080808] shadow-md">
+      <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#F9B405]/60 bg-[#1C1409] shadow-md">
         <img
           src={ujasLogoImg}
           alt="Logo UJAS TOUR"
@@ -14,7 +14,7 @@ export function BrandLogo({ darkText = false, compact = false }) {
       <div className="leading-tight">
         <div
           className={`text-base font-extrabold tracking-tight ${
-            darkText ? 'text-[#141414]' : 'text-white'
+            darkText ? 'text-[#261B0D]' : 'text-white'
           }`}
         >
           {BRAND.name}
@@ -41,7 +41,7 @@ export function HaramainArtwork({ variant = 'kaaba', className = '' }) {
   if (variant === 'nabawi') {
     return (
       <div
-        className={`relative overflow-hidden bg-gradient-to-br from-[#141414] via-[#201805] to-[#4A3400] ${className}`}
+        className={`relative overflow-hidden bg-gradient-to-br from-[#261B0D] via-[#201805] to-[#4A3400] ${className}`}
       >
         <div className="absolute -right-12 -top-12 h-56 w-56 rounded-full bg-[#F9B405]/15 blur-2xl" />
         <div className="absolute -left-10 bottom-0 h-44 w-44 rounded-full bg-[#9C6F00]/25 blur-2xl" />
@@ -98,7 +98,7 @@ export function HaramainArtwork({ variant = 'kaaba', className = '' }) {
         <div className="absolute right-6 top-6 h-28 w-28 rounded-full bg-[#F9B405]/25 blur-xl" />
         <svg viewBox="0 0 400 280" className="h-full w-full" fill="none" aria-hidden="true">
           <path d="M0 210 Q100 155 210 195 T400 170 L400 280 L0 280 Z" fill="#140F04" fillOpacity="0.55" />
-          <path d="M0 235 Q130 190 260 220 T400 205 L400 280 L0 280 Z" fill="#080808" fillOpacity="0.82" />
+          <path d="M0 235 Q130 190 260 220 T400 205 L400 280 L0 280 Z" fill="#1C1409" fillOpacity="0.82" />
           <circle cx="310" cy="72" r="28" fill="#F9B405" fillOpacity="0.22" />
           <circle cx="310" cy="72" r="18" fill="#F9B405" fillOpacity="0.45" />
           <path d="M90 192 L120 120 L150 192 Z" fill="#211805" stroke="#DC9723" strokeOpacity="0.45" />
@@ -110,7 +110,7 @@ export function HaramainArtwork({ variant = 'kaaba', className = '' }) {
 
   return (
     <div
-      className={`relative overflow-hidden bg-gradient-to-br from-[#080808] via-[#1B1405] to-[#4A3500] ${className}`}
+      className={`relative overflow-hidden bg-gradient-to-br from-[#1C1409] via-[#1B1405] to-[#4A3500] ${className}`}
     >
       <div className="absolute -right-10 -top-10 h-52 w-52 rounded-full bg-[#F9B405]/20 blur-2xl" />
       <div className="absolute bottom-0 left-8 h-36 w-36 rounded-full bg-[#9C6F00]/25 blur-2xl" />

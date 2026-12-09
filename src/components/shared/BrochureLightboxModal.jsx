@@ -15,7 +15,7 @@ export function BrochureLightboxModal({ pkg, onClose }) {
       aria-label={`Brosur ${pkg.title}`}
     >
       <div
-        className="relative flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-[#F9B405]/40 bg-[#080808] text-white shadow-2xl"
+        className="relative flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-[#F9B405]/40 bg-[#1C1409] text-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-4">
@@ -29,13 +29,13 @@ export function BrochureLightboxModal({ pkg, onClose }) {
             type="button"
             onClick={onClose}
             aria-label="Tutup brosur"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-[#F9B405] hover:text-[#080808]"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-[#F9B405] hover:text-[#1C1409]"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto bg-[#141414] p-4 text-center">
+        <div className="flex-1 overflow-y-auto bg-[#261B0D] p-4 text-center">
           <img
             src={pkg.brochureImage}
             alt={`Brosur ${pkg.title}`}
@@ -56,7 +56,7 @@ export function BrochureLightboxModal({ pkg, onClose }) {
             href={buildWhatsAppUrl(waMessage)}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-[#F9B405] px-5 py-2.5 text-xs font-extrabold text-[#080808] transition hover:bg-[#9C6F00] hover:text-white"
+            className="inline-flex items-center gap-2 rounded-full bg-[#F9B405] px-5 py-2.5 text-xs font-extrabold text-[#1C1409] transition hover:bg-[#9C6F00] hover:text-white"
           >
             <MessageCircle className="h-4 w-4" />
             Tanya Paket Ini via WA

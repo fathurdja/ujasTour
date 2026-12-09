@@ -184,8 +184,8 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
   // Authentication Gate Screen
   if (!authenticated) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#080808] px-4 py-12 text-white">
-        <div className="w-full max-w-md rounded-3xl border border-[#F9B405]/35 bg-[#141414] p-7 shadow-2xl sm:p-9">
+      <div className="flex min-h-screen items-center justify-center bg-[#1C1409] px-4 py-12 text-white">
+        <div className="w-full max-w-md rounded-3xl border border-[#F9B405]/35 bg-[#261B0D] p-7 shadow-2xl sm:p-9">
           <div className="flex items-center justify-between">
             <BrandLogo />
             <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#F9B405]/15 text-[#F9B405]">
@@ -256,7 +256,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
 
             <button
               type="submit"
-              className="w-full rounded-xl bg-[#F9B405] py-3.5 text-sm font-extrabold text-[#080808] transition hover:bg-[#9C6F00] hover:text-white"
+              className="w-full rounded-xl bg-[#F9B405] py-3.5 text-sm font-extrabold text-[#1C1409] transition hover:bg-[#9C6F00] hover:text-white"
             >
               Masuk ke Dashboard Admin
             </button>
@@ -509,9 +509,9 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
   };
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#F4F2ED] text-[#141414]">
+    <div className="min-h-screen overflow-x-clip bg-[#F4F2ED] text-[#261B0D]">
       {/* Admin Header */}
-      <header className="sticky top-0 z-30 border-b border-white/10 bg-[#080808] text-white">
+      <header className="sticky top-0 z-30 border-b border-white/10 bg-[#1C1409] text-white">
         <div className="mx-auto flex h-[72px] max-w-[1320px] items-center justify-between gap-3 px-4 sm:px-6">
           <div className="flex items-center gap-3">
             <BrandLogo compact />
@@ -529,7 +529,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
             <button
               type="button"
               onClick={onOpenPortal}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#F9B405] px-3.5 py-2 text-xs font-extrabold text-[#080808] transition hover:bg-white"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#F9B405] px-3.5 py-2 text-xs font-extrabold text-[#1C1409] transition hover:bg-white"
             >
               <Globe className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Portal Berita</span>
@@ -556,7 +556,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
 
       {/* Toast Notification */}
       {toast && (
-        <div className="fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full bg-[#080808] px-5 py-3 text-xs font-bold text-[#F9B405] shadow-2xl ring-1 ring-[#F9B405]">
+        <div className="fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full bg-[#1C1409] px-5 py-3 text-xs font-bold text-[#F9B405] shadow-2xl ring-1 ring-[#F9B405]">
           <CheckCircle2 className="h-4 w-4" />
           <span>{toast}</span>
         </div>
@@ -565,7 +565,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
       <main className="mx-auto max-w-[1320px] space-y-6 px-4 py-6 sm:px-6">
         {/* Top KPI Bar */}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-          <div className="rounded-2xl border border-[#F9B405]/40 bg-[#080808] p-4 text-white">
+          <div className="rounded-2xl border border-[#F9B405]/40 bg-[#1C1409] p-4 text-white">
             <div className="text-[11px] font-bold uppercase text-[#F9B405]">Jamaah Berangkat</div>
             <div className="mt-1 text-2xl font-extrabold">
               {metrics.totalJamaah.toLocaleString('id-ID')}+
@@ -598,7 +598,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                   notify('Data demo berhasil dikembalikan ke pengaturan awal.');
                 }}
                 title="Reset data demo"
-                className="inline-flex items-center gap-1 rounded-lg bg-[#F4F2ED] px-2 py-1 text-[10px] font-bold text-[#54595F] hover:bg-[#F9B405] hover:text-[#080808]"
+                className="inline-flex items-center gap-1 rounded-lg bg-[#F4F2ED] px-2 py-1 text-[10px] font-bold text-[#5C4E3C] hover:bg-[#F9B405] hover:text-[#1C1409]"
               >
                 <RotateCcw className="h-3 w-3" /> Reset
               </button>
@@ -618,8 +618,8 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                 onClick={() => setActiveTab(tab.id)}
                 className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-extrabold transition ${
                   active
-                    ? 'bg-[#080808] text-[#F9B405]'
-                    : 'text-[#54595F] hover:bg-[#F4F2ED] hover:text-[#141414]'
+                    ? 'bg-[#1C1409] text-[#F9B405]'
+                    : 'text-[#5C4E3C] hover:bg-[#F4F2ED] hover:text-[#261B0D]'
                 }`}
               >
                 <Icon className="h-4 w-4" />
@@ -639,16 +639,16 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
               <h2 className="text-xl font-extrabold">
                 Upload Dokumentasi Per Grup Keberangkatan
               </h2>
-              <p className="text-xs text-[#54595F]">
+              <p className="text-xs text-[#5C4E3C]">
                 Bisa upload langsung <strong>1 folder dokumentasi</strong> (foto &amp; video otomatis
                 terpisah dan masuk ke album grup) atau pilih file satu per satu.
               </p>
 
               {/* Upload Per Folder (Foto & Video sekaligus) */}
-              <div className="rounded-2xl border-2 border-dashed border-[#F9B405] bg-[#080808] p-4 text-white">
+              <div className="rounded-2xl border-2 border-dashed border-[#F9B405] bg-[#1C1409] p-4 text-white">
                 <label className="flex cursor-pointer flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F9B405] text-[#080808]">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F9B405] text-[#1C1409]">
                       <FolderUp className="h-5 w-5" />
                     </div>
                     <div>
@@ -661,7 +661,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                       </div>
                     </div>
                   </div>
-                  <span className="rounded-full bg-[#F9B405] px-4 py-2 text-xs font-extrabold text-[#080808]">
+                  <span className="rounded-full bg-[#F9B405] px-4 py-2 text-xs font-extrabold text-[#1C1409]">
                     Pilih Folder
                   </span>
                   <input
@@ -764,19 +764,19 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
               <div className="rounded-2xl border border-dashed border-[#9C6F00]/50 bg-[#FBF9F4] p-4">
                 <label className="flex cursor-pointer items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F9B405] text-[#080808]">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F9B405] text-[#1C1409]">
                       <ImageIcon className="h-5 w-5" />
                     </div>
                     <div>
-                      <div className="text-xs font-extrabold text-[#141414]">
+                      <div className="text-xs font-extrabold text-[#261B0D]">
                         Tambah Foto Terpilih ({groupPhotos.length} Foto)
                       </div>
-                      <div className="text-[11px] text-[#54595F]">
+                      <div className="text-[11px] text-[#5C4E3C]">
                         JPG, PNG, WEBP — pilih banyak foto atau dari folder di atas
                       </div>
                     </div>
                   </div>
-                  <span className="rounded-full bg-[#080808] px-3 py-1.5 text-xs font-bold text-white">
+                  <span className="rounded-full bg-[#1C1409] px-3 py-1.5 text-xs font-bold text-white">
                     Pilih Foto
                   </span>
                   <input
@@ -815,11 +815,11 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
               {/* Video Upload or URL */}
               <div className="space-y-3 rounded-2xl border border-black/10 bg-[#FAFAFA] p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 text-xs font-extrabold text-[#141414]">
+                  <div className="flex items-center gap-2 text-xs font-extrabold text-[#261B0D]">
                     <Video className="h-4 w-4 text-[#9C6F00]" />
                     Video Keberangkatan ({groupLocalVideos.length} File)
                   </div>
-                  <label className="cursor-pointer rounded-full border border-[#080808]/20 bg-white px-3 py-1 text-[11px] font-bold hover:bg-[#F9B405]">
+                  <label className="cursor-pointer rounded-full border border-[#1C1409]/20 bg-white px-3 py-1 text-[11px] font-bold hover:bg-[#F9B405]">
                     + File Video (MP4/WebM)
                     <input
                       type="file"
@@ -837,7 +837,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                         key={vid.id}
                         className="flex items-center justify-between rounded-lg bg-white px-3 py-1.5 text-xs"
                       >
-                        <span className="truncate font-semibold text-[#141414]">{vid.title}</span>
+                        <span className="truncate font-semibold text-[#261B0D]">{vid.title}</span>
                         <button
                           type="button"
                           onClick={() =>
@@ -887,7 +887,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
 
               <button
                 type="submit"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#080808] py-3 text-sm font-extrabold text-[#F9B405] transition hover:bg-[#9C6F00] hover:text-white"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#1C1409] py-3 text-sm font-extrabold text-[#F9B405] transition hover:bg-[#9C6F00] hover:text-white"
               >
                 <Upload className="h-4 w-4" />
                 Publikasikan Dokumentasi Grup
@@ -909,12 +909,12 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                       <span className="rounded-full bg-[#FBF7EC] px-2.5 py-0.5 text-xs font-extrabold text-[#9C6F00]">
                         {grp.groupCode}
                       </span>
-                      <span className="text-xs font-semibold text-[#54595F]">
+                      <span className="text-xs font-semibold text-[#5C4E3C]">
                         {grp.departureDate} · {grp.jamaahCount} Jamaah
                       </span>
                     </div>
                     <div className="mt-1.5 text-sm font-extrabold">{grp.programName}</div>
-                    <p className="mt-1 text-xs text-[#54595F]">{grp.description}</p>
+                    <p className="mt-1 text-xs text-[#5C4E3C]">{grp.description}</p>
                     <div className="mt-2 text-[11px] font-bold text-[#9C6F00]">
                       {grp.photos?.length || 0} Foto · {grp.videos?.length || 0} Video
                     </div>
@@ -1028,7 +1028,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
 
               <button
                 type="submit"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#9C6F00] py-3 text-sm font-extrabold text-white transition hover:bg-[#080808]"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#9C6F00] py-3 text-sm font-extrabold text-white transition hover:bg-[#1C1409]"
               >
                 <Plus className="h-4 w-4" />
                 Terbitkan Berita ke Website
@@ -1047,7 +1047,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                       {item.category} · {item.date} · {item.location}
                     </div>
                     <div className="mt-1 text-sm font-extrabold">{item.title}</div>
-                    <p className="mt-1 text-xs text-[#54595F]">{item.excerpt}</p>
+                    <p className="mt-1 text-xs text-[#5C4E3C]">{item.excerpt}</p>
                   </div>
                   <button
                     type="button"
@@ -1164,7 +1164,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
 
               <button
                 type="submit"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#080808] py-3 text-sm font-extrabold text-[#F9B405] transition hover:bg-[#9C6F00] hover:text-white"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#1C1409] py-3 text-sm font-extrabold text-[#F9B405] transition hover:bg-[#9C6F00] hover:text-white"
               >
                 <Plus className="h-4 w-4" />
                 Terbitkan Artikel
@@ -1183,7 +1183,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                       {art.category} · {art.author} · {art.readTime}
                     </div>
                     <div className="mt-1 text-sm font-extrabold">{art.title}</div>
-                    <p className="mt-1 text-xs text-[#54595F]">{art.summary}</p>
+                    <p className="mt-1 text-xs text-[#5C4E3C]">{art.summary}</p>
                   </div>
                   <button
                     type="button"
@@ -1212,7 +1212,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                     <Users className="h-5 w-5 text-[#9C6F00]" />
                     Statistik Dinamis Jamaah &amp; Grup Keberangkatan
                   </h2>
-                  <p className="text-xs text-[#54595F]">
+                  <p className="text-xs text-[#5C4E3C]">
                     Angka yang disimpan langsung memperbarui counter di Tampilan 1, Tampilan 2,
                     Tampilan 3, dan Portal Berita.
                   </p>
@@ -1226,7 +1226,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                       totalGroups: Number(prev.totalGroups) + 1,
                     }))
                   }
-                  className="rounded-full bg-[#FBF7EC] px-4 py-2 text-xs font-extrabold text-[#9C6F00] hover:bg-[#F9B405] hover:text-[#080808]"
+                  className="rounded-full bg-[#FBF7EC] px-4 py-2 text-xs font-extrabold text-[#9C6F00] hover:bg-[#F9B405] hover:text-[#1C1409]"
                 >
                   + Simulasi 1 Grup (+45 Jamaah)
                 </button>
@@ -1276,7 +1276,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
 
               <button
                 type="submit"
-                className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#080808] px-6 py-3 text-xs font-extrabold text-[#F9B405] transition hover:bg-[#9C6F00] hover:text-white"
+                className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#1C1409] px-6 py-3 text-xs font-extrabold text-[#F9B405] transition hover:bg-[#9C6F00] hover:text-white"
               >
                 <Save className="h-4 w-4" />
                 Simpan Statistik Dinamis
@@ -1313,7 +1313,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
 
                       <div className="mt-3 grid gap-3 sm:grid-cols-3">
                         <div>
-                          <label className="mb-1 block text-[11px] font-bold text-[#54595F]">
+                          <label className="mb-1 block text-[11px] font-bold text-[#5C4E3C]">
                             Label Harga Mulai
                           </label>
                           <input
@@ -1325,7 +1325,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                           />
                         </div>
                         <div>
-                          <label className="mb-1 block text-[11px] font-bold text-[#54595F]">
+                          <label className="mb-1 block text-[11px] font-bold text-[#5C4E3C]">
                             Badge Promo / Kuota
                           </label>
                           <input
@@ -1335,7 +1335,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                           />
                         </div>
                         <div>
-                          <label className="mb-1 block text-[11px] font-bold text-[#54595F]">
+                          <label className="mb-1 block text-[11px] font-bold text-[#5C4E3C]">
                             Status Seat
                           </label>
                           <input
@@ -1388,10 +1388,10 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                             </div>
                           )}
                           <div>
-                            <div className="text-xs font-extrabold text-[#141414]">
+                            <div className="text-xs font-extrabold text-[#261B0D]">
                               Brosur / Pamflet Paket
                             </div>
-                            <div className="text-[11px] text-[#54595F]">
+                            <div className="text-[11px] text-[#5C4E3C]">
                               {pkg.brochureImage
                                 ? 'Pamflet aktif & tampil di website'
                                 : 'Upload flyer JPG/PNG agar tampil di kartu & detail paket'}
@@ -1400,7 +1400,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                         </div>
 
                         <div className="flex items-center gap-2">
-                          <label className="cursor-pointer rounded-full bg-[#080808] px-3.5 py-1.5 text-[11px] font-bold text-[#F9B405] transition hover:bg-[#9C6F00] hover:text-white">
+                          <label className="cursor-pointer rounded-full bg-[#1C1409] px-3.5 py-1.5 text-[11px] font-bold text-[#F9B405] transition hover:bg-[#9C6F00] hover:text-white">
                             {pkg.brochureImage ? 'Ganti Pamflet' : '+ Upload Brosur/Pamflet'}
                             <input
                               type="file"
@@ -1521,7 +1521,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                         ? 'Pamflet Siap Dipasang ✓'
                         : 'Upload Brosur / Pamflet (Opsional)'}
                     </span>
-                    <span className="rounded-full bg-[#080808] px-3 py-1 text-[11px] text-white">
+                    <span className="rounded-full bg-[#1C1409] px-3 py-1 text-[11px] text-white">
                       Pilih File
                     </span>
                     <input
@@ -1541,7 +1541,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                 </div>
                 <button
                   type="submit"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#9C6F00] py-3 text-xs font-extrabold text-white transition hover:bg-[#080808]"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#9C6F00] py-3 text-xs font-extrabold text-white transition hover:bg-[#1C1409]"
                 >
                   <Plus className="h-4 w-4" />
                   Tambah Paket ke Katalog Website
@@ -1561,7 +1561,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
               <h2 className="text-xl font-extrabold">
                 Tambah Video Testimoni (Link YouTube / Instagram)
               </h2>
-              <p className="text-xs text-[#54595F]">
+              <p className="text-xs text-[#5C4E3C]">
                 Cukup tempelkan tautan YouTube (Watch / Shorts / youtu.be) atau Instagram (Reels /
                 Post). Sistem otomatis mengubahnya menjadi pemutar video yang langsung bisa
                 diputar di website.
@@ -1636,7 +1636,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
 
               <button
                 type="submit"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#080808] py-3 text-sm font-extrabold text-[#F9B405] transition hover:bg-[#9C6F00] hover:text-white"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#1C1409] py-3 text-sm font-extrabold text-[#F9B405] transition hover:bg-[#9C6F00] hover:text-white"
               >
                 <Play className="h-4 w-4" />
                 Simpan ke Playlist Video Website
@@ -1668,7 +1668,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                         </span>
                       </div>
                       <div className="mt-1 text-sm font-extrabold">{vid.title}</div>
-                      <div className="mt-0.5 truncate text-xs text-[#54595F]">
+                      <div className="mt-0.5 truncate text-xs text-[#5C4E3C]">
                         {vid.videoUrl || vid.youtubeSearchUrl}
                       </div>
                     </div>

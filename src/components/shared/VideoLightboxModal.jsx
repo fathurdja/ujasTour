@@ -34,7 +34,7 @@ export function VideoLightboxModal({ isOpen, initialVideoId, onClose }) {
       aria-label="Video Testimoni Jamaah UJAS TOUR"
     >
       <div
-        className="w-full max-w-4xl overflow-hidden rounded-3xl border border-[#F9B405]/35 bg-[#080808] text-white shadow-2xl"
+        className="w-full max-w-4xl overflow-hidden rounded-3xl border border-[#F9B405]/35 bg-[#1C1409] text-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-white/10 px-5 py-4 sm:px-6">
@@ -55,7 +55,7 @@ export function VideoLightboxModal({ isOpen, initialVideoId, onClose }) {
             type="button"
             onClick={onClose}
             aria-label="Tutup video"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition hover:bg-[#F9B405] hover:text-[#080808]"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition hover:bg-[#F9B405] hover:text-[#1C1409]"
           >
             <X className="h-5 w-5" />
           </button>
@@ -63,9 +63,9 @@ export function VideoLightboxModal({ isOpen, initialVideoId, onClose }) {
 
         <div className="grid lg:grid-cols-5">
           {/* Active Video Stage */}
-          <div className="flex flex-col justify-between bg-gradient-to-br from-[#141414] via-[#1B150E] to-[#2F2112] p-4 sm:p-6 lg:col-span-3">
+          <div className="flex flex-col justify-between bg-gradient-to-br from-[#261B0D] via-[#1B150E] to-[#2F2112] p-4 sm:p-6 lg:col-span-3">
             {parsed.platform === 'youtube' && parsed.embedUrl ? (
-              <div className="aspect-video w-full overflow-hidden rounded-2xl border border-[#F9B405]/30 bg-black">
+              <div className="aspect-video w-full overflow-hidden rounded-2xl border border-[#F9B405]/30 bg-[#150F06]">
                 <iframe
                   key={parsed.embedUrl}
                   src={parsed.embedUrl}
@@ -76,7 +76,7 @@ export function VideoLightboxModal({ isOpen, initialVideoId, onClose }) {
                 />
               </div>
             ) : parsed.platform === 'instagram' && parsed.embedUrl ? (
-              <div className="mx-auto w-full max-w-sm overflow-hidden rounded-2xl border border-[#F9B405]/30 bg-black">
+              <div className="mx-auto w-full max-w-sm overflow-hidden rounded-2xl border border-[#F9B405]/30 bg-[#150F06]">
                 <iframe
                   key={parsed.embedUrl}
                   src={parsed.embedUrl}
@@ -93,11 +93,11 @@ export function VideoLightboxModal({ isOpen, initialVideoId, onClose }) {
                 controls
                 autoPlay
                 playsInline
-                className="aspect-video w-full rounded-2xl border border-[#F9B405]/30 bg-black"
+                className="aspect-video w-full rounded-2xl border border-[#F9B405]/30 bg-[#150F06]"
               />
             ) : (
               <div className="flex aspect-video flex-col items-center justify-center rounded-2xl border border-[#F9B405]/30 bg-black/60 p-6 text-center">
-                <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#F9B405] text-[#080808] shadow-lg">
+                <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#F9B405] text-[#1C1409] shadow-lg">
                   <Play className="ml-1 h-7 w-7 fill-current" />
                 </div>
                 <div className="text-xs font-semibold uppercase tracking-widest text-[#F9B405]">
@@ -110,7 +110,7 @@ export function VideoLightboxModal({ isOpen, initialVideoId, onClose }) {
                   href={rawUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#F9B405] px-5 py-2.5 text-xs font-bold text-[#080808] transition hover:bg-[#9C6F00] hover:text-white"
+                  className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#F9B405] px-5 py-2.5 text-xs font-bold text-[#1C1409] transition hover:bg-[#9C6F00] hover:text-white"
                 >
                   Tonton Video Lengkap
                   <ExternalLink className="h-3.5 w-3.5" />
@@ -151,20 +151,20 @@ export function VideoLightboxModal({ isOpen, initialVideoId, onClose }) {
                     onClick={() => setSelectedId(vid.id)}
                     className={`flex w-full items-start gap-3 rounded-xl p-3 text-left transition ${
                       isActive
-                        ? 'bg-[#F9B405] text-[#080808]'
+                        ? 'bg-[#F9B405] text-[#1C1409]'
                         : 'bg-white/5 text-white hover:bg-white/10'
                     }`}
                   >
                     <Play
                       className={`mt-0.5 h-4 w-4 shrink-0 ${
-                        isActive ? 'text-[#080808]' : 'text-[#F9B405]'
+                        isActive ? 'text-[#1C1409]' : 'text-[#F9B405]'
                       }`}
                     />
                     <div className="min-w-0 flex-1">
                       <div className="text-xs font-bold leading-snug">{vid.title}</div>
                       <div
                         className={`mt-1 text-[11px] ${
-                          isActive ? 'text-[#080808]/75' : 'text-white/60'
+                          isActive ? 'text-[#1C1409]/75' : 'text-white/60'
                         }`}
                       >
                         {vid.region} · {vid.duration || 'Video'}
