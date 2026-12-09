@@ -5,32 +5,32 @@ import {
   INITIAL_ARTICLES,
   INITIAL_GROUP_DOCS,
   INITIAL_METRICS,
+  VIDEO_TESTIMONIALS,
 } from '../data/ujastourData';
 
 const STORAGE_KEY = 'ujastour_cms_v1';
 
 const UjasContentContext = createContext(null);
 
+function getDefaultState() {
+  return {
+    packages: PACKAGES,
+    metrics: INITIAL_METRICS,
+    news: NEWS_ARTICLES,
+    articles: INITIAL_ARTICLES,
+    groupDocs: INITIAL_GROUP_DOCS,
+    videoTestimonials: VIDEO_TESTIMONIALS,
+  };
+}
+
 function loadInitialState() {
   if (typeof window === 'undefined') {
-    return {
-      packages: PACKAGES,
-      metrics: INITIAL_METRICS,
-      news: NEWS_ARTICLES,
-      articles: INITIAL_ARTICLES,
-      groupDocs: INITIAL_GROUP_DOCS,
-    };
+    return getDefaultState();
   }
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) {
-      return {
-        packages: PACKAGES,
-        metrics: INITIAL_METRICS,
-        news: NEWS_ARTICLES,
-        articles: INITIAL_ARTICLES,
-        groupDocs: INITIAL_GROUP_DOCS,
-      };
+      return getDefaultState();
     }
     const parsed = JSON.parse(raw);
     return {
@@ -39,15 +39,13 @@ function loadInitialState() {
       news: Array.isArray(parsed.news) ? parsed.news : NEWS_ARTICLES,
       articles: Array.isArray(parsed.articles) ? parsed.articles : INITIAL_ARTICLES,
       groupDocs: Array.isArray(parsed.groupDocs) ? parsed.groupDocs : INITIAL_GROUP_DOCS,
+      videoTestimonials:
+        Array.isArray(parsed.videoTestimonials) && parsed.videoTestimonials.length
+          ? parsed.videoTestimonials
+          : VIDEO_TESTIMONIALS,
     };
   } catch {
-    return {
-      packages: PACKAGES,
-      metrics: INITIAL_METRICS,
-      news: NEWS_ARTICLES,
-      articles: INITIAL_ARTICLES,
-      groupDocs: INITIAL_GROUP_DOCS,
-    };
+    return getDefaultState();
   }
 }
 
@@ -169,15 +167,23 @@ export function UjasContentProvider({ children }) {
     }));
   };
 
+  const addVideoTestimonial = (item) => {
+    setState((prev) => ({
+      ...prev,
+      videoTestimonials: [{ ...item, id: `vid-${Date.now()}` }, ...prev.videoTestimonials],
+    }));
+  };
+
+  const deleteVideoTestimonial = (id) => {
+    setState((prev) => ({
+      ...prev,
+      videoTestimonials: prev.videoTestimonials.filter((v) => v.id !== id),
+    }));
+  };
+
   const resetToDefaults = () => {
     window.localStorage.removeItem(STORAGE_KEY);
-    setState({
-      packages: PACKAGES,
-      metrics: INITIAL_METRICS,
-      news: NEWS_ARTICLES,
-      articles: INITIAL_ARTICLES,
-      groupDocs: INITIAL_GROUP_DOCS,
-    });
+    setState(getDefaultState());
   };
 
   return (
@@ -194,6 +200,8 @@ export function UjasContentProvider({ children }) {
         addPackage,
         deletePackage,
         updateMetrics,
+        addVideoTestimonial,
+        deleteVideoTestimonial,
         resetToDefaults,
       }}
     >

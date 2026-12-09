@@ -26,7 +26,6 @@ import {
   PILLARS,
   LEADERSHIP,
   QUOTE_TESTIMONIALS,
-  VIDEO_TESTIMONIALS,
   FAQ_COLUMNS,
   BANK_ACCOUNTS,
   buildWhatsAppUrl,
@@ -44,7 +43,7 @@ export function ObsidianSignatureView({
   onSelectFormPackage,
   onOpenPortal,
 }) {
-  const { packages, metrics, news } = useUjasContent();
+  const { packages, metrics, news, videoTestimonials } = useUjasContent();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [paketDropdownOpen, setPaketDropdownOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState({ col0: 0, col1: 0 });
@@ -306,7 +305,7 @@ export function ObsidianSignatureView({
                   <div className="flex items-center gap-3.5">
                     <button
                       type="button"
-                      onClick={() => onOpenVideo(VIDEO_TESTIMONIALS[0].id)}
+                      onClick={() => onOpenVideo(videoTestimonials[0]?.id)}
                       aria-label="Putar video testimoni jamaah UJAS TOUR"
                       className="glow-ripple-btn flex h-[60px] w-[60px] items-center justify-center rounded-full bg-[#DAB96A] text-[#080808] shadow-lg transition hover:scale-105 hover:bg-white"
                     >
@@ -314,7 +313,9 @@ export function ObsidianSignatureView({
                     </button>
                     <div className="text-xs leading-snug">
                       <div className="font-bold text-white">Tonton Video Testimoni</div>
-                      <div className="text-[#DAB96A]">9 Kisah Jamaah Makassar & Daerah</div>
+                      <div className="text-[#DAB96A]">
+                        {videoTestimonials.length} Kisah Jamaah Makassar &amp; Daerah
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -932,11 +933,11 @@ export function ObsidianSignatureView({
             </div>
             <button
               type="button"
-              onClick={() => onOpenVideo(VIDEO_TESTIMONIALS[0].id)}
+              onClick={() => onOpenVideo(videoTestimonials[0]?.id)}
               className="inline-flex items-center gap-2 rounded-[25px] bg-[#080808] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#DAB96A] hover:text-[#080808]"
             >
               <Play className="h-4 w-4 fill-current text-[#DAB96A]" />
-              Buka Playlist Video ({VIDEO_TESTIMONIALS.length})
+              Buka Playlist Video ({videoTestimonials.length})
             </button>
           </div>
 
@@ -975,7 +976,7 @@ export function ObsidianSignatureView({
 
             {/* Video List Preview */}
             <div className="space-y-3 lg:col-span-5">
-              {VIDEO_TESTIMONIALS.slice(0, 4).map((vid) => (
+              {videoTestimonials.slice(0, 4).map((vid) => (
                 <button
                   key={vid.id}
                   type="button"

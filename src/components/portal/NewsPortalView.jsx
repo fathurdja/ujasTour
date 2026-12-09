@@ -17,6 +17,7 @@ import {
 import { BRAND, buildWhatsAppUrl } from '../../data/ujastourData';
 import { useUjasContent } from '../../context/UjasContentContext';
 import { BrandLogo, HaramainArtwork } from '../shared/BrandMark';
+import { parseVideoUrl } from '../../utils/videoEmbed';
 
 const TABS = [
   { id: 'all', label: 'Semua Konten', icon: Newspaper },
@@ -511,36 +512,59 @@ export function NewsPortalView({ onBackToSite }) {
               </h4>
               {activeGroupModal.videos && activeGroupModal.videos.length > 0 ? (
                 <div className="mt-3 space-y-3">
-                  {activeGroupModal.videos.map((vid) => (
-                    <div
-                      key={vid.id}
-                      className="rounded-2xl border border-white/10 bg-[#141414] p-4"
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-2 text-sm font-bold">
-                          <Play className="h-4 w-4 text-[#DAB96A]" />
-                          {vid.title}
+                  {activeGroupModal.videos.map((vid) => {
+                    const vParsed = parseVideoUrl(vid.url);
+                    return (
+                      <div
+                        key={vid.id}
+                        className="rounded-2xl border border-white/10 bg-[#141414] p-4"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-2 text-sm font-bold">
+                            <Play className="h-4 w-4 text-[#DAB96A]" />
+                            {vid.title}
+                          </div>
+                          {!vid.isLocalFile && (
+                            <a
+                              href={vid.url}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1 text-xs font-bold text-[#DAB96A] hover:underline"
+                            >
+                              Buka Tautan <ExternalLink className="h-3 w-3" />
+                            </a>
+                          )}
                         </div>
-                        {!vid.isLocalFile && (
-                          <a
-                            href={vid.url}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center gap-1 text-xs font-bold text-[#DAB96A] hover:underline"
-                          >
-                            Buka Tautan <ExternalLink className="h-3 w-3" />
-                          </a>
+                        {vid.isLocalFile && (
+                          <video
+                            src={vid.url}
+                            controls
+                            className="mt-3 max-h-64 w-full rounded-xl bg-black"
+                          />
+                        )}
+                        {!vid.isLocalFile && vParsed.platform === 'youtube' && vParsed.embedUrl && (
+                          <div className="mt-3 aspect-video overflow-hidden rounded-xl bg-black">
+                            <iframe
+                              src={vParsed.embedUrl.replace('autoplay=1', 'autoplay=0')}
+                              title={vid.title}
+                              allowFullScreen
+                              className="h-full w-full border-0"
+                            />
+                          </div>
+                        )}
+                        {!vid.isLocalFile && vParsed.platform === 'instagram' && vParsed.embedUrl && (
+                          <div className="mx-auto mt-3 max-w-sm overflow-hidden rounded-xl bg-white">
+                            <iframe
+                              src={vParsed.embedUrl}
+                              title={vid.title}
+                              allowFullScreen
+                              className="h-96 w-full border-0"
+                            />
+                          </div>
                         )}
                       </div>
-                      {vid.isLocalFile && (
-                        <video
-                          src={vid.url}
-                          controls
-                          className="mt-3 max-h-64 w-full rounded-xl bg-black"
-                        />
-                      )}
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               ) : (
                 <div className="mt-3 rounded-2xl border border-dashed border-white/20 bg-white/5 p-4 text-center text-xs text-white/60">

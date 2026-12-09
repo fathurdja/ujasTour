@@ -21,12 +21,14 @@ import {
   EyeOff,
   LogOut,
   X,
+  Play,
 } from 'lucide-react';
 import {
   useUjasContent,
   compressImageFile,
 } from '../../context/UjasContentContext';
 import { BrandLogo } from '../shared/BrandMark';
+import { parseVideoUrl } from '../../utils/videoEmbed';
 
 const AUTH_SESSION_KEY = 'ujastour_admin_auth';
 const ADMIN_USER = import.meta.env.VITE_ADMIN_USER || 'admin@ujastour.id';
@@ -34,6 +36,7 @@ const ADMIN_PASS = import.meta.env.VITE_ADMIN_PASS || 'UJAS2026NYATA';
 
 const ADMIN_TABS = [
   { id: 'groups', label: 'Dokumentasi Grup (Foto & Video)', icon: Camera },
+  { id: 'videos', label: 'Testimoni Video (YouTube / IG)', icon: Video },
   { id: 'news', label: 'Post Berita', icon: Newspaper },
   { id: 'articles', label: 'Post Artikel', icon: BookOpen },
   { id: 'dynamic', label: 'Paket Umroh & Statistik Jamaah', icon: Package },
@@ -58,6 +61,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
     news,
     articles,
     groupDocs,
+    videoTestimonials,
     addNews,
     deleteNews,
     addArticle,
@@ -68,6 +72,8 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
     addPackage,
     deletePackage,
     updateMetrics,
+    addVideoTestimonial,
+    deleteVideoTestimonial,
     resetToDefaults,
   } = useUjasContent();
 
@@ -130,6 +136,28 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
     makkahHotel: '★★★★ Setaraf',
     brochureImage: null,
   });
+
+  // Video Testimonial (YouTube / Instagram) Form State
+  const [videoForm, setVideoForm] = useState({
+    title: '',
+    region: 'Makassar',
+    duration: '1:30',
+    videoUrl: '',
+  });
+  const detectedVideo = parseVideoUrl(videoForm.videoUrl);
+
+  const handleAddVideoTestimonial = (e) => {
+    e.preventDefault();
+    addVideoTestimonial({
+      title: videoForm.title,
+      region: videoForm.region,
+      duration: videoForm.duration,
+      videoUrl: videoForm.videoUrl.trim(),
+      youtubeSearchUrl: videoForm.videoUrl.trim(),
+    });
+    setVideoForm({ title: '', region: 'Makassar', duration: '1:30', videoUrl: '' });
+    notify('Link video testimoni ditambahkan & siap diputar di website!');
+  };
 
   const handleLogin = (e) => {
     e.preventDefault();
@@ -1519,6 +1547,143 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                   Tambah Paket ke Katalog Website
                 </button>
               </form>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 5: TESTIMONI VIDEO (YOUTUBE / INSTAGRAM) */}
+        {activeTab === 'videos' && (
+          <div className="grid gap-6 lg:grid-cols-12">
+            <form
+              onSubmit={handleAddVideoTestimonial}
+              className="space-y-4 rounded-3xl border border-black/10 bg-white p-6 lg:col-span-6"
+            >
+              <h2 className="text-xl font-extrabold">
+                Tambah Video Testimoni (Link YouTube / Instagram)
+              </h2>
+              <p className="text-xs text-[#54595F]">
+                Cukup tempelkan tautan YouTube (Watch / Shorts / youtu.be) atau Instagram (Reels /
+                Post). Sistem otomatis mengubahnya menjadi pemutar video yang langsung bisa
+                diputar di website.
+              </p>
+
+              <div>
+                <label className="mb-1 block text-xs font-bold text-[#986534]">
+                  Link Video YouTube atau Instagram *
+                </label>
+                <input
+                  required
+                  type="url"
+                  value={videoForm.videoUrl}
+                  onChange={(e) => setVideoForm({ ...videoForm, videoUrl: e.target.value })}
+                  placeholder="https://www.youtube.com/watch?v=... atau https://www.instagram.com/reel/..."
+                  className="w-full rounded-xl border border-black/15 bg-[#FAFAFA] px-3.5 py-2.5 text-sm"
+                />
+                {videoForm.videoUrl.trim() && (
+                  <div
+                    className={`mt-2 rounded-xl px-3 py-2 text-xs font-bold ${
+                      detectedVideo.platform === 'youtube' || detectedVideo.platform === 'instagram'
+                        ? 'bg-emerald-50 text-emerald-800'
+                        : 'bg-amber-50 text-amber-800'
+                    }`}
+                  >
+                    {detectedVideo.platform === 'youtube' &&
+                      'Terdeteksi: YouTube Embed (Siap Autoplay di Modal Website) ✓'}
+                    {detectedVideo.platform === 'instagram' &&
+                      'Terdeteksi: Instagram Reels / Post Embed (Siap Diputar di Website) ✓'}
+                    {detectedVideo.platform !== 'youtube' &&
+                      detectedVideo.platform !== 'instagram' &&
+                      'Format link eksternal — akan dibuka lewat tombol tautan video.'}
+                  </div>
+                )}
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-bold text-[#986534]">
+                  Judul Testimoni *
+                </label>
+                <input
+                  required
+                  value={videoForm.title}
+                  onChange={(e) => setVideoForm({ ...videoForm, title: e.target.value })}
+                  placeholder="Contoh: Testimoni Rombongan Jamaah Bone Grup 184"
+                  className="w-full rounded-xl border border-black/15 bg-[#FAFAFA] px-3.5 py-2.5 text-sm"
+                />
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-[#986534]">
+                    Asal Daerah Jamaah
+                  </label>
+                  <input
+                    value={videoForm.region}
+                    onChange={(e) => setVideoForm({ ...videoForm, region: e.target.value })}
+                    placeholder="Makassar / Bone / Gorontalo..."
+                    className="w-full rounded-xl border border-black/15 bg-[#FAFAFA] px-3.5 py-2.5 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-[#986534]">Durasi</label>
+                  <input
+                    value={videoForm.duration}
+                    onChange={(e) => setVideoForm({ ...videoForm, duration: e.target.value })}
+                    placeholder="1:30"
+                    className="w-full rounded-xl border border-black/15 bg-[#FAFAFA] px-3.5 py-2.5 text-sm"
+                  />
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#080808] py-3 text-sm font-extrabold text-[#DAB96A] transition hover:bg-[#986534] hover:text-white"
+              >
+                <Play className="h-4 w-4" />
+                Simpan ke Playlist Video Website
+              </button>
+            </form>
+
+            <div className="space-y-3 lg:col-span-6">
+              <h3 className="text-base font-extrabold">
+                Daftar Playlist Video Aktif ({videoTestimonials.length})
+              </h3>
+              {videoTestimonials.map((vid) => {
+                const info = parseVideoUrl(vid.videoUrl || vid.youtubeSearchUrl || '');
+                return (
+                  <div
+                    key={vid.id}
+                    className="flex items-start justify-between gap-3 rounded-2xl border border-black/10 bg-white p-4"
+                  >
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold text-[#986534]">
+                        <span className="rounded-full bg-[#F7F5EF] px-2.5 py-0.5 uppercase">
+                          {info.platform === 'instagram'
+                            ? 'Instagram'
+                            : info.platform === 'youtube'
+                            ? 'YouTube'
+                            : 'Link'}
+                        </span>
+                        <span>
+                          {vid.region} · {vid.duration}
+                        </span>
+                      </div>
+                      <div className="mt-1 text-sm font-extrabold">{vid.title}</div>
+                      <div className="mt-0.5 truncate text-xs text-[#54595F]">
+                        {vid.videoUrl || vid.youtubeSearchUrl}
+                      </div>
+                    </div>
+                    {videoTestimonials.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() => deleteVideoTestimonial(vid.id)}
+                        className="rounded-xl p-2 text-red-600 hover:bg-red-50"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
         )}

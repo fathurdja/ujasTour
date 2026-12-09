@@ -23,7 +23,6 @@ import {
   ACCREDITATIONS,
   LEADERSHIP,
   QUOTE_TESTIMONIALS,
-  VIDEO_TESTIMONIALS,
   FAQ_COLUMNS,
   BANK_ACCOUNTS,
   buildWhatsAppUrl,
@@ -66,7 +65,7 @@ export function IvorySanctuaryView({
   onSelectFormPackage,
   onOpenPortal,
 }) {
-  const { packages, metrics, news } = useUjasContent();
+  const { packages, metrics, news, videoTestimonials } = useUjasContent();
   const [activeCategory, setActiveCategory] = useState('Semua');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedRoom, setSelectedRoom] = useState('Quad');
@@ -207,7 +206,7 @@ export function IvorySanctuaryView({
                 </button>
                 <button
                   type="button"
-                  onClick={() => onOpenVideo(VIDEO_TESTIMONIALS[0].id)}
+                  onClick={() => onOpenVideo(videoTestimonials[0]?.id)}
                   className="inline-flex items-center gap-2.5 rounded-full border border-[#D4C7B0] bg-white px-6 py-3.5 text-base font-bold text-[#1A1917] transition hover:border-[#8C5828]"
                 >
                   <Play className="h-4 w-4 fill-[#8C5828] text-[#8C5828]" />
@@ -616,10 +615,10 @@ export function IvorySanctuaryView({
                 </div>
                 <button
                   type="button"
-                  onClick={() => onOpenVideo(VIDEO_TESTIMONIALS[0].id)}
+                  onClick={() => onOpenVideo(videoTestimonials[0]?.id)}
                   className="text-xs font-bold text-[#8C5828] hover:underline"
                 >
-                  Tonton {VIDEO_TESTIMONIALS.length} Video →
+                  Tonton {videoTestimonials.length} Video →
                 </button>
               </div>
               <div className="grid gap-4 sm:grid-cols-2">

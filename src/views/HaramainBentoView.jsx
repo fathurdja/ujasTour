@@ -23,7 +23,6 @@ import {
   BRAND,
   BANK_ACCOUNTS,
   ACCREDITATIONS,
-  VIDEO_TESTIMONIALS,
   QUOTE_TESTIMONIALS,
   LEADERSHIP,
   buildWhatsAppUrl,
@@ -40,7 +39,7 @@ export function HaramainBentoView({
   onSelectFormPackage,
   onOpenPortal,
 }) {
-  const { packages, metrics, news } = useUjasContent();
+  const { packages, metrics, news, videoTestimonials } = useUjasContent();
 
   // Interactive Estimator State
   const [estPkgId, setEstPkgId] = useState(packages[0]?.id || 'umrah-thaif');
@@ -207,12 +206,12 @@ export function HaramainBentoView({
               </div>
               <button
                 type="button"
-                onClick={() => onOpenVideo(VIDEO_TESTIMONIALS[0].id)}
+                onClick={() => onOpenVideo(videoTestimonials[0]?.id)}
                 className="flex items-center justify-between rounded-2xl border border-[#DAB96A]/40 bg-[#DAB96A]/15 p-4 text-left transition hover:bg-[#DAB96A] hover:text-[#0D0D10]"
               >
                 <div>
                   <div className="text-xs font-extrabold uppercase">Testimoni</div>
-                  <div className="text-sm font-bold">{VIDEO_TESTIMONIALS.length} Video</div>
+                  <div className="text-sm font-bold">{videoTestimonials.length} Video</div>
                 </div>
                 <Play className="h-6 w-6 fill-current" />
               </button>
@@ -703,10 +702,10 @@ export function HaramainBentoView({
               </span>
               <button
                 type="button"
-                onClick={() => onOpenVideo(VIDEO_TESTIMONIALS[0].id)}
+                onClick={() => onOpenVideo(videoTestimonials[0]?.id)}
                 className="text-xs font-bold text-[#0D0D10] underline"
               >
-                Putar Video ({VIDEO_TESTIMONIALS.length})
+                Putar Video ({videoTestimonials.length})
               </button>
             </div>
             <div className="mt-4 space-y-3">
