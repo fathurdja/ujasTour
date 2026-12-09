@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { X, Play, ExternalLink, Youtube, Instagram } from 'lucide-react';
+import { X, Play, ExternalLink, Youtube, Instagram, Music2 } from 'lucide-react';
 import { BRAND } from '../../data/ujastourData';
 import { useUjasContent } from '../../context/UjasContentContext';
 import { parseVideoUrl } from '../../utils/videoEmbed';
@@ -42,12 +42,16 @@ export function VideoLightboxModal({ isOpen, initialVideoId, onClose }) {
             <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#F9B405]">
               {parsed.platform === 'instagram' ? (
                 <Instagram className="h-3.5 w-3.5" />
+              ) : parsed.platform === 'tiktok' ? (
+                <Music2 className="h-3.5 w-3.5" />
               ) : (
                 <Youtube className="h-3.5 w-3.5" />
               )}
               {parsed.platform === 'instagram'
                 ? `Instagram · ${BRAND.instagram}`
-                : `YouTube Playlist · ${BRAND.youtube}`}
+                : parsed.platform === 'tiktok'
+                  ? 'TikTok Video · UJAS TOUR'
+                  : `YouTube Playlist · ${BRAND.youtube}`}
             </span>
             <h3 className="mt-0.5 text-base font-bold sm:text-lg">{activeVideo.title}</h3>
           </div>
@@ -86,6 +90,17 @@ export function VideoLightboxModal({ isOpen, initialVideoId, onClose }) {
                   className="h-[420px] w-full border-0 bg-white"
                 />
               </div>
+            ) : parsed.platform === 'tiktok' && parsed.embedUrl ? (
+              <div className="mx-auto w-full max-w-[340px] overflow-hidden rounded-2xl border border-[#F9B405]/30 bg-[#150F06]">
+                <iframe
+                  key={parsed.embedUrl}
+                  src={parsed.embedUrl}
+                  title={activeVideo.title}
+                  allow="autoplay; encrypted-media"
+                  allowFullScreen
+                  className="h-[480px] w-full border-0 bg-[#150F06]"
+                />
+              </div>
             ) : parsed.platform === 'video' && parsed.embedUrl ? (
               <video
                 key={parsed.embedUrl}
@@ -101,6 +116,7 @@ export function VideoLightboxModal({ isOpen, initialVideoId, onClose }) {
                   <Play className="ml-1 h-7 w-7 fill-current" />
                 </div>
                 <div className="text-xs font-semibold uppercase tracking-widest text-[#F9B405]">
+                  {parsed.platform === 'tiktok' ? 'TikTok · ' : ''}
                   Asal Jamaah: {activeVideo.region} · Durasi {activeVideo.duration}
                 </div>
                 <p className="mt-2 max-w-md text-base font-bold text-white">
@@ -112,7 +128,7 @@ export function VideoLightboxModal({ isOpen, initialVideoId, onClose }) {
                   rel="noreferrer"
                   className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#F9B405] px-5 py-2.5 text-xs font-bold text-[#1C1409] transition hover:bg-[#9C6F00] hover:text-white"
                 >
-                  Tonton Video Lengkap
+                  {parsed.platform === 'tiktok' ? 'Buka Video di TikTok' : 'Tonton Video Lengkap'}
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               </div>
@@ -136,7 +152,7 @@ export function VideoLightboxModal({ isOpen, initialVideoId, onClose }) {
           </div>
 
           {/* Playlist Selector */}
-          <div className="max-h-72 overflow-y-auto border-t border-white/10 p-4 lg:col-span-2 lg:max-h-[460px] lg:border-l lg:border-t-0">
+          <div className="max-h-72 overflow-y-auto border-t border-white/10 p-4 lg:col-span-2 lg:max-h-[480px] lg:border-l lg:border-t-0">
             <div className="mb-3 text-xs font-bold uppercase tracking-wider text-white/60">
               Pilih Testimoni ({videoTestimonials.length})
             </div>
@@ -170,6 +186,7 @@ export function VideoLightboxModal({ isOpen, initialVideoId, onClose }) {
                         {vid.region} · {vid.duration || 'Video'}
                         {vInfo.platform === 'instagram' && ' · IG'}
                         {vInfo.platform === 'youtube' && ' · YT'}
+                        {vInfo.platform === 'tiktok' && ' · TikTok'}
                       </div>
                     </div>
                   </button>

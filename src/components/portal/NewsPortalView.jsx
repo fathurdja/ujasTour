@@ -529,10 +529,11 @@ export function NewsPortalView({ onBackToSite }) {
                             </a>
                           )}
                         </div>
-                        {vid.isLocalFile && (
+                        {(vid.isLocalFile || vParsed.platform === 'video') && (
                           <video
                             src={vid.url}
                             controls
+                            playsInline
                             className="mt-3 max-h-64 w-full rounded-xl bg-[#150F06]"
                           />
                         )}
@@ -553,6 +554,16 @@ export function NewsPortalView({ onBackToSite }) {
                               title={vid.title}
                               allowFullScreen
                               className="h-96 w-full border-0"
+                            />
+                          </div>
+                        )}
+                        {!vid.isLocalFile && vParsed.platform === 'tiktok' && vParsed.embedUrl && (
+                          <div className="mx-auto mt-3 max-w-[320px] overflow-hidden rounded-xl bg-[#150F06]">
+                            <iframe
+                              src={vParsed.embedUrl}
+                              title={vid.title}
+                              allowFullScreen
+                              className="h-[460px] w-full border-0"
                             />
                           </div>
                         )}

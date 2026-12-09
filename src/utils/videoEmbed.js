@@ -1,11 +1,11 @@
 /**
- * Parse a YouTube, Instagram, or direct video URL into an embeddable player descriptor.
+ * Parse a YouTube, Instagram, TikTok, or direct video URL into an embeddable player descriptor.
  */
 export function parseVideoUrl(rawUrl) {
   const url = String(rawUrl || '').trim();
   if (!url) return { platform: 'none', embedUrl: null, originalUrl: '' };
 
-  // Direct MP4/WebM/MOV video
+  // Direct MP4/WebM/MOV video (including Vercel Blob CDN URLs or local blob preview)
   if (/\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(url) || url.startsWith('blob:')) {
     return { platform: 'video', embedUrl: url, originalUrl: url };
   }
@@ -58,6 +58,26 @@ export function parseVideoUrl(rawUrl) {
           originalUrl: url,
         };
       }
+    }
+
+    // TikTok patterns (/@user/video/ID, /embed/v2/ID, or shortlinks vt.tiktok.com / vm.tiktok.com)
+    if (host.includes('tiktok.com')) {
+      const match = parsed.pathname.match(/\/video\/(\d+)/);
+      const videoId = match?.[1] || null;
+      if (videoId) {
+        return {
+          platform: 'tiktok',
+          videoId,
+          embedUrl: `https://www.tiktok.com/embed/v2/${videoId}`,
+          originalUrl: url,
+        };
+      }
+      return {
+        platform: 'tiktok',
+        videoId: null,
+        embedUrl: null,
+        originalUrl: url,
+      };
     }
   } catch {
     return { platform: 'external', embedUrl: null, originalUrl: url };

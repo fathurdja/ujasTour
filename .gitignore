@@ -8,6 +8,9 @@ dist-ssr/
 # Vercel local config
 .vercel/
 
+# Local test archives (not pushed to GitHub)
+brosur/
+
 # Logs
 *.log
 npm-debug.log*

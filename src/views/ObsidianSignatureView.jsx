@@ -61,23 +61,25 @@ export function ObsidianSignatureView({
     { value: metrics.amanahPercent, suffix: '%', label: 'Komitmen NYATA Amanah' },
   ];
 
-  const bestPackages = [
-    packages.find((p) => p.id === 'umrah-thaif') || packages[0],
-    packages.find((p) => p.id === 'umrah-bahagia') || packages[1],
-    packages.find((p) => p.id === 'wisata-religi') || packages[2],
-  ].filter(Boolean);
-
   const defaultPkgPhotos = [
     SITE_PHOTOS.nabawiUmbrellas,
     SITE_PHOTOS.kaabaNight,
     SITE_PHOTOS.qubaGrup184,
+    SITE_PHOTOS.bandaraNov2026,
+    SITE_PHOTOS.bandaraGrup198,
   ];
 
-  const pricingPackages = [
-    packages.find((p) => p.id === 'umrah-thaif') || packages[0],
-    packages.find((p) => p.id === 'haji-antri') || packages[2],
-    packages.find((p) => p.id === 'haji-langsung') || packages[3],
-  ].filter(Boolean);
+  const pricingPackages = Array.from(
+    new Set(
+      [
+        packages[0],
+        packages.find((p) => p.id === 'haji-antri') || packages[2] || packages[1],
+        packages.find((p) => p.featured) ||
+          packages.find((p) => p.category === 'Haji Khusus') ||
+          packages[packages.length - 1],
+      ].filter(Boolean)
+    )
+  ).slice(0, 3);
 
   const scrollToSection = (id) => {
     setMobileMenuOpen(false);
@@ -660,12 +662,20 @@ export function ObsidianSignatureView({
           </div>
 
           <div className="mt-11 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {bestPackages.map((pkg, idx) => {
+            {packages.map((pkg, idx) => {
               const dirs = ['left', 'down', 'right'];
-              const tabletSpan = idx === 2 ? 'md:col-span-2 lg:col-span-1' : '';
-              const coverSrc = pkg.brochureImage || defaultPkgPhotos[idx];
+              const tabletSpan =
+                packages.length % 2 === 1 && idx === packages.length - 1
+                  ? 'md:col-span-2 lg:col-span-1'
+                  : '';
+              const coverSrc = pkg.brochureImage || defaultPkgPhotos[idx % defaultPkgPhotos.length];
               return (
-                <Reveal key={pkg.id} direction={dirs[idx]} delay={idx * 90} className={tabletSpan}>
+                <Reveal
+                  key={pkg.id}
+                  direction={dirs[idx % dirs.length]}
+                  delay={(idx % 3) * 90}
+                  className={tabletSpan}
+                >
                   <article className="flex h-full flex-col rounded-[24px] border border-[#E8DEC9] bg-[#FAF7F0] p-5 shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl">
                     <div className="relative overflow-hidden rounded-[20px]">
                       {pkg.brochureImage ? (
@@ -677,7 +687,7 @@ export function ObsidianSignatureView({
                           <img
                             src={pkg.brochureImage}
                             alt={`Brosur ${pkg.title}`}
-                            className="h-48 w-full object-cover transition duration-300 group-hover:scale-105"
+                            className="h-56 w-full object-cover object-top transition duration-300 group-hover:scale-105"
                           />
                           <span className="absolute bottom-3 right-3 rounded-full bg-[#1C1409]/85 px-3 py-1 text-[11px] font-bold text-[#F9B405]">
                             Lihat Pamflet

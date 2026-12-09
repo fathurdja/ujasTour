@@ -1,4 +1,5 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { upload as blobClientUpload } from '@vercel/blob/client';
 import {
   PACKAGES,
   NEWS_ARTICLES,
@@ -9,6 +10,7 @@ import {
 } from '../data/ujastourData';
 
 const STORAGE_KEY = 'ujastour_cms_v2';
+export const ADMIN_TOKEN_SESSION_KEY = 'ujastour_admin_token';
 
 const UjasContentContext = createContext(null);
 
@@ -23,7 +25,21 @@ function getDefaultState() {
   };
 }
 
-function loadInitialState() {
+function normalizeState(parsed) {
+  return {
+    packages: Array.isArray(parsed?.packages) && parsed.packages.length ? parsed.packages : PACKAGES,
+    metrics: parsed?.metrics || INITIAL_METRICS,
+    news: Array.isArray(parsed?.news) ? parsed.news : NEWS_ARTICLES,
+    articles: Array.isArray(parsed?.articles) ? parsed.articles : INITIAL_ARTICLES,
+    groupDocs: Array.isArray(parsed?.groupDocs) ? parsed.groupDocs : INITIAL_GROUP_DOCS,
+    videoTestimonials:
+      Array.isArray(parsed?.videoTestimonials) && parsed.videoTestimonials.length
+        ? parsed.videoTestimonials
+        : VIDEO_TESTIMONIALS,
+  };
+}
+
+function loadLocalFallbackState() {
   if (typeof window === 'undefined') {
     return getDefaultState();
   }
@@ -32,24 +48,13 @@ function loadInitialState() {
     if (!raw) {
       return getDefaultState();
     }
-    const parsed = JSON.parse(raw);
-    return {
-      packages: Array.isArray(parsed.packages) && parsed.packages.length ? parsed.packages : PACKAGES,
-      metrics: parsed.metrics || INITIAL_METRICS,
-      news: Array.isArray(parsed.news) ? parsed.news : NEWS_ARTICLES,
-      articles: Array.isArray(parsed.articles) ? parsed.articles : INITIAL_ARTICLES,
-      groupDocs: Array.isArray(parsed.groupDocs) ? parsed.groupDocs : INITIAL_GROUP_DOCS,
-      videoTestimonials:
-        Array.isArray(parsed.videoTestimonials) && parsed.videoTestimonials.length
-          ? parsed.videoTestimonials
-          : VIDEO_TESTIMONIALS,
-    };
+    return normalizeState(JSON.parse(raw));
   } catch {
     return getDefaultState();
   }
 }
 
-export function compressImageFile(file, maxWidth = 960, quality = 0.78) {
+export function compressImageFile(file, maxWidth = 1280, quality = 0.82) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = (ev) => {
@@ -71,14 +76,56 @@ export function compressImageFile(file, maxWidth = 960, quality = 0.78) {
   });
 }
 
-export function UjasContentProvider({ children }) {
-  const [state, setState] = useState(loadInitialState);
+function getSessionAdminToken() {
+  if (typeof window === 'undefined') return '';
+  return window.sessionStorage.getItem(ADMIN_TOKEN_SESSION_KEY) || '';
+}
 
+export function UjasContentProvider({ children }) {
+  const [state, setState] = useState(loadLocalFallbackState);
+  const [storageStatus, setStorageStatus] = useState('checking'); // 'checking' | 'connected' | 'local'
+  const [syncStatus, setSyncStatus] = useState('idle'); // 'idle' | 'saving' | 'saved' | 'error'
+  const [lastSyncedAt, setLastSyncedAt] = useState(null);
+  const syncTimerRef = useRef(null);
+  const stateRef = useRef(state);
+  stateRef.current = state;
+
+  // Hydrate shared state from Vercel Blob CMS API on load
+  useEffect(() => {
+    let cancelled = false;
+    async function hydrateFromCloud() {
+      try {
+        const resp = await fetch('/api/cms', { cache: 'no-store' });
+        if (!resp.ok) {
+          if (!cancelled) setStorageStatus('local');
+          return;
+        }
+        const data = await resp.json();
+        if (cancelled) return;
+        if (data?.connected) {
+          setStorageStatus('connected');
+          if (data.updatedAt) setLastSyncedAt(data.updatedAt);
+          if (data.seeded && data.state) {
+            setState(normalizeState(data.state));
+          }
+        } else {
+          setStorageStatus('local');
+        }
+      } catch {
+        if (!cancelled) setStorageStatus('local');
+      }
+    }
+    hydrateFromCloud();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // Persist local cache immediately on every change
   useEffect(() => {
     try {
       const serializable = {
         ...state,
-        // Strip transient blob: URLs before saving to localStorage
         groupDocs: state.groupDocs.map((g) => ({
           ...g,
           videos: (g.videos || []).filter((v) => !String(v.url || '').startsWith('blob:')),
@@ -90,36 +137,156 @@ export function UjasContentProvider({ children }) {
     }
   }, [state]);
 
+  const pushStateToCloud = useCallback(async (nextState) => {
+    const token = getSessionAdminToken();
+    if (!token) return false;
+
+    const cleanState = {
+      ...nextState,
+      groupDocs: nextState.groupDocs.map((g) => ({
+        ...g,
+        videos: (g.videos || []).filter((v) => !String(v.url || '').startsWith('blob:')),
+      })),
+    };
+
+    setSyncStatus('saving');
+    try {
+      const resp = await fetch('/api/cms', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-admin-token': token,
+        },
+        body: JSON.stringify({ state: cleanState }),
+      });
+      if (!resp.ok) {
+        setSyncStatus('error');
+        return false;
+      }
+      const data = await resp.json();
+      setStorageStatus('connected');
+      setSyncStatus('saved');
+      setLastSyncedAt(data.updatedAt || new Date().toISOString());
+      return true;
+    } catch {
+      setSyncStatus('error');
+      return false;
+    }
+  }, []);
+
+  const scheduleCloudSync = useCallback(
+    (nextState, immediate = false) => {
+      if (syncTimerRef.current) clearTimeout(syncTimerRef.current);
+      if (immediate) {
+        pushStateToCloud(nextState);
+      } else {
+        syncTimerRef.current = setTimeout(() => {
+          pushStateToCloud(stateRef.current);
+        }, 650);
+      }
+    },
+    [pushStateToCloud],
+  );
+
+  /**
+   * Upload image or video file directly to Vercel Blob CDN when connected,
+   * falling back safely to compressed dataURL (image) or local object URL (video) if offline.
+   */
+  const uploadMediaFile = useCallback(async (file, folder = 'media') => {
+    const token = getSessionAdminToken();
+    const safeFileName = (file?.name || `file-${Date.now()}`).replace(/[^a-zA-Z0-9._-]/g, '-');
+    const pathname = `${folder}/${safeFileName}`;
+
+    if (token) {
+      // 1. Primary path: Direct browser -> Vercel Blob client upload (supports videos & large brochures)
+      try {
+        const blob = await blobClientUpload(pathname, file, {
+          access: 'public',
+          handleUploadUrl: '/api/blob-token',
+          headers: {
+            'x-admin-token': token,
+          },
+        });
+        setStorageStatus('connected');
+        return { url: blob.url, source: 'vercel-blob' };
+      } catch {
+        // 2. Fallback path: Direct upload via serverless /api/upload for smaller files (< 4.5 MB)
+        if (file.size <= 4.2 * 1024 * 1024) {
+          try {
+            const resp = await fetch(
+              `/api/upload?filename=${encodeURIComponent(safeFileName)}&folder=${encodeURIComponent(folder)}`,
+              {
+                method: 'POST',
+                headers: {
+                  'x-admin-token': token,
+                  'Content-Type': file.type || 'application/octet-stream',
+                },
+                body: file,
+              },
+            );
+            if (resp.ok) {
+              const data = await resp.json();
+              if (data?.url) {
+                setStorageStatus('connected');
+                return { url: data.url, source: 'vercel-blob' };
+              }
+            }
+          } catch {
+            // Ignore and fall back to local preview below
+          }
+        }
+      }
+    }
+
+    // Offline / local dev fallback
+    if (file.type.startsWith('image/')) {
+      const dataUrl = await compressImageFile(file, 1280, 0.84);
+      return { url: dataUrl, source: 'local-fallback' };
+    }
+    return { url: URL.createObjectURL(file), source: 'local-blob' };
+  }, []);
+
+  const updateAndSync = useCallback(
+    (updater, immediate = true) => {
+      setState((prev) => {
+        const next = updater(prev);
+        scheduleCloudSync(next, immediate);
+        return next;
+      });
+    },
+    [scheduleCloudSync],
+  );
+
   const addNews = (item) => {
-    setState((prev) => ({
+    updateAndSync((prev) => ({
       ...prev,
       news: [{ ...item, id: `news-${Date.now()}` }, ...prev.news],
     }));
   };
 
   const deleteNews = (id) => {
-    setState((prev) => ({
+    updateAndSync((prev) => ({
       ...prev,
       news: prev.news.filter((n) => n.id !== id),
     }));
   };
 
   const addArticle = (item) => {
-    setState((prev) => ({
+    updateAndSync((prev) => ({
       ...prev,
       articles: [{ ...item, id: `art-${Date.now()}` }, ...prev.articles],
     }));
   };
 
   const deleteArticle = (id) => {
-    setState((prev) => ({
+    updateAndSync((prev) => ({
       ...prev,
       articles: prev.articles.filter((a) => a.id !== id),
     }));
   };
 
   const addGroupDoc = (group) => {
-    setState((prev) => ({
+    updateAndSync((prev) => ({
       ...prev,
       groupDocs: [{ ...group, id: `grp-${Date.now()}` }, ...prev.groupDocs],
       metrics: group.incrementMetrics
@@ -133,63 +300,75 @@ export function UjasContentProvider({ children }) {
   };
 
   const deleteGroupDoc = (id) => {
-    setState((prev) => ({
+    updateAndSync((prev) => ({
       ...prev,
       groupDocs: prev.groupDocs.filter((g) => g.id !== id),
     }));
   };
 
-  const updatePackage = (id, patch) => {
-    setState((prev) => ({
-      ...prev,
-      packages: prev.packages.map((p) => (p.id === id ? { ...p, ...patch } : p)),
-    }));
+  const updatePackage = (id, patch, immediate = false) => {
+    updateAndSync(
+      (prev) => ({
+        ...prev,
+        packages: prev.packages.map((p) => (p.id === id ? { ...p, ...patch } : p)),
+      }),
+      immediate,
+    );
   };
 
   const addPackage = (newPkg) => {
-    setState((prev) => ({
+    updateAndSync((prev) => ({
       ...prev,
-      packages: [...prev.packages, { ...newPkg, id: `pkg-${Date.now()}` }],
+      packages: [...prev.packages, { ...newPkg, id: newPkg.id || `pkg-${Date.now()}` }],
     }));
   };
 
   const deletePackage = (id) => {
-    setState((prev) => ({
+    updateAndSync((prev) => ({
       ...prev,
       packages: prev.packages.filter((p) => p.id !== id),
     }));
   };
 
   const updateMetrics = (patch) => {
-    setState((prev) => ({
+    updateAndSync((prev) => ({
       ...prev,
       metrics: { ...prev.metrics, ...patch },
     }));
   };
 
   const addVideoTestimonial = (item) => {
-    setState((prev) => ({
+    updateAndSync((prev) => ({
       ...prev,
       videoTestimonials: [{ ...item, id: `vid-${Date.now()}` }, ...prev.videoTestimonials],
     }));
   };
 
   const deleteVideoTestimonial = (id) => {
-    setState((prev) => ({
+    updateAndSync((prev) => ({
       ...prev,
       videoTestimonials: prev.videoTestimonials.filter((v) => v.id !== id),
     }));
   };
 
   const resetToDefaults = () => {
-    window.localStorage.removeItem(STORAGE_KEY);
-    setState(getDefaultState());
+    if (typeof window !== 'undefined') {
+      window.localStorage.removeItem(STORAGE_KEY);
+    }
+    const defaults = getDefaultState();
+    setState(defaults);
+    pushStateToCloud(defaults);
   };
 
   return (
     <UjasContentContext.Provider
       value={{
         ...state,
+        storageStatus,
+        syncStatus,
+        lastSyncedAt,
+        uploadMediaFile,
+        syncNow: () => pushStateToCloud(stateRef.current),
         addNews,
         deleteNews,
         addArticle,

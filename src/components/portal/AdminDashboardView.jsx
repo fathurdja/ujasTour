@@ -22,10 +22,12 @@ import {
   LogOut,
   X,
   Play,
+  Cloud,
+  RefreshCw,
 } from 'lucide-react';
 import {
+  ADMIN_TOKEN_SESSION_KEY,
   useUjasContent,
-  compressImageFile,
 } from '../../context/UjasContentContext';
 import { BrandLogo } from '../shared/BrandMark';
 import { parseVideoUrl } from '../../utils/videoEmbed';
@@ -36,7 +38,7 @@ const ADMIN_PASS = import.meta.env.VITE_ADMIN_PASS || 'UJAS2026NYATA';
 
 const ADMIN_TABS = [
   { id: 'groups', label: 'Dokumentasi Grup (Foto & Video)', icon: Camera },
-  { id: 'videos', label: 'Testimoni Video (YouTube / IG)', icon: Video },
+  { id: 'videos', label: 'Testimoni Video (YT / IG / TikTok)', icon: Video },
   { id: 'news', label: 'Post Berita', icon: Newspaper },
   { id: 'articles', label: 'Post Artikel', icon: BookOpen },
   { id: 'dynamic', label: 'Paket Umroh & Statistik Jamaah', icon: Package },
@@ -48,7 +50,10 @@ const VIDEO_EXT_RE = /\.(mp4|webm|mov|m4v|mkv|avi)$/i;
 export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
   const [authenticated, setAuthenticated] = useState(() => {
     if (typeof window === 'undefined') return false;
-    return window.sessionStorage.getItem(AUTH_SESSION_KEY) === 'true';
+    return (
+      window.sessionStorage.getItem(AUTH_SESSION_KEY) === 'true' &&
+      Boolean(window.sessionStorage.getItem(ADMIN_TOKEN_SESSION_KEY))
+    );
   });
   const [loginUser, setLoginUser] = useState('');
   const [loginPass, setLoginPass] = useState('');
@@ -62,6 +67,10 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
     articles,
     groupDocs,
     videoTestimonials,
+    storageStatus,
+    syncStatus,
+    uploadMediaFile,
+    syncNow,
     addNews,
     deleteNews,
     addArticle,
@@ -79,6 +88,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
 
   const [activeTab, setActiveTab] = useState('groups');
   const [toast, setToast] = useState('');
+  const [uploadingState, setUploadingState] = useState('');
 
   // Group Documentation Form State
   const [groupForm, setGroupForm] = useState({
@@ -163,6 +173,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
     e.preventDefault();
     if (loginUser.trim() === ADMIN_USER && loginPass === ADMIN_PASS) {
       window.sessionStorage.setItem(AUTH_SESSION_KEY, 'true');
+      window.sessionStorage.setItem(ADMIN_TOKEN_SESSION_KEY, loginPass);
       setAuthenticated(true);
       setLoginError('');
     } else {
@@ -172,6 +183,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
 
   const handleLogout = () => {
     window.sessionStorage.removeItem(AUTH_SESSION_KEY);
+    window.sessionStorage.removeItem(ADMIN_TOKEN_SESSION_KEY);
     setAuthenticated(false);
     setLoginPass('');
   };
@@ -277,25 +289,47 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
 
   const handleGroupPhotosUpload = async (e) => {
     const files = Array.from(e.target.files || []);
-    const compressed = await Promise.all(
-      files.map(async (file, i) => ({
-        id: `ph-${Date.now()}-${i}`,
-        url: await compressImageFile(file),
-        caption: file.name,
-      }))
-    );
-    setGroupPhotos((prev) => [...prev, ...compressed]);
+    if (!files.length) return;
+    setUploadingState(`Mengunggah ${files.length} foto ke Vercel Blob Storage...`);
+    try {
+      const uploaded = await Promise.all(
+        files.map(async (file, i) => {
+          const res = await uploadMediaFile(file, 'groups/photos');
+          return {
+            id: `ph-${Date.now()}-${i}`,
+            url: res.url,
+            caption: file.name,
+          };
+        })
+      );
+      setGroupPhotos((prev) => [...prev, ...uploaded]);
+      notify(`${uploaded.length} foto grup diunggah ke storage.`);
+    } finally {
+      setUploadingState('');
+    }
   };
 
-  const handleGroupVideoFileUpload = (e) => {
+  const handleGroupVideoFileUpload = async (e) => {
     const files = Array.from(e.target.files || []);
-    const mapped = files.map((file, i) => ({
-      id: `vid-local-${Date.now()}-${i}`,
-      title: file.name,
-      url: URL.createObjectURL(file),
-      isLocalFile: true,
-    }));
-    setGroupLocalVideos((prev) => [...prev, ...mapped]);
+    if (!files.length) return;
+    setUploadingState(`Mengunggah ${files.length} video ke Vercel Blob Storage...`);
+    try {
+      const mapped = await Promise.all(
+        files.map(async (file, i) => {
+          const res = await uploadMediaFile(file, 'groups/videos');
+          return {
+            id: `vid-blob-${Date.now()}-${i}`,
+            title: file.name,
+            url: res.url,
+            isLocalFile: res.source === 'local-blob',
+          };
+        })
+      );
+      setGroupLocalVideos((prev) => [...prev, ...mapped]);
+      notify(`${mapped.length} file video berhasil diunggah.`);
+    } finally {
+      setUploadingState('');
+    }
   };
 
   const handleGroupFolderUpload = async (e) => {
@@ -304,6 +338,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
 
     const firstRel = files[0].webkitRelativePath || '';
     const folderName = firstRel.includes('/') ? firstRel.split('/')[0] : 'Folder Terpilih';
+    const folderSlug = folderName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
     const imageFiles = files.filter(
       (f) => f.type.startsWith('image/') || IMAGE_EXT_RE.test(f.name)
@@ -312,30 +347,46 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
       (f) => f.type.startsWith('video/') || VIDEO_EXT_RE.test(f.name)
     );
 
-    const compressedImages = await Promise.all(
-      imageFiles.map(async (file, idx) => ({
-        id: `ph-dir-${Date.now()}-${idx}`,
-        url: await compressImageFile(file),
-        caption: file.webkitRelativePath || file.name,
-      }))
+    setUploadingState(
+      `Mengunggah folder "${folderName}" (${imageFiles.length} foto, ${videoFiles.length} video) ke Vercel Blob...`
     );
 
-    const mappedVideos = videoFiles.map((file, idx) => ({
-      id: `vid-dir-${Date.now()}-${idx}`,
-      title: file.webkitRelativePath || file.name,
-      url: URL.createObjectURL(file),
-      isLocalFile: true,
-    }));
+    try {
+      const uploadedImages = await Promise.all(
+        imageFiles.map(async (file, idx) => {
+          const res = await uploadMediaFile(file, `groups/${folderSlug}/photos`);
+          return {
+            id: `ph-dir-${Date.now()}-${idx}`,
+            url: res.url,
+            caption: file.webkitRelativePath || file.name,
+          };
+        })
+      );
 
-    setGroupPhotos((prev) => [...prev, ...compressedImages]);
-    setGroupLocalVideos((prev) => [...prev, ...mappedVideos]);
-    if (!groupForm.groupCode.trim() && folderName) {
-      setGroupForm((prev) => ({ ...prev, groupCode: folderName }));
+      const uploadedVideos = await Promise.all(
+        videoFiles.map(async (file, idx) => {
+          const res = await uploadMediaFile(file, `groups/${folderSlug}/videos`);
+          return {
+            id: `vid-dir-${Date.now()}-${idx}`,
+            title: file.webkitRelativePath || file.name,
+            url: res.url,
+            isLocalFile: res.source === 'local-blob',
+          };
+        })
+      );
+
+      setGroupPhotos((prev) => [...prev, ...uploadedImages]);
+      setGroupLocalVideos((prev) => [...prev, ...uploadedVideos]);
+      if (!groupForm.groupCode.trim() && folderName) {
+        setGroupForm((prev) => ({ ...prev, groupCode: folderName }));
+      }
+      setFolderSummary(
+        `Folder "${folderName}" selesai diunggah ke storage: ${uploadedImages.length} Foto & ${uploadedVideos.length} Video.`
+      );
+      notify(`Folder "${folderName}" diunggah (${uploadedImages.length} foto, ${uploadedVideos.length} video)!`);
+    } finally {
+      setUploadingState('');
     }
-    setFolderSummary(
-      `Folder "${folderName}" dimuat: ${compressedImages.length} Foto & ${mappedVideos.length} Video siap diunggah.`
-    );
-    notify(`Folder "${folderName}" berhasil dibaca (${compressedImages.length} foto, ${mappedVideos.length} video)!`);
   };
 
   const handleSubmitGroup = (e) => {
@@ -381,11 +432,17 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
     notify('Dokumentasi grup keberangkatan berhasil dipublikasikan ke Portal!');
   };
 
-  const handleCoverUpload = async (e, setter) => {
+  const handleCoverUpload = async (e, setter, folder = 'covers') => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const dataUrl = await compressImageFile(file);
-    setter((prev) => ({ ...prev, coverImage: dataUrl }));
+    setUploadingState(`Mengunggah cover "${file.name}" ke storage...`);
+    try {
+      const res = await uploadMediaFile(file, folder);
+      setter((prev) => ({ ...prev, coverImage: res.url }));
+      notify('Gambar cover berhasil diunggah ke storage!');
+    } finally {
+      setUploadingState('');
+    }
   };
 
   const handleSubmitNews = (e) => {
@@ -496,16 +553,31 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
   const handlePackageBrochureUpload = async (pkgId, e) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const dataUrl = await compressImageFile(file, 1280, 0.84);
-    updatePackage(pkgId, { brochureImage: dataUrl });
-    notify('Brosur / pamflet paket berhasil diunggah & tampil di website!');
+    setUploadingState(`Mengunggah brosur "${file.name}" ke Vercel Blob...`);
+    try {
+      const res = await uploadMediaFile(file, 'brochures');
+      updatePackage(pkgId, { brochureImage: res.url }, true);
+      notify(
+        res.source === 'vercel-blob'
+          ? 'Brosur diunggah ke Vercel Blob & tampil di website!'
+          : 'Brosur diunggah & tampil di website!',
+      );
+    } finally {
+      setUploadingState('');
+    }
   };
 
   const handleNewPkgBrochureUpload = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const dataUrl = await compressImageFile(file, 1280, 0.84);
-    setNewPkgForm((prev) => ({ ...prev, brochureImage: dataUrl }));
+    setUploadingState(`Mengunggah pamflet "${file.name}" ke storage...`);
+    try {
+      const res = await uploadMediaFile(file, 'brochures');
+      setNewPkgForm((prev) => ({ ...prev, brochureImage: res.url }));
+      notify('Pamflet paket baru berhasil diunggah ke storage!');
+    } finally {
+      setUploadingState('');
+    }
   };
 
   return (
@@ -526,6 +598,33 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={syncNow}
+              title="Sinkronkan ulang CMS dengan Vercel Blob Storage"
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-bold transition ${
+                storageStatus === 'connected'
+                  ? 'border-emerald-400/40 bg-emerald-500/15 text-emerald-200 hover:bg-emerald-500/25'
+                  : 'border-amber-400/40 bg-amber-500/15 text-amber-200'
+              }`}
+            >
+              {syncStatus === 'saving' || uploadingState ? (
+                <RefreshCw className="h-3.5 w-3.5 animate-spin" />
+              ) : (
+                <Cloud className="h-3.5 w-3.5" />
+              )}
+              <span className="hidden md:inline">
+                {uploadingState
+                  ? 'Mengunggah...'
+                  : syncStatus === 'saving'
+                    ? 'Menyimpan ke Blob...'
+                    : syncStatus === 'error'
+                      ? 'Gagal Sinkron'
+                      : storageStatus === 'connected'
+                        ? 'Vercel Blob Terhubung'
+                        : 'Mode Lokal'}
+              </span>
+            </button>
             <button
               type="button"
               onClick={onOpenPortal}
@@ -554,7 +653,13 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
         </div>
       </header>
 
-      {/* Toast Notification */}
+      {/* Toast Notification & Active Upload Banner */}
+      {uploadingState && (
+        <div className="fixed bottom-16 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full bg-[#9C6F00] px-5 py-2.5 text-xs font-bold text-white shadow-2xl">
+          <RefreshCw className="h-3.5 w-3.5 animate-spin" />
+          <span>{uploadingState}</span>
+        </div>
+      )}
       {toast && (
         <div className="fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full bg-[#1C1409] px-5 py-3 text-xs font-bold text-[#F9B405] shadow-2xl ring-1 ring-[#F9B405]">
           <CheckCircle2 className="h-4 w-4" />
@@ -867,7 +972,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                     onChange={(e) =>
                       setGroupForm({ ...groupForm, videoUrl: e.target.value })
                     }
-                    placeholder="Link YouTube / Video URL (opsional)"
+                    placeholder="Link YouTube / Instagram / TikTok (opsional)"
                     className="rounded-xl border border-black/15 bg-white px-3 py-2 text-xs"
                   />
                 </div>
@@ -1020,7 +1125,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                   <input
                     type="file"
                     accept="image/*"
-                    onChange={(e) => handleCoverUpload(e, setNewsForm)}
+                    onChange={(e) => handleCoverUpload(e, setNewsForm, 'news')}
                     className="hidden"
                   />
                 </label>
@@ -1156,7 +1261,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                   <input
                     type="file"
                     accept="image/*"
-                    onChange={(e) => handleCoverUpload(e, setArticleForm)}
+                    onChange={(e) => handleCoverUpload(e, setArticleForm, 'articles')}
                     className="hidden"
                   />
                 </label>
@@ -1344,6 +1449,42 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                               updatePackage(pkg.id, { quotaBadge: e.target.value })
                             }
                             className="w-full rounded-lg border border-black/15 bg-white px-3 py-1.5 text-xs"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="mt-2.5 grid gap-3 sm:grid-cols-3">
+                        <div>
+                          <label className="mb-1 block text-[11px] font-bold text-[#5C4E3C]">
+                            Maskapai
+                          </label>
+                          <input
+                            value={pkg.airline}
+                            onChange={(e) => updatePackage(pkg.id, { airline: e.target.value })}
+                            className="w-full rounded-lg border border-black/15 bg-white px-3 py-1.5 text-xs"
+                          />
+                        </div>
+                        <div>
+                          <label className="mb-1 block text-[11px] font-bold text-[#5C4E3C]">
+                            Durasi / Program
+                          </label>
+                          <input
+                            value={pkg.duration}
+                            onChange={(e) => updatePackage(pkg.id, { duration: e.target.value })}
+                            className="w-full rounded-lg border border-black/15 bg-white px-3 py-1.5 text-xs"
+                          />
+                        </div>
+                        <div>
+                          <label className="mb-1 block text-[11px] font-bold text-[#5C4E3C]">
+                            Nominal Mulai (Angka Estimator)
+                          </label>
+                          <input
+                            type="number"
+                            value={pkg.startingPriceNum}
+                            onChange={(e) =>
+                              updatePackage(pkg.id, { startingPriceNum: Number(e.target.value || 0) })
+                            }
+                            className="w-full rounded-lg border border-black/15 bg-white px-3 py-1.5 text-xs font-semibold"
                           />
                         </div>
                       </div>
@@ -1551,7 +1692,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
           </div>
         )}
 
-        {/* TAB 5: TESTIMONI VIDEO (YOUTUBE / INSTAGRAM) */}
+        {/* TAB 5: TESTIMONI VIDEO (YOUTUBE / INSTAGRAM / TIKTOK) */}
         {activeTab === 'videos' && (
           <div className="grid gap-6 lg:grid-cols-12">
             <form
@@ -1559,30 +1700,32 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
               className="space-y-4 rounded-3xl border border-black/10 bg-white p-6 lg:col-span-6"
             >
               <h2 className="text-xl font-extrabold">
-                Tambah Video Testimoni (Link YouTube / Instagram)
+                Tambah Video Testimoni (YouTube / Instagram / TikTok)
               </h2>
               <p className="text-xs text-[#5C4E3C]">
-                Cukup tempelkan tautan YouTube (Watch / Shorts / youtu.be) atau Instagram (Reels /
-                Post). Sistem otomatis mengubahnya menjadi pemutar video yang langsung bisa
-                diputar di website.
+                Tempelkan tautan YouTube (Watch / Shorts / youtu.be), Instagram (Reels / Post),
+                atau TikTok (<code>tiktok.com/@akun/video/...</code> / shortlink). Sistem otomatis
+                mengubahnya menjadi pemutar video di website.
               </p>
 
               <div>
                 <label className="mb-1 block text-xs font-bold text-[#9C6F00]">
-                  Link Video YouTube atau Instagram *
+                  Link Video YouTube, Instagram, atau TikTok *
                 </label>
                 <input
                   required
                   type="url"
                   value={videoForm.videoUrl}
                   onChange={(e) => setVideoForm({ ...videoForm, videoUrl: e.target.value })}
-                  placeholder="https://www.youtube.com/watch?v=... atau https://www.instagram.com/reel/..."
+                  placeholder="https://www.youtube.com/watch?v=... | https://www.instagram.com/reel/... | https://www.tiktok.com/@.../video/..."
                   className="w-full rounded-xl border border-black/15 bg-[#FAFAFA] px-3.5 py-2.5 text-sm"
                 />
                 {videoForm.videoUrl.trim() && (
                   <div
                     className={`mt-2 rounded-xl px-3 py-2 text-xs font-bold ${
-                      detectedVideo.platform === 'youtube' || detectedVideo.platform === 'instagram'
+                      detectedVideo.platform === 'youtube' ||
+                      detectedVideo.platform === 'instagram' ||
+                      (detectedVideo.platform === 'tiktok' && detectedVideo.embedUrl)
                         ? 'bg-emerald-50 text-emerald-800'
                         : 'bg-amber-50 text-amber-800'
                     }`}
@@ -1591,8 +1734,13 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                       'Terdeteksi: YouTube Embed (Siap Autoplay di Modal Website) ✓'}
                     {detectedVideo.platform === 'instagram' &&
                       'Terdeteksi: Instagram Reels / Post Embed (Siap Diputar di Website) ✓'}
+                    {detectedVideo.platform === 'tiktok' &&
+                      (detectedVideo.embedUrl
+                        ? 'Terdeteksi: TikTok Video Embed (Siap Diputar di Modal Website) ✓'
+                        : 'Terdeteksi: Link TikTok — disarankan link penuh /@user/video/ID untuk pemutar inline (atau dibuka via tombol).')}
                     {detectedVideo.platform !== 'youtube' &&
                       detectedVideo.platform !== 'instagram' &&
+                      detectedVideo.platform !== 'tiktok' &&
                       'Format link eksternal — akan dibuka lewat tombol tautan video.'}
                   </div>
                 )}
@@ -1660,8 +1808,10 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                           {info.platform === 'instagram'
                             ? 'Instagram'
                             : info.platform === 'youtube'
-                            ? 'YouTube'
-                            : 'Link'}
+                              ? 'YouTube'
+                              : info.platform === 'tiktok'
+                                ? 'TikTok'
+                                : 'Link'}
                         </span>
                         <span>
                           {vid.region} · {vid.duration}
