@@ -308,7 +308,15 @@ export default function ProfileStructureSlide({
                       {member.role}
                     </p>
                   </div>
-                  <p className="mt-2.5 text-sm font-bold leading-snug">{member.name}</p>
+                  {Array.isArray(member.names) && member.names.length > 0 ? (
+                    <div className="mt-2.5 space-y-1 text-sm font-bold leading-snug">
+                      {member.names.map((personName) => (
+                        <p key={personName}>{personName}</p>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="mt-2.5 text-sm font-bold leading-snug">{member.name}</p>
+                  )}
                 </div>
               </div>
             ))}

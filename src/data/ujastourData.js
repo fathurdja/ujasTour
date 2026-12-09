@@ -250,7 +250,11 @@ export const LEADERSHIP = {
   ],
   team: [
     { name: 'Erna Dusra, S.I.Kom', role: 'Divisi Humas & Pemasaran' },
-    { name: 'Fadhil Thaufiq Thoriq Mutiara', role: 'Divisi Administrasi' },
+    {
+      name: 'Fadhil Thaufiq Thoriq, S.Sos. & Mutiara, S.M.',
+      names: ['Fadhil Thaufiq Thoriq, S.Sos.', 'Mutiara, S.M.'],
+      role: 'Divisi Administrasi',
+    },
     { name: 'Rasyikatul Jannah, SE', role: 'Divisi Keuangan' },
     { name: 'Fatahuddin, S.Sos', role: 'Divisi Tiket, Visa, Hotel & Transportasi' },
     { name: 'Harisal Habil, S.Pd.I', role: 'Divisi Handling & Layanan Ibadah' },
