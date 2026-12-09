@@ -51,7 +51,7 @@ function loadInitialState() {
   }
 }
 
-export function compressImageFile(file, maxWidth = 960) {
+export function compressImageFile(file, maxWidth = 960, quality = 0.78) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = (ev) => {
@@ -63,7 +63,7 @@ export function compressImageFile(file, maxWidth = 960) {
         canvas.height = Math.round(img.height * scale);
         const ctx = canvas.getContext('2d');
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        resolve(canvas.toDataURL('image/jpeg', 0.78));
+        resolve(canvas.toDataURL('image/jpeg', quality));
       };
       img.onerror = () => resolve(ev.target.result);
       img.src = ev.target.result;

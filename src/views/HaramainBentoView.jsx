@@ -34,6 +34,7 @@ import { RegistrationForm } from '../components/shared/RegistrationForm';
 
 export function HaramainBentoView({
   onOpenPackage,
+  onOpenBrochure,
   onOpenVideo,
   selectedFormPackage,
   onSelectFormPackage,
@@ -417,6 +418,22 @@ export function HaramainBentoView({
                     </div>
 
                     <h3 className="mt-4 text-xl font-extrabold">{pkg.title}</h3>
+                    {pkg.brochureImage && (
+                      <button
+                        type="button"
+                        onClick={() => onOpenBrochure && onOpenBrochure(pkg)}
+                        className="group relative mt-3 block w-full overflow-hidden rounded-2xl border border-current/15"
+                      >
+                        <img
+                          src={pkg.brochureImage}
+                          alt={`Brosur ${pkg.title}`}
+                          className="h-40 w-full object-cover transition duration-300 group-hover:scale-105"
+                        />
+                        <span className="absolute bottom-2 right-2 rounded-full bg-black/80 px-2.5 py-1 text-[10px] font-bold text-[#DAB96A]">
+                          Pamflet Resmi
+                        </span>
+                      </button>
+                    )}
                     <p
                       className={`mt-1.5 text-sm ${
                         dark ? 'text-white/75' : 'text-[#54595F]'
@@ -453,6 +470,19 @@ export function HaramainBentoView({
                       <div className="text-2xl font-extrabold">{pkg.startingPriceLabel}</div>
                     </div>
                     <div className="flex gap-2">
+                      {pkg.brochureImage && onOpenBrochure && (
+                        <button
+                          type="button"
+                          onClick={() => onOpenBrochure(pkg)}
+                          className={`inline-flex items-center rounded-xl border px-3 py-2.5 text-xs font-bold transition ${
+                            dark
+                              ? 'border-[#DAB96A]/45 text-[#DAB96A] hover:bg-white/10'
+                              : 'border-black/15 text-[#141414] hover:bg-[#F3F1EC]'
+                          }`}
+                        >
+                          Brosur
+                        </button>
+                      )}
                       <button
                         type="button"
                         onClick={() => onOpenPackage(pkg)}

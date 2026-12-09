@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { UjasContentProvider } from './context/UjasContentContext';
 import { ViewSwitcher, VIEW_OPTIONS } from './components/shared/ViewSwitcher';
 import { PackageDetailModal } from './components/shared/PackageDetailModal';
+import { BrochureLightboxModal } from './components/shared/BrochureLightboxModal';
 import { VideoLightboxModal } from './components/shared/VideoLightboxModal';
 import { FloatingWhatsApp } from './components/shared/FloatingWhatsApp';
 import { ObsidianSignatureView } from './views/ObsidianSignatureView';
@@ -28,6 +29,7 @@ function AppShell() {
   const [activeView, setActiveView] = useState(getInitialView);
   const [lastSiteView, setLastSiteView] = useState('obsidian');
   const [modalPackage, setModalPackage] = useState(null);
+  const [brochurePackage, setBrochurePackage] = useState(null);
   const [videoModalState, setVideoModalState] = useState({
     open: false,
     videoId: null,
@@ -83,6 +85,7 @@ function AppShell() {
       {activeView === 'obsidian' && (
         <ObsidianSignatureView
           onOpenPackage={setModalPackage}
+          onOpenBrochure={setBrochurePackage}
           onOpenVideo={handleOpenVideo}
           selectedFormPackage={selectedFormPackage}
           onSelectFormPackage={setSelectedFormPackage}
@@ -93,6 +96,7 @@ function AppShell() {
       {activeView === 'ivory' && (
         <IvorySanctuaryView
           onOpenPackage={setModalPackage}
+          onOpenBrochure={setBrochurePackage}
           onOpenVideo={handleOpenVideo}
           selectedFormPackage={selectedFormPackage}
           onSelectFormPackage={setSelectedFormPackage}
@@ -103,6 +107,7 @@ function AppShell() {
       {activeView === 'bento' && (
         <HaramainBentoView
           onOpenPackage={setModalPackage}
+          onOpenBrochure={setBrochurePackage}
           onOpenVideo={handleOpenVideo}
           selectedFormPackage={selectedFormPackage}
           onSelectFormPackage={setSelectedFormPackage}
@@ -125,6 +130,15 @@ function AppShell() {
         pkg={modalPackage}
         onClose={() => setModalPackage(null)}
         onSelectForForm={handleSelectForForm}
+        onOpenBrochure={(pkg) => {
+          setModalPackage(null);
+          setBrochurePackage(pkg);
+        }}
+      />
+
+      <BrochureLightboxModal
+        pkg={brochurePackage}
+        onClose={() => setBrochurePackage(null)}
       />
 
       <VideoLightboxModal

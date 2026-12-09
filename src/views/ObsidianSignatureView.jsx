@@ -38,6 +38,7 @@ import { RegistrationForm } from '../components/shared/RegistrationForm';
 
 export function ObsidianSignatureView({
   onOpenPackage,
+  onOpenBrochure,
   onOpenVideo,
   selectedFormPackage,
   onSelectFormPackage,
@@ -632,7 +633,24 @@ export function ObsidianSignatureView({
                 <Reveal key={pkg.id} direction={dirs[idx]} delay={idx * 90} className={tabletSpan}>
                   <article className="flex h-full flex-col rounded-[24px] border border-[#E8E2D5] bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl">
                     <div className="relative overflow-hidden rounded-[20px]">
-                      <HaramainArtwork variant={art} className="h-48 w-full" />
+                      {pkg.brochureImage ? (
+                        <button
+                          type="button"
+                          onClick={() => onOpenBrochure && onOpenBrochure(pkg)}
+                          className="group relative block w-full"
+                        >
+                          <img
+                            src={pkg.brochureImage}
+                            alt={`Brosur ${pkg.title}`}
+                            className="h-48 w-full object-cover transition duration-300 group-hover:scale-105"
+                          />
+                          <span className="absolute bottom-3 right-3 rounded-full bg-black/75 px-3 py-1 text-[11px] font-bold text-[#DAB96A] backdrop-blur-sm">
+                            Lihat Pamflet
+                          </span>
+                        </button>
+                      ) : (
+                        <HaramainArtwork variant={art} className="h-48 w-full" />
+                      )}
                       <span className="absolute left-3 top-3 rounded-full bg-[#DAB96A] px-3 py-1 text-xs font-extrabold text-[#080808]">
                         {pkg.badge}
                       </span>
@@ -843,6 +861,19 @@ export function ObsidianSignatureView({
                       >
                         Lihat Syarat, Hotel &amp; Perlengkapan →
                       </button>
+                      {pkg.brochureImage && onOpenBrochure && (
+                        <button
+                          type="button"
+                          onClick={() => onOpenBrochure(pkg)}
+                          className={`w-full rounded-[25px] border py-2 text-xs font-bold transition ${
+                            isFeatured
+                              ? 'border-[#DAB96A]/40 text-[#DAB96A] hover:bg-[#DAB96A] hover:text-[#080808]'
+                              : 'border-[#986534]/35 text-[#986534] hover:bg-[#F7F5EF]'
+                          }`}
+                        >
+                          Lihat Brosur / Pamflet
+                        </button>
+                      )}
                     </div>
                   </div>
                 </Reveal>

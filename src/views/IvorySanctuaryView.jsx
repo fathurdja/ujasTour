@@ -60,6 +60,7 @@ const JOURNEY_STEPS = [
 
 export function IvorySanctuaryView({
   onOpenPackage,
+  onOpenBrochure,
   onOpenVideo,
   selectedFormPackage,
   onSelectFormPackage,
@@ -325,6 +326,23 @@ export function IvorySanctuaryView({
                   </span>
                   <span className="text-xs font-semibold text-[#5A544B]">{pkg.quotaBadge}</span>
                 </div>
+
+                {pkg.brochureImage && (
+                  <button
+                    type="button"
+                    onClick={() => onOpenBrochure && onOpenBrochure(pkg)}
+                    className="group relative mt-4 overflow-hidden rounded-2xl border border-[#E6DCC8]"
+                  >
+                    <img
+                      src={pkg.brochureImage}
+                      alt={`Brosur ${pkg.title}`}
+                      className="h-44 w-full object-cover transition duration-300 group-hover:scale-105"
+                    />
+                    <span className="absolute bottom-2.5 right-2.5 rounded-full bg-[#1A1917]/85 px-3 py-1 text-[11px] font-bold text-[#DAB96A]">
+                      Lihat Brosur Resmi
+                    </span>
+                  </button>
+                )}
 
                 <h3 className="mt-4 text-2xl font-extrabold text-[#1A1917]">{pkg.title}</h3>
                 <p className="mt-2 text-base leading-relaxed text-[#4A453E]">{pkg.subtitle}</p>

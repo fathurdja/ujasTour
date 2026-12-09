@@ -1,7 +1,7 @@
-import { X, CheckCircle2, AlertCircle, Plane, Building2, FileText, MessageCircle } from 'lucide-react';
+import { X, CheckCircle2, AlertCircle, Plane, Building2, FileText, MessageCircle, Download, Maximize2 } from 'lucide-react';
 import { buildWhatsAppUrl } from '../../data/ujastourData';
 
-export function PackageDetailModal({ pkg, onClose, onSelectForForm }) {
+export function PackageDetailModal({ pkg, onClose, onSelectForForm, onOpenBrochure }) {
   if (!pkg) return null;
 
   const waMessage = `Assalamualaikum UJAS TOUR, saya tertarik dengan paket *${pkg.title}* (${pkg.startingPriceLabel}). Mohon info jadwal keberangkatan & ketersediaan seat.`;
@@ -95,6 +95,51 @@ export function PackageDetailModal({ pkg, onClose, onSelectForForm }) {
               ))}
             </div>
           </div>
+
+          {/* Uploaded Brochure / Pamphlet Section */}
+          {pkg.brochureImage && (
+            <div className="rounded-2xl border border-[#DAB96A]/50 bg-[#F7F5EF] p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div className="text-xs font-bold uppercase tracking-wider text-[#986534]">
+                    Brosur / Pamflet Resmi Paket
+                  </div>
+                  <p className="text-xs text-[#54595F]">
+                    Klik gambar untuk memperbesar atau unduh untuk dibagikan ke keluarga.
+                  </p>
+                </div>
+                <div className="flex gap-2">
+                  {onOpenBrochure && (
+                    <button
+                      type="button"
+                      onClick={() => onOpenBrochure(pkg)}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#080808] px-3.5 py-1.5 text-xs font-bold text-[#DAB96A] hover:bg-[#986534] hover:text-white"
+                    >
+                      <Maximize2 className="h-3.5 w-3.5" /> Perbesar
+                    </button>
+                  )}
+                  <a
+                    href={pkg.brochureImage}
+                    download={`brosur-${pkg.slug || pkg.id}.jpg`}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#986534] px-3.5 py-1.5 text-xs font-bold text-[#986534] hover:bg-[#986534] hover:text-white"
+                  >
+                    <Download className="h-3.5 w-3.5" /> Unduh
+                  </a>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => onOpenBrochure && onOpenBrochure(pkg)}
+                className="mt-3 block w-full overflow-hidden rounded-xl border border-[#E8E2D5] bg-white"
+              >
+                <img
+                  src={pkg.brochureImage}
+                  alt={`Brosur ${pkg.title}`}
+                  className="mx-auto max-h-80 w-auto object-contain"
+                />
+              </button>
+            </div>
+          )}
 
           {/* Schedules */}
           <div className="rounded-2xl border border-[#E8E2D5] bg-[#FAFAFA] p-4">

@@ -128,6 +128,7 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
     route: 'UPG – JED',
     madinahHotel: '★★★ Setaraf',
     makkahHotel: '★★★★ Setaraf',
+    brochureImage: null,
   });
 
   const handleLogin = (e) => {
@@ -453,13 +454,30 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
       excluded: ['Pembuatan Paspor', 'Vaksinasi Meningitis'],
       terms: ['Harga & jadwal mengikuti ketentuan resmi UJAS TOUR.'],
       documents: ['KTP', 'Kartu Keluarga', 'Paspor aktif min. 7 bulan'],
+      brochureImage: newPkgForm.brochureImage,
       themeTone: 'gold',
     });
     setNewPkgForm({
       ...newPkgForm,
       title: '',
+      brochureImage: null,
     });
     notify('Paket Umrah baru ditambahkan & langsung tampil di website!');
+  };
+
+  const handlePackageBrochureUpload = async (pkgId, e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const dataUrl = await compressImageFile(file, 1280, 0.84);
+    updatePackage(pkgId, { brochureImage: dataUrl });
+    notify('Brosur / pamflet paket berhasil diunggah & tampil di website!');
+  };
+
+  const handleNewPkgBrochureUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const dataUrl = await compressImageFile(file, 1280, 0.84);
+    setNewPkgForm((prev) => ({ ...prev, brochureImage: dataUrl }));
   };
 
   return (
@@ -1301,6 +1319,79 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                           />
                         </div>
                       </div>
+
+                      {/* Room Price Breakdown Editor (Quad / Triple / Double) */}
+                      <div className="mt-3 grid gap-2 sm:grid-cols-3">
+                        {pkg.rooms.map((room, rIdx) => (
+                          <div key={room.type}>
+                            <label className="mb-1 block text-[10px] font-bold uppercase text-[#986534]">
+                              Harga {room.type}
+                            </label>
+                            <input
+                              value={room.priceLabel}
+                              onChange={(e) => {
+                                const nextRooms = pkg.rooms.map((rm, idx) =>
+                                  idx === rIdx ? { ...rm, priceLabel: e.target.value } : rm
+                                );
+                                const patch = { rooms: nextRooms };
+                                if (rIdx === 0) {
+                                  patch.startingPriceLabel = e.target.value;
+                                }
+                                updatePackage(pkg.id, patch);
+                              }}
+                              className="w-full rounded-lg border border-black/10 bg-white px-2.5 py-1.5 text-xs font-semibold"
+                            />
+                          </div>
+                        ))}
+                      </div>
+
+                      {/* Brochure / Pamphlet Upload & Preview */}
+                      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-dashed border-[#986534]/45 bg-[#FBF9F4] p-3">
+                        <div className="flex items-center gap-3">
+                          {pkg.brochureImage ? (
+                            <img
+                              src={pkg.brochureImage}
+                              alt={`Pamflet ${pkg.title}`}
+                              className="h-14 w-14 rounded-lg border border-black/10 object-cover"
+                            />
+                          ) : (
+                            <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-[#EFE7D4] text-[#986534]">
+                              <ImageIcon className="h-5 w-5" />
+                            </div>
+                          )}
+                          <div>
+                            <div className="text-xs font-extrabold text-[#141414]">
+                              Brosur / Pamflet Paket
+                            </div>
+                            <div className="text-[11px] text-[#54595F]">
+                              {pkg.brochureImage
+                                ? 'Pamflet aktif & tampil di website'
+                                : 'Upload flyer JPG/PNG agar tampil di kartu & detail paket'}
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center gap-2">
+                          <label className="cursor-pointer rounded-full bg-[#080808] px-3.5 py-1.5 text-[11px] font-bold text-[#DAB96A] transition hover:bg-[#986534] hover:text-white">
+                            {pkg.brochureImage ? 'Ganti Pamflet' : '+ Upload Brosur/Pamflet'}
+                            <input
+                              type="file"
+                              accept="image/*"
+                              onChange={(e) => handlePackageBrochureUpload(pkg.id, e)}
+                              className="hidden"
+                            />
+                          </label>
+                          {pkg.brochureImage && (
+                            <button
+                              type="button"
+                              onClick={() => updatePackage(pkg.id, { brochureImage: null })}
+                              className="rounded-full border border-red-300 px-3 py-1.5 text-[11px] font-bold text-red-600 hover:bg-red-50"
+                            >
+                              Hapus
+                            </button>
+                          )}
+                        </div>
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -1393,6 +1484,32 @@ export function AdminDashboardView({ onBackToSite, onOpenPortal }) {
                       className="w-full rounded-xl border border-black/15 bg-[#FAFAFA] px-3 py-2 text-xs"
                     />
                   </div>
+                </div>
+                <div className="rounded-xl border border-dashed border-[#986534]/50 bg-[#FBF9F4] p-3">
+                  <label className="flex cursor-pointer items-center justify-between gap-2 text-xs font-bold text-[#986534]">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Upload className="h-4 w-4" />
+                      {newPkgForm.brochureImage
+                        ? 'Pamflet Siap Dipasang ✓'
+                        : 'Upload Brosur / Pamflet (Opsional)'}
+                    </span>
+                    <span className="rounded-full bg-[#080808] px-3 py-1 text-[11px] text-white">
+                      Pilih File
+                    </span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleNewPkgBrochureUpload}
+                      className="hidden"
+                    />
+                  </label>
+                  {newPkgForm.brochureImage && (
+                    <img
+                      src={newPkgForm.brochureImage}
+                      alt="Preview brosur baru"
+                      className="mt-2 h-24 w-full rounded-lg object-cover"
+                    />
+                  )}
                 </div>
                 <button
                   type="submit"
