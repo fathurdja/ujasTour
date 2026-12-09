@@ -104,30 +104,6 @@ export function buildWhatsAppUrl(message) {
   return `https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(message || defaultMsg)}`;
 }
 
-export const BANK_ACCOUNTS = [
-  {
-    bank: 'Bank Mandiri',
-    accountNumber: '17405150520009',
-    altNote: 'Konfirmasi ulang digit rekening ke admin sebelum transfer',
-    holder: 'PT Al-Bayan Permata Ujas',
-    badge: 'Mandiri',
-  },
-  {
-    bank: 'Bank BRI',
-    accountNumber: '005001002128562',
-    altNote: 'BRI Pettarani Haji Khusus: 187201050509500',
-    holder: 'PT Al-Bayan Permata Ujas',
-    badge: 'BRI',
-  },
-  {
-    bank: 'Bank Syariah Indonesia (BSI)',
-    accountNumber: '7771505095',
-    altNote: 'Rekening Resmi Syariah',
-    holder: 'PT Al-Bayan Permata Ujas',
-    badge: 'BSI',
-  },
-];
-
 export const ACCREDITATIONS = [
   {
     code: 'AKREDITASI A · KAN',
@@ -170,7 +146,7 @@ export const ACCREDITATIONS = [
 export const STATS = [
   { value: 1000, suffix: '+', label: 'Jamaah Diberangkatkan' },
   { value: 183, suffix: '+', label: 'Grup Keberangkatan' },
-  { value: 2020, suffix: '', label: 'Izin Resmi PPIU & PIHK' },
+  { value: 2009, suffix: '', label: 'Melayani Sejak Tahun' },
   { value: 100, suffix: '%', label: 'Komitmen NYATA Amanah' },
 ];
 
@@ -480,7 +456,7 @@ export const PACKAGES = [
     ],
     terms: [
       'Kuota terbatas sesuai alokasi visa haji non-quota musim berjalan.',
-      'DP minimal $10.000 disetorkan ke rekening resmi PT Al-Bayan Permata Ujas.',
+      'Pembayaran & konfirmasi DP minimal $10.000 dilakukan melalui admin resmi PT Al-Bayan Permata Ujas.',
     ],
     documents: [
       'Fotokopi KTP & Kartu Keluarga',
@@ -617,7 +593,7 @@ export const VIDEO_TESTIMONIALS = [
 export const INITIAL_METRICS = {
   totalJamaah: 1000,
   totalGroups: 183,
-  yearLicensed: 2020,
+  yearLicensed: 2009,
   amanahPercent: 100,
 };
 
@@ -805,8 +781,8 @@ export const FAQ_COLUMNS = [
   ],
   [
     {
-      q: 'Bagaimana keamanan pembayaran biaya paket di UJAS TOUR?',
-      a: 'Seluruh transaksi pembayaran resmi hanya ditujukan ke rekening perusahaan atas nama PT Al-Bayan Permata Ujas (Bank Mandiri, Bank BRI, atau Bank Syariah Indonesia / BSI) dan dikonfirmasi langsung melalui admin resmi 0811-444720.',
+      q: 'Bagaimana prosedur konfirmasi pendaftaran dan pembayaran di UJAS TOUR?',
+      a: 'Seluruh konsultasi, verifikasi dokumen, dan konfirmasi pembayaran resmi PT Al-Bayan Permata Ujas dilayani langsung melalui kantor pusat Makassar atau admin resmi 0811-444720 dengan bukti kuitansi resmi perusahaan.',
     },
     {
       q: 'Apakah sudah termasuk perlengkapan, manasik, dan pembimbing dari Makassar?',

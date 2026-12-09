@@ -12,8 +12,8 @@ const QUICK_TOPICS = [
     msg: 'Assalamualaikum UJAS TOUR, saya ingin berkonsultasi mengenai Haji Khusus Antri ($15.500) dan Langsung Berangkat ($19.500).',
   },
   {
-    label: 'Cek Rekening Resmi & Persyaratan',
-    msg: 'Assalamualaikum UJAS TOUR, mohon konfirmasi rekening resmi PT Al-Bayan Permata Ujas dan syarat dokumen pendaftaran.',
+    label: 'Cek Jadwal & Syarat Dokumen',
+    msg: 'Assalamualaikum UJAS TOUR, mohon informasi syarat dokumen pendaftaran dan jadwal keberangkatan terdekat.',
   },
 ];
 

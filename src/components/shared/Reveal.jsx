@@ -111,7 +111,7 @@ export function CountUpNumber({ target, suffix = '', duration = 1600 }) {
   }, [started, target, duration]);
 
   const formatted =
-    target >= 1000 && target !== 2020
+    target >= 1000 && target !== 2020 && target !== 2009
       ? display.toLocaleString('id-ID')
       : String(display);
 

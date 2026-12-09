@@ -11,7 +11,7 @@ import {
   Check,
   Phone,
   MapPin,
-  Landmark,
+  ShieldCheck as ShieldIcon,
   ArrowRight,
   MessageCircle,
   Quote,
@@ -27,7 +27,6 @@ import {
   LEADERSHIP,
   QUOTE_TESTIMONIALS,
   FAQ_COLUMNS,
-  BANK_ACCOUNTS,
   SITE_PHOTOS,
   buildWhatsAppUrl,
 } from '../data/ujastourData';
@@ -57,7 +56,7 @@ export function ObsidianSignatureView({
   const dynamicStats = [
     { value: metrics.totalJamaah, suffix: '+', label: 'Jamaah Diberangkatkan' },
     { value: metrics.totalGroups, suffix: '+', label: 'Grup Keberangkatan' },
-    { value: metrics.yearLicensed, suffix: '', label: 'Izin Resmi PPIU & PIHK' },
+    { value: metrics.yearLicensed, suffix: '', label: 'Melayani Sejak Tahun' },
     { value: metrics.amanahPercent, suffix: '%', label: 'Komitmen NYATA Amanah' },
   ];
 
@@ -536,7 +535,7 @@ export function ObsidianSignatureView({
                 Tentang Kami
               </div>
               <h2 className="mt-2 text-[32px] font-bold leading-[1.15] text-white lg:text-[45px]">
-                Travel Umrah &amp; Haji Khusus Terpercaya Sejak 2020
+                Travel Umrah &amp; Haji Khusus Terpercaya Sejak 2009
               </h2>
               <p className="mt-4 text-base leading-[1.65] text-[#DFCFAF]">
                 UJAS TOUR ({BRAND.legalName}) telah memberangkatkan ribuan jamaah dari Makassar,
@@ -569,7 +568,7 @@ export function ObsidianSignatureView({
                   onClick={(e) => { e.preventDefault(); scrollToSection('kontak'); }}
                   className="rounded-[25px] border border-[#F9B405]/55 px-6 py-3 text-sm font-semibold text-[#F9B405] transition hover:bg-[#F9B405] hover:text-[#1C1409]"
                 >
-                  Cek Legalitas &amp; Rekening
+                  Cek Legalitas &amp; Alamat Kantor
                 </a>
               </div>
             </div>
@@ -1037,7 +1036,7 @@ export function ObsidianSignatureView({
         </div>
       </section>
 
-      {/* 13. SLIDE PUTIH HANGAT: Kontak, Formulir Pendaftaran & Rekening */}
+      {/* 13. SLIDE PUTIH HANGAT: Kontak & Formulir Pendaftaran */}
       <section id="daftar" className="bg-[#FAF7F0] py-14 lg:py-[75px]">
         <div className="mx-auto max-w-[1140px] px-4">
           <div className="grid items-center gap-10 rounded-[32px] border border-[#E8DEC9] bg-white p-6 shadow-sm sm:p-10 lg:grid-cols-2">
@@ -1051,7 +1050,7 @@ export function ObsidianSignatureView({
               <p className="mt-3 text-sm leading-relaxed text-[#5C4E3C]">
                 Isi formulir konsultasi resmi di samping untuk memilih paket yang diminati. Data Anda
                 dapat diteruskan langsung ke WhatsApp admin Makassar untuk konfirmasi seat dan
-                rekening resmi.
+                jadwal keberangkatan.
               </p>
               <div className="mt-6 rounded-2xl border border-[#C58F07]/35 bg-[#FAF7F0] p-5">
                 <div className="text-xs font-bold uppercase tracking-wider text-[#9C6F00]">
@@ -1073,7 +1072,7 @@ export function ObsidianSignatureView({
                     WhatsApp: <strong className="text-[#9C6F00]">{BRAND.whatsappDisplay}</strong>
                   </div>
                   <div className="text-xs text-[#5C4E3C]">
-                    Seluruh pembayaran resmi hanya melalui rekening atas nama{' '}
+                    Layanan pendaftaran &amp; administrasi resmi ditangani langsung oleh kantor pusat{' '}
                     <strong>PT Al-Bayan Permata Ujas</strong>.
                   </div>
                 </div>
@@ -1109,18 +1108,22 @@ export function ObsidianSignatureView({
 
             <div className="group flex items-start gap-4">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#F9B405] text-[#1C1409] transition duration-300 group-hover:bg-white">
-                <Landmark className="h-5 w-5" />
+                <ShieldIcon className="h-5 w-5" />
               </div>
               <div className="min-w-0">
                 <div className="text-xs font-bold uppercase tracking-wider text-[#F9B405]">
-                  Rekening Resmi PT
+                  Legalitas &amp; Akreditasi
                 </div>
                 <div className="mt-1 space-y-1 text-xs text-[#EADBC0]">
-                  {BANK_ACCOUNTS.map((b) => (
-                    <div key={b.bank} className="break-all sm:break-normal">
-                      <strong className="text-white">{b.badge}:</strong> {b.accountNumber}
-                    </div>
-                  ))}
+                  <div>
+                    <strong className="text-white">Umrah:</strong> {BRAND.ppiu}
+                  </div>
+                  <div>
+                    <strong className="text-white">Haji Khusus:</strong> {BRAND.pihk}
+                  </div>
+                  <div>
+                    <strong className="text-white">KAN:</strong> Akreditasi A · LSUHK-024-IDN
+                  </div>
                 </div>
               </div>
             </div>
