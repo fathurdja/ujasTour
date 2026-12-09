@@ -80,10 +80,10 @@ export const BRAND = {
   legalName: 'PT Al-Bayan Permata Ujas',
   tagline: 'Semua Bisa Bahagia',
   motto: 'NYATA (Nyaman, Hikmat, Amanah)',
-  ppiu: 'PPIU No. 073 Tahun 2020',
-  ppiuShort: 'PPIU 073/2020',
-  pihk: 'PIHK No. 498 Tahun 2020',
-  pihkShort: 'PIHK 498/2020',
+  ppiu: 'No. PPIU-208-1025',
+  ppiuShort: 'No. PPIU-208-1025',
+  pihk: 'No. PIHK-047-1025',
+  pihkShort: 'No. PIHK-047-1025',
   whatsappNumber: '62811444720',
   whatsappDisplay: '0811-444720',
   phoneDisplay: '(62) 811444720',
@@ -131,8 +131,8 @@ export const BANK_ACCOUNTS = [
 export const ACCREDITATIONS = [
   {
     code: 'AKREDITASI A · KAN',
-    title: 'DTM Certified & KAN LSUHK-024-IDN',
-    subtitle: 'Akreditasi A · PPIU & PIHK Resmi',
+    title: 'DTM Certified · KAN LSUHK - 024 - IDN',
+    subtitle: 'Akreditasi A · No. PPIU-208-1025 · No. PIHK-047-1025',
     logo: akreditasiKanLogo,
   },
   {
@@ -193,10 +193,10 @@ export const PILLARS = [
   },
   {
     id: 'berizin',
-    title: 'Berizin Resmi & Terintegrasi',
-    shortLabel: 'PPIU 073/2020 · PIHK 498/2020',
+    title: 'Berizin Resmi & Terakreditasi A (KAN)',
+    shortLabel: 'No. PPIU-208-1025 · No. PIHK-047-1025',
     description:
-      'Legalitas resmi Kementerian Agama RI untuk Umrah (PPIU No. 073 Tahun 2020) dan Haji Khusus (PIHK No. 498 Tahun 2020), terhubung SISKOPATUH.',
+      'Akreditasi A (DTM Certified · Komite Akreditasi Nasional LSUHK - 024 - IDN) untuk Umrah (No. PPIU-208-1025) dan Haji Khusus (No. PIHK-047-1025), serta terhubung SISKOPATUH.',
     highlight: true,
   },
   {
@@ -399,7 +399,7 @@ export const PACKAGES = [
       { type: 'Double', desc: '2 Orang / Kamar', priceLabel: '$17.500', priceNum: 17500 },
     ],
     highlights: [
-      'Nomor Porsi Resmi Kemenag (PIHK 498/2020)',
+      'Nomor Porsi Resmi Kemenhaj (No. PIHK-047-1025)',
       'Hotel Bintang 5 Anjum / Pullman Zamzam',
       'Maktab Arafah & Mina + Handling CGK & Saudia',
       'Perlengkapan Haji Lengkap (Pria / Wanita)',
@@ -464,7 +464,7 @@ export const PACKAGES = [
       'Bimbingan Intensif & Perlengkapan Lengkap',
       'City Tour Makkah & Madinah',
       'Tiket Pesawat PP & Visa Haji Non-Quota',
-      'Izin Resmi PIHK No. 498 Tahun 2020',
+      'Izin Resmi No. PIHK-047-1025',
     ],
     included: [
       'Visa Haji Langsung Berangkat & Tiket Pesawat PP',
@@ -791,8 +791,8 @@ export const NEWS_ARTICLES = [
 export const FAQ_COLUMNS = [
   [
     {
-      q: 'Apakah UJAS TOUR memiliki izin resmi Kementerian Agama RI?',
-      a: 'Ya. PT Al-Bayan Permata Ujas (UJAS TOUR) berizin resmi Penyelenggara Perjalanan Ibadah Umrah (PPIU) No. 073 Tahun 2020 dan Penyelenggara Ibadah Haji Khusus (PIHK) No. 498 Tahun 2020, serta terintegrasi dengan SISKOPATUH Kemenag RI.',
+      q: 'Apakah UJAS TOUR memiliki izin resmi dan akreditasi pemerintah RI?',
+      a: 'Ya. PT Al-Bayan Permata Ujas (UJAS TOUR) terakreditasi A (DTM Certified · Komite Akreditasi Nasional LSUHK - 024 - IDN) dengan izin resmi Penyelenggara Perjalanan Ibadah Umrah (No. PPIU-208-1025) dan Penyelenggara Ibadah Haji Khusus (No. PIHK-047-1025), serta terintegrasi dengan SISKOPATUH.',
     },
     {
       q: 'Apa perbedaan Haji Khusus Antri dan Haji Khusus Langsung Berangkat?',
@@ -945,14 +945,6 @@ export const BRANCHES = [
     zone: 'Sulawesi Lainnya & Timur',
     column: 'right',
     members: [{ name: 'Marwah', phone: '085242226036' }],
-  },
-  {
-    id: 'maluku-namlea',
-    region: 'MALUKU (NAMLEA)',
-    province: 'Maluku',
-    zone: 'Sulawesi Lainnya & Timur',
-    column: 'right',
-    members: [{ name: 'Hj. Ifah', phone: '081342271235' }],
   },
   {
     id: 'mamuju',
